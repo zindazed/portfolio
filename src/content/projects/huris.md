@@ -11,24 +11,32 @@ year: 2026
 roleType: lead
 role: Lead developer · lead for maintenance & evolution
 platform: Mobile app · Flutter + Laravel API
-stack: [Flutter, Dart, Laravel, REST API, MySQL, Figma]
-outcome: A mobile front door to the Commission's human-rights case work.
+stack: [Flutter, Dart, SQLite, Firebase Messaging, Laravel API, Figma]
+outcome: Citizens can lodge and follow a human-rights complaint, learn their rights and reach the Commission from their phone.
 featured: true
 rank: { govtech: 2, lead: 3, remote: 4, ai: 8 }
 tint: clay
+metrics:
+  - { value: "25", label: "screens in the app" }
+  - { value: "Mar–Aug 2026", label: "first commit to release" }
 arch:
-  - { label: Flutter app, detail: Mobile client for HURIS users }
-  - { label: Laravel API, detail: Secure REST endpoints over the case data }
-  - { label: HURIS, detail: UHRC's human rights information system }
+  - { label: Flutter app, detail: "Complaints, chat, rights education, regional offices" }
+  - { label: On the device, detail: "SQLite cache and secure storage for the signed-in account" }
+  - { label: Laravel API, detail: "The Commission's HURIS case system" }
+  - { label: Push, detail: "Firebase Cloud Messaging for complaint updates" }
 ---
 
 ## The problem
-The Uganda Human Rights Commission records and follows up human-rights matters through HURIS. Its staff and the public need a reliable way to reach that system from a phone.
+The Uganda Human Rights Commission handles complaints from across the country. For many people, getting a complaint to the Commission, and hearing back, meant travelling to an office.
+
+## The app
+A Flutter app for the public, on Android and iOS:
+
+- **Lodge a complaint** with photos and the place it happened, then follow its progress in a list of your own complaints
+- **Chat with the Commission** from inside the app
+- **Learn your rights**: the Bill of Rights, civil and political rights, and the Commission's thematic areas
+- **Find a regional office**, with its location
+- **Notifications** when something changes, plus FAQs and an account with secure password recovery by one-time code
 
 ## What I did
-As part of the New Wave Technologies team, I am the **lead developer** of the HURIS mobile application, built in Flutter with a Laravel backend. I own it from design through delivery and lead its **ongoing maintenance and evolution**.
-
-## Why it matters
-Sensitive data and real people sit behind every record. That calls for careful API design, predictable releases and clear ownership of the system after launch.
-
-<!-- TODO(Zindazed): add numbers and screenshots (redacted). -->
+As part of the New Wave Technologies team, I am the **lead developer of the mobile app**: I built it from the first commit (March 2026) to release (August 2026) on the team's Laravel API. I built the complaint flow, chat, the human-rights content, regional offices, notifications and the sign-in and password-recovery flow, and I lead its **maintenance and evolution**.

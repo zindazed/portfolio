@@ -52,7 +52,7 @@ export const lenses: Record<
     proof: [
       'Lead developer of the PPDA Contract Management app and the UHRC HURIS app',
       'Offline-first health records system syncing to DHIS2 for UHF Uganda',
-      'QA for Zambia’s public procurement authority (ZPPA)',
+      'Load-tested Zambia’s procurement system (ZPPA) to 3,000 concurrent users',
     ],
     summary:
       'Software engineer building and maintaining the systems public institutions depend on. As part of the New Wave Technologies team, I have contributed to 13 production systems for ministries, regulators and health bodies in Uganda, Zambia and Tanzania over three years, and I lead the development and long-term maintenance of six of them. The work spans the whole stack: Flutter mobile and offline-first desktop apps, Laravel and Next.js platforms, REST APIs and integrations with national systems such as DHIS2.',
@@ -109,10 +109,10 @@ export const experience = [
     highlights: [
       'As part of the New Wave Technologies team, contributed to 13 production systems for 12 government and private-sector clients in Uganda, Zambia and Tanzania.',
       'Lead the team that built the Nice House of Plastics sales app (Flutter + Laravel, 2025).',
-      'Lead developer, and lead for ongoing maintenance and evolution, of PPDA CMS (2024), UHRC HURIS (2026) and UHF CBHI (2026).',
+      'Lead developer, and lead for ongoing maintenance and evolution, of PPDA CMS (2025), UHRC HURIS (2026) and UHF CBHI (2026).',
       'Lead the maintenance and evolution of the UHF Medical Records & Data Reporting System and the OAG Citizen Feedback app.',
       'Design the systems before building them: Figma mockups, draw.io system flows, REST API contracts and MySQL schemas.',
-      'System testing and quality assurance for the ZPPA web system, Zambia (2026).',
+      'Performance-tested the ZPPA web system, Zambia (2026), with k6: 3,000 concurrent users, 1.88 million requests, 99% served.',
     ],
   },
 ];
@@ -156,8 +156,8 @@ export const skills = [
   },
   {
     group: 'Ways of working',
-    items: ['Git', 'GitHub', 'GitLab', 'QA & system testing', 'Requirements engineering'],
-    proof: 'ZPPA QA, multi-team delivery at NWT',
+    items: ['Git', 'GitHub', 'GitLab', 'Performance testing (k6)', 'QA & system testing', 'Requirements engineering'],
+    proof: 'ZPPA load and stress testing (k6), multi-team delivery at NWT',
     lens: { govtech: 7, lead: 7, remote: 5, ai: 7 },
   },
 ];
@@ -175,7 +175,7 @@ export const education = [
     school: 'Makerere University',
     place: 'Kampala',
     years: '2019 – 2023',
-    note: 'Software design, development and maintenance. Final-year project supervised by Dr. Mary Nsabagwa. Built a vital-monitoring app design and an Android finance app with fellow Makerere students.',
+    note: 'Software design, development and maintenance. Final-year project supervised by Dr. Mary Nsabagwa. Designed a vital-monitoring app with fellow Makerere students.',
   },
 ];
 
@@ -219,7 +219,7 @@ export const cvFiles = {
 export const impact = [
   'Rose from junior developer to lead on 6 of 13 production systems within three years at New Wave Technologies, serving 12 institutions across Uganda, Zambia and Tanzania.',
   'Led the team that built the Nice House of Plastics sales app (Flutter + Laravel), putting a national manufacturer’s field sales force on a single mobile tool.',
-  'Lead developer of mobile apps for two Ugandan oversight bodies, PPDA (Contract Management, 2024) and UHRC (HURIS, 2026), owning Figma design, API contract, release and ongoing evolution.',
-  'Lead developer of UHF’s Community Based Health Insurance platform (Next.js + TypeScript on Laravel), from system flows and database design to delivery.',
-  'Lead the evolution of MRDRS, an offline-first Flutter desktop system that keeps health-facility records working without internet and syncs them to DHIS2.',
+  'Lead developer of mobile apps for two Ugandan oversight bodies, PPDA (Contract Management, 2025) and UHRC (HURIS, 2026), from Figma design to store release.',
+  'Lead developer of UHF’s Community-Based Health Insurance platform (Next.js on Laravel): membership, benefit rules, co-payments, duplicate-claim detection and a claims API.',
+  'Lead the evolution of MRDRS, an offline-first Flutter system that runs health facilities without internet and reports to DHIS2; led its rollout of self-correcting sync.',
 ];

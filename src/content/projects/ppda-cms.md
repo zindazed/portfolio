@@ -7,28 +7,36 @@ country: Uganda
 city: Kampala
 lat: 0.3136
 lon: 32.5811
-year: 2024
+year: 2025
 roleType: lead
 role: Lead developer · lead for maintenance & evolution
 platform: Mobile app · Flutter + Laravel API
-stack: [Flutter, Dart, Laravel, REST API, MySQL, Figma]
-outcome: Put public-contract oversight in the pockets of the people who monitor it.
+stack: [Flutter, Dart, SQLite, Firebase Messaging, Laravel, REST API, Figma]
+outcome: Officers in the field report on public contracts from their phones, with photo evidence, follow-ups and checklists.
 featured: true
 rank: { govtech: 1, lead: 2, remote: 3, ai: 7 }
 tint: teal
+metrics:
+  - { value: "3+", label: "photos required on every site report" }
+  - { value: "2025", label: "first commit to Play Store release" }
 arch:
-  - { label: Flutter app, detail: Contract and milestone views built for officers working in the field }
-  - { label: REST API, detail: Laravel endpoints I designed for the mobile client }
-  - { label: CMS platform, detail: PPDA's contract management records }
+  - { label: Flutter app, detail: "Projects, site reports with photos, follow-ups, checklists, polls" }
+  - { label: REST API, detail: "Laravel endpoints built for the mobile client" }
+  - { label: CMS platform, detail: "PPDA's contract management records and web console" }
+  - { label: Push, detail: "Firebase notifications when a report is reviewed" }
 ---
 
 ## The problem
-Public contracts in Uganda are monitored by PPDA. Much of that monitoring happens away from a desk, but the contract records lived in a web system.
+Uganda's Public Procurement and Disposal of Public Assets Authority (PPDA) monitors how public contracts are delivered. The evidence is on site: a road, a building, a delivery. The people who see it needed a way to report from there.
+
+## The app
+A Flutter app on PPDA's Contract Management System:
+
+- **Projects**: each contract's details, in the hand of the person monitoring it
+- **Project reports** with at least three photos as evidence, and resubmission when a report is rejected
+- **Follow-ups, checklists and defects** to track what was found and what has to be fixed
+- **Polls** for collecting views
+- **Notifications**, a user manual, FAQs and account management, including deactivation
 
 ## What I did
-As part of the New Wave Technologies team, I was **lead developer** of the mobile app that brings the Contract Management System to a phone. I designed the screens in Figma, designed the REST API the app talks to, and built the app in Flutter on a Laravel backend. Since launch I have led its **maintenance and evolution**: new requirements, fixes and releases.
-
-## Why it matters
-Procurement oversight is only as good as the information officers can reach. A dependable mobile client turns a back-office system into a field tool.
-
-<!-- TODO(Zindazed): add numbers — users/officers, contracts tracked, releases shipped, screenshots. -->
+As part of the New Wave Technologies team, I was **lead developer of the mobile app** from its first commit in March 2025. I designed the screens in Figma and built the app, and on the Laravel back end I built the endpoints it uses: reports and rejected-report resubmission, follow-ups, checklists, defects, polls, notifications and password recovery. I took it through the Play Store release requirements (Android API 35, media-permission policy) and I lead its **maintenance and evolution**.

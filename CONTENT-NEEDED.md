@@ -22,7 +22,7 @@ Edit `src/data/profile.ts` (identity, lenses, skills, testimonials) and `src/con
 - [ ] The "12 institutions" count, and "6 systems I lead or have led": PPDA CMS, HURIS, CBHI, NHOP Sales, plus lead maintenance on MRDRS and OAG.
 - [ ] Your BSc final-year project title, and your MSc research topic (for the AI/Data lens).
 - [ ] Any certifications, awards, hackathons or talks.
-- [ ] Makerere collaborations (`vital-monitoring.md`, `elevate-pesa.md`): the year of each (set to 2023 for now), your exact role on Elevate Pesa, its stack (native Android, Flutter, …), and the project or course they were for.
+- [ ] Makerere collaborations (`vital-monitoring.md`): the year (set to 2023 for now) and the project or course it was for.
 
 ## 3. Photo
 - [ ] A recent high-resolution portrait (warm natural light, head and shoulders, plus one wider shot).
