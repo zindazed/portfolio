@@ -31,8 +31,8 @@ const { projects } = Astro.props;
         {LENS_IDS.map((id) => <p data-for={id}>{lenses[id].sub}</p>)}
       </div>
 
-      <div class="lens" data-intro role="group" aria-label="Show me what matters for your role">
-        <span class="mono lens-label">I’m hiring for</span>
+      <div class="lens" data-intro role="group" aria-label="Focus">
+        <span class="mono lens-label">Focus</span>
         <div class="seg">
           {LENS_IDS.map((id) => (
             <button type="button" data-lens-btn={id} aria-pressed={id === 'govtech' ? 'true' : 'false'}>{lenses[id].label}</button>
@@ -52,7 +52,6 @@ const { projects } = Astro.props;
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" /></svg>
           Download CV
         </a>
-        <a class="btn ghost" href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noopener">WhatsApp me</a>
       </div>
     </div>
 

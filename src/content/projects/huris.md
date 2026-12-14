@@ -29,6 +29,6 @@ The Uganda Human Rights Commission records and follows up human-rights matters t
 I am the **lead developer** of the HURIS mobile application, built in Flutter with a Laravel backend. I own it from design through delivery and lead its **ongoing maintenance and evolution**.
 
 ## Why it matters
-Sensitive data and real people sit behind every record. That calls for careful API design, predictable releases and someone accountable for the system after launch: me.
+Sensitive data and real people sit behind every record. That calls for careful API design, predictable releases and clear ownership of the system after launch.
 
 <!-- TODO(Zindazed): add numbers and screenshots (redacted). -->

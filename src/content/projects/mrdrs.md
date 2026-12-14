@@ -32,6 +32,6 @@ Many health facilities can't count on the internet. Records still have to be kep
 I joined the development team that built MRDRS, a **desktop, offline-first** Flutter application that **syncs with DHIS2**. Today I **lead its maintenance and evolution**.
 
 ## Why it matters
-Offline-first sync is one of the hardest problems in software, and in health it's the difference between data and no data. This is my favourite project to talk about.
+Offline-first sync is one of the hardest problems in software, and in health it's the difference between data and no data.
 
 <!-- TODO(Zindazed): facilities using it, records synced, screenshots at higher resolution. -->

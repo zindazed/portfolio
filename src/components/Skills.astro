@@ -6,8 +6,8 @@ const orderVars = (s: (typeof skills)[number]) => LENS_IDS.map((l) => `--o-${l}:
   <div class="wrap">
     <header class="section-head" data-reveal>
       <span class="eyebrow">Skills</span>
-      <h2>No percentage bars. Just where I’ve used it.</h2>
-      <p>Every skill below is tied to systems in production. Switch the lens at the top and this list reorders itself.</p>
+      <h2>Skills, and where they’ve been used.</h2>
+      <p>Every skill below is tied to systems in production.</p>
     </header>
     <div class="grid">
       {skills.map((s) => (
@@ -23,7 +23,6 @@ const orderVars = (s: (typeof skills)[number]) => LENS_IDS.map((l) => `--o-${l}:
         <p class="mono where">↳ {languages.map((l) => `${l.name}: ${l.level}`).join(' · ')}</p>
       </article>
     </div>
-    <p class="bridge">Convinced, or curious? Either way, let’s talk.</p>
   </div>
 </section>
 

@@ -5,8 +5,8 @@ import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
   <div class="wrap grid">
     <div data-reveal>
       <span class="eyebrow">Contact</span>
-      <h2>Let’s talk about the system you need built.</h2>
-      <p class="lead">I reply within one working day, East Africa Time (UTC+3). The fastest route is WhatsApp or email.</p>
+      <h2>Zindazed Kasauli</h2>
+      <p class="lead">Kampala, Uganda · East Africa Time (UTC+3)</p>
       <ul class="direct">
         <li><span class="mono">Email</span><a href={`mailto:${profile.email}`}>{profile.email}</a><button type="button" class="copy mono" data-copy={profile.email}>copy</button></li>
         <li><span class="mono">WhatsApp</span><a href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noopener">{profile.phone}</a></li>
@@ -15,7 +15,7 @@ import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
       </ul>
       <div class="downloads">
         <a class="btn primary" href={cvFiles.designed} download>Designed CV (PDF)</a>
-        {LENS_IDS.map((id) => <a class="btn" data-for={id} href={cvFiles.ats(id)} download>ATS-friendly CV · {lenses[id].label}</a>)}
+        {LENS_IDS.map((id) => <a class="btn" data-for={id} href={cvFiles.ats(id)} download>Plain-text CV · {lenses[id].label}</a>)}
       </div>
     </div>
 
@@ -25,11 +25,6 @@ import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
       <label>Your name<input name="name" required autocomplete="name" /></label>
       <label>Email<input name="email" type="email" required autocomplete="email" /></label>
       <label>Company / organisation<input name="company" autocomplete="organization" /></label>
-      <label>What are you hiring for?
-        <select name="role">
-          <option>Full-time role</option><option>Contract / project</option><option>Lead / senior position</option><option>Just saying hello</option>
-        </select>
-      </label>
       <label class="full">Message<textarea name="message" rows="5" required></textarea></label>
       <button class="btn primary" type="submit">Send message →</button>
       <p class="mono state" data-state aria-live="polite"></p>
@@ -76,7 +71,7 @@ import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
     const key = form.dataset.key;
     if (!key) {
       // No form service configured yet: hand the message to the visitor's mail app.
-      const body = `${fd.get('message')}\n\n— ${fd.get('name')} (${fd.get('email')})\n${fd.get('company') || ''}\nRe: ${fd.get('role')}`;
+      const body = `${fd.get('message')}\n\n— ${fd.get('name')} (${fd.get('email')})\n${fd.get('company') || ''}`;
       location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Hello from zindazed.com')}&body=${encodeURIComponent(body)}`;
       return;
     }
@@ -85,7 +80,7 @@ import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
     try {
       const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
       const j = await r.json();
-      state.textContent = j.success ? 'Thank you! I’ll reply within one working day.' : 'Something went wrong. Please email me directly.';
+      state.textContent = j.success ? 'Message sent.' : 'Something went wrong. Please email me directly.';
       if (j.success) form.reset();
     } catch {
       state.textContent = 'Network error. Please email me directly.';

@@ -9,21 +9,20 @@ const items: Item[] = [
     ['Experience', '/#experience'], ['Education', '/#education'], ['Skills', '/#skills'], ['Contact', '/#contact'],
   ].map(([label, href]) => ({ group: 'Go to', label, href })),
   ...projects.map((p) => ({ group: 'Projects', label: p.data.name, hint: `${p.data.clientShort} · ${p.data.year}`, href: `/work/${p.id}/`, keys: `${p.data.client} ${p.data.stack.join(' ')}` })),
-  ...LENS_IDS.map((id) => ({ group: 'I’m hiring for…', label: `${lenses[id].label}`, hint: lenses[id].title, action: 'lens', arg: id })),
+  ...LENS_IDS.map((id) => ({ group: 'Focus', label: `${lenses[id].label}`, hint: lenses[id].title, action: 'lens', arg: id })),
   { group: 'Actions', label: 'Download designed CV', hint: 'PDF', href: cvFiles.designed, action: 'download' },
   { group: 'Actions', label: 'Download ATS-friendly CV', hint: 'PDF, matches current lens', action: 'ats' },
   { group: 'Actions', label: 'Copy email address', hint: profile.email, action: 'copy', arg: profile.email },
-  { group: 'Actions', label: 'WhatsApp Zindazed', hint: profile.phone, href: `https://wa.me/${profile.whatsapp}` },
+  { group: 'Actions', label: 'WhatsApp', hint: profile.phone, href: `https://wa.me/${profile.whatsapp}` },
   { group: 'Actions', label: 'Toggle light / dark mode', action: 'theme' },
   { group: 'Actions', label: 'View printable CV page', href: '/cv/' },
-  { group: 'Actions', label: 'hire zindazed', hint: 'you know you want to', action: 'hire', keys: 'hire recruit offer job' },
 ];
 ---
 <dialog class="palette" data-palette aria-label="Command palette">
   <div class="box">
     <div class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-      <input type="text" placeholder="Search projects, sections, actions… try “hire”" aria-label="Search" data-q autocomplete="off" spellcheck="false" />
+      <input type="text" placeholder="Search projects, sections, actions…" aria-label="Search" data-q autocomplete="off" spellcheck="false" />
       <kbd>Esc</kbd>
     </div>
     <ul role="listbox" data-list></ul>
@@ -51,7 +50,6 @@ const items: Item[] = [
   .foot { display: flex; gap: 1.2rem; padding: 0.7rem 1.1rem; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.7rem; margin: 0; }
   .fab { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; width: 3.2rem; height: 3.2rem; border-radius: 12px; border: 0; background: var(--accent); color: var(--on-accent); font-size: 1.3rem; box-shadow: var(--shadow); cursor: pointer; display: none; }
   @media (hover: none), (max-width: 760px) { .fab { display: block; } }
-  :global(.confetti) { position: fixed; top: -20px; width: 12px; height: 12px; z-index: 300; pointer-events: none; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 </style>
 
 <script>
@@ -77,31 +75,16 @@ const items: Item[] = [
     const scored = items.map((it) => [it, score(it, s)] as const);
     const exact = scored.some(([, v]) => v >= 2);
     shown = scored.filter(([, v]) => (exact ? v >= 2 : v > 0))
-      .sort((a, b) => (s ? b[1] - a[1] : 0)).map(([it]) => it)
-      .filter((it) => s || it.action !== 'hire');
+      .sort((a, b) => (s ? b[1] - a[1] : 0)).map(([it]) => it);
     sel = Math.min(sel, Math.max(shown.length - 1, 0));
     let html = '', g = '';
     shown.forEach((it, i) => {
       if (!s && it.group !== g) { g = it.group; html += `<li class="pal-group" role="presentation">${g}</li>`; }
       html += `<li class="pal-item" role="option" id="pal-${i}" data-i="${i}" aria-selected="${i === sel}"><span>${it.label}</span><small>${it.hint ?? ''}</small></li>`;
     });
-    list.innerHTML = html || '<li class="pal-empty">Nothing found. Try “flutter”, “DHIS2” or “hire”.</li>';
+    list.innerHTML = html || '<li class="pal-empty">Nothing found. Try “flutter” or “DHIS2”.</li>';
     q.setAttribute('aria-activedescendant', `pal-${sel}`);
     list.querySelector(`#pal-${sel}`)?.scrollIntoView({ block: 'nearest' });
-  };
-  const confetti = () => {
-    const colors = ['#ffb020', '#ffd27a', '#3dd6e0', '#e8edf2'];
-    for (let i = 0; i < 90; i++) {
-      const c = document.createElement('i');
-      c.className = 'confetti';
-      c.style.left = Math.random() * 100 + 'vw';
-      c.style.background = colors[i % 4];
-      document.body.appendChild(c);
-      c.animate(
-        [{ transform: 'translateY(0) rotate(0)' }, { transform: `translateY(${innerHeight + 60}px) rotate(${Math.random() * 720}deg)` }],
-        { duration: 1600 + Math.random() * 1600, easing: 'cubic-bezier(.2,.6,.4,1)', delay: Math.random() * 300 },
-      ).onfinish = () => c.remove();
-    }
   };
   const run = (it: Item) => {
     dlg.close();
@@ -111,7 +94,6 @@ const items: Item[] = [
       case 'copy': navigator.clipboard.writeText(it.arg!); return;
       case 'theme': (document.querySelector('[data-theme-toggle]') as HTMLButtonElement)?.click(); return;
       case 'ats': location.href = `/cv/Zindazed-Kasauli-CV-ATS-${lens}.pdf`; return;
-      case 'hire': confetti(); setTimeout(() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }), 500); return;
     }
     if (it.href) {
       if (it.href.startsWith('http')) open(it.href, '_blank', 'noopener');
