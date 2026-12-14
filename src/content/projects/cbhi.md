@@ -26,7 +26,7 @@ arch:
 Community Based Health Insurance lets households pool resources for care. Running a scheme means managing members, contributions and claims, and paper doesn't scale.
 
 ## What I did
-I am the **lead developer** of the CBHI platform for UHF Uganda: a **Next.js + TypeScript** front end on a **Laravel** API. I designed the system flows and the database, and I lead the platform's **maintenance and evolution**.
+As part of the New Wave Technologies team, I am the **lead developer** of the CBHI platform for UHF Uganda: a **Next.js + TypeScript** front end on a **Laravel** API. I designed the system flows and the database, and I lead the platform's **maintenance and evolution**.
 
 ## Why it matters
 It's a modern, typed web stack applied to one of the most important problems in African health financing.

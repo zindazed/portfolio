@@ -41,7 +41,7 @@ const orderVars = (p: Project) => LENS_IDS.map((l) => `--o-${l}:${p.data.rank[l]
 
     <div class="index" data-reveal>
       <div class="index-head">
-        <h3>All 13 systems</h3>
+        <h3>All {all.length} projects</h3>
         <div class="filters" role="group" aria-label="Filter by my role">
           <button type="button" aria-pressed="true" data-filter="all">All</button>
           {Object.entries(roleLabel).map(([k, v]) => <button type="button" aria-pressed="false" data-filter={k}>{v}</button>)}
@@ -52,7 +52,7 @@ const orderVars = (p: Project) => LENS_IDS.map((l) => `--o-${l}:${p.data.rank[l]
           <li data-role={p.data.roleType}>
             <a href={`/work/${p.id}/`}>
               <span class="y mono">{p.data.year}</span>
-              <span class="n">{p.data.name}<small>{p.data.client}</small></span>
+              <span class="n">{p.data.name}<small>{p.data.client}{p.data.team === 'makerere' && ' · with fellow Makerere students'}</small></span>
               <span class="c mono">{p.data.country}</span>
               <span class="s">{p.data.platform}</span>
               <span class={`role r-${p.data.roleType}`}>{roleLabel[p.data.roleType]}</span>

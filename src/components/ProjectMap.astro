@@ -4,7 +4,7 @@ import { geoMercator, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 import world from 'world-atlas/countries-50m.json';
 import type { Project } from '../lib/projects';
-import { roleLabel } from '../lib/projects';
+import { roleLabel, teamLabel } from '../lib/projects';
 
 interface Props { projects: Project[] }
 const { projects } = Astro.props;
@@ -81,7 +81,7 @@ const years = [...new Set(projects.map((p) => p.data.year))].sort();
           )}
         </g>
       ))}
-      <text x={kampala[0]} y={kampala[1] - R - 34} class="city-label strong" text-anchor="middle">Kampala · {ug.length} systems</text>
+      <text x={kampala[0]} y={kampala[1] - R - 34} class="city-label strong" text-anchor="middle">Kampala · {ug.length} projects</text>
     </g>
     <g class="nodes">
       {nodes.map(({ p, x, y }) => (
@@ -109,7 +109,7 @@ const years = [...new Set(projects.map((p) => p.data.year))].sort();
     <p class="hint">Every dot is a production system. <strong>Hover or tap one.</strong></p>
   </figcaption>
   <script type="application/json" data-map-data set:html={JSON.stringify(Object.fromEntries(projects.map((p) => [p.id, {
-    name: p.data.name, client: p.data.client, year: p.data.year, role: p.data.role, outcome: p.data.outcome, platform: p.data.platform, country: p.data.country,
+    name: p.data.name, client: p.data.client, year: p.data.year, team: teamLabel[p.data.team], role: p.data.role, outcome: p.data.outcome, platform: p.data.platform, country: p.data.country,
   }])))} />
 </figure>
 
@@ -172,6 +172,7 @@ const years = [...new Set(projects.map((p) => p.data.year))].sort();
   :global(.map-card) .meta { font: 0.75rem var(--font-mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
   :global(.map-card) p { margin: 0.3rem 0 0.4rem; font-size: 0.95rem; color: var(--ink-soft); }
   :global(.map-card) a { font-weight: 600; font-size: 0.9rem; }
+  :global(.map-card) .team { font: 0.72rem var(--font-mono); color: var(--accent-2); margin: 0 0 0.4rem; }
 </style>
 
 <script>
@@ -187,7 +188,7 @@ const years = [...new Set(projects.map((p) => p.data.year))].sort();
       nodes.forEach((n) => n.classList.toggle('active', n === el));
       const p = data[el.dataset.node!];
       panel.innerHTML = `<div class="map-card"><div class="meta">${p.year} · ${p.country} · ${p.platform}</div>
-        <h3>${p.name}</h3><p>${p.outcome}</p>
+        <h3>${p.name}</h3><p>${p.outcome}</p><p class="team">With the ${p.team}</p>
         <a href="/work/${el.dataset.node}/">Read the case study →</a></div>`;
     };
     nodes.forEach((n) => {

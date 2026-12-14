@@ -55,7 +55,7 @@ const achievements = extra[lens] ? [extra[lens]!, ...impact] : impact;
     <h2>Projects</h2>
     <ul>
       {projects.map((p) => (
-        <li><b>{p.data.title}</b>, {p.data.client}, {p.data.country} ({p.data.year}). Role: {p.data.role}. Stack: {p.data.stack.join(', ')}.</li>
+        <li><b>{p.data.title}</b>, {p.data.client}, {p.data.country} ({p.data.year}). Team: {p.data.team === 'nwt' ? 'New Wave Technologies' : 'fellow Makerere University students'}. Role: {p.data.role}. Stack: {p.data.stack.join(', ')}.</li>
       ))}
     </ul>
 

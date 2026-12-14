@@ -28,6 +28,8 @@ const projects = defineCollection({
       stack: z.array(z.string()),
       outcome: z.string(),
       featured: z.boolean().default(false),
+      team: z.enum(['nwt', 'makerere']).default('nwt'),
+      link: z.string().url().optional(),
       rank,
       tint: z.enum(['terracotta', 'teal', 'ochre', 'clay']).default('terracotta'),
       cover: image().optional(),

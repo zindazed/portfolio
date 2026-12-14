@@ -16,4 +16,4 @@ outcome: Health workers' licences, issued online by two regulators.
 rank: { govtech: 12, lead: 12, remote: 12, ai: 6 }
 tint: clay
 ---
-Maintenance and evolution of the licensing platform used by two of Uganda's health-profession councils, built in Yii.
+As part of the New Wave Technologies team, I worked on the maintenance and evolution of the licensing platform used by two of Uganda's health-profession councils, built in Yii.

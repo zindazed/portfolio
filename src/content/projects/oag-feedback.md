@@ -28,7 +28,7 @@ arch:
 The Office of the Auditor General audits how public money is spent. Citizens often see the results first: the road, the school, the clinic.
 
 ## What I did
-I helped build the Citizen Feedback **mobile app** (Flutter + Laravel) and now **lead its maintenance and evolution**.
+As part of the New Wave Technologies team, I helped build the Citizen Feedback **mobile app** (Flutter + Laravel) and now **lead its maintenance and evolution**.
 
 ## Why it matters
 Citizen accountability only works if the channel is easy, trustworthy and always up.

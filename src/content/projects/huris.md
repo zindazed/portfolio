@@ -26,7 +26,7 @@ arch:
 The Uganda Human Rights Commission records and follows up human-rights matters through HURIS. Its staff and the public need a reliable way to reach that system from a phone.
 
 ## What I did
-I am the **lead developer** of the HURIS mobile application, built in Flutter with a Laravel backend. I own it from design through delivery and lead its **ongoing maintenance and evolution**.
+As part of the New Wave Technologies team, I am the **lead developer** of the HURIS mobile application, built in Flutter with a Laravel backend. I own it from design through delivery and lead its **ongoing maintenance and evolution**.
 
 ## Why it matters
 Sensitive data and real people sit behind every record. That calls for careful API design, predictable releases and clear ownership of the system after launch.

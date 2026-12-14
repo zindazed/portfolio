@@ -5,7 +5,7 @@ const projects = (await getCollection('projects')).sort((a, b) => b.data.year - 
 type Item = { group: string; label: string; hint?: string; href?: string; action?: string; arg?: string; keys?: string };
 const items: Item[] = [
   ...[
-    ['Home', '/#top'], ['Selected work', '/#work'], ['How I build', '/#build'],
+    ['Home', '/#top'], ['Selected work', '/#work'], ['How it’s built', '/#build'],
     ['Experience', '/#experience'], ['Education', '/#education'], ['Skills', '/#skills'], ['Contact', '/#contact'],
   ].map(([label, href]) => ({ group: 'Go to', label, href })),
   ...projects.map((p) => ({ group: 'Projects', label: p.data.name, hint: `${p.data.clientShort} · ${p.data.year}`, href: `/work/${p.id}/`, keys: `${p.data.client} ${p.data.stack.join(' ')}` })),

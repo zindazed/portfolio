@@ -26,7 +26,7 @@ arch:
 Public contracts in Uganda are monitored by PPDA. Much of that monitoring happens away from a desk, but the contract records lived in a web system.
 
 ## What I did
-I was **lead developer** of the mobile app that brings the Contract Management System to a phone. I designed the screens in Figma, designed the REST API the app talks to, and built the app in Flutter on a Laravel backend. Since launch I have led its **maintenance and evolution**: new requirements, fixes and releases.
+As part of the New Wave Technologies team, I was **lead developer** of the mobile app that brings the Contract Management System to a phone. I designed the screens in Figma, designed the REST API the app talks to, and built the app in Flutter on a Laravel backend. Since launch I have led its **maintenance and evolution**: new requirements, fixes and releases.
 
 ## Why it matters
 Procurement oversight is only as good as the information officers can reach. A dependable mobile client turns a back-office system into a field tool.

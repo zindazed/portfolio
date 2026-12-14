@@ -16,4 +16,4 @@ outcome: A cross-border build for a Tanzanian accountability institute.
 rank: { govtech: 7, lead: 8, remote: 6, ai: 9 }
 tint: ochre
 ---
-Built with the team as a Flutter mobile app on a Laravel backend for the Wajibu Institute in Tanzania.
+As part of the New Wave Technologies team, I helped build a Flutter mobile app on a Laravel backend for the Wajibu Institute in Tanzania.

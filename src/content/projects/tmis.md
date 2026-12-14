@@ -16,4 +16,4 @@ outcome: Kept a national education system healthy on a legacy stack.
 rank: { govtech: 11, lead: 11, remote: 11, ai: 13 }
 tint: terracotta
 ---
-Maintenance and evolution of the Ministry of Education's TMIS web system, built in CodeIgniter.
+As part of the New Wave Technologies team, I worked on the maintenance and evolution of the Ministry of Education's TMIS web system, built in CodeIgniter.

@@ -17,4 +17,4 @@ rank: { govtech: 10, lead: 7, remote: 9, ai: 2 }
 tint: ochre
 cover: ../../assets/projects/p2-min.jpg
 ---
-Built with the team: an analytics dashboard (ReactJS + Laravel) over Nice House of Plastics' sales data.
+As part of the New Wave Technologies team, I helped build an analytics dashboard (ReactJS + Laravel) over Nice House of Plastics' sales data.

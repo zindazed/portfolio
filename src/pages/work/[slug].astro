@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import Device from '../../components/Device.astro';
-import { allProjects, roleLabel, type Project } from '../../lib/projects';
+import { allProjects, teamLabel, type Project } from '../../lib/projects';
 
 export async function getStaticPaths() {
   const items = (await allProjects()).sort((a, b) => a.data.rank.govtech - b.data.rank.govtech);
@@ -24,11 +24,12 @@ const tint = `var(--${d.tint === 'teal' ? 'accent-2' : d.tint === 'ochre' ? 'gol
       <p class="eyebrow">{d.year} · {d.client} · {d.country}</p>
       <h1>{d.name}</h1>
       <p class="outcome">{d.outcome}</p>
+      {d.link && <p class="ext"><a class="btn" href={d.link} target="_blank" rel="noopener">Open the prototype ↗</a></p>}
       <dl class="facts">
         <div><dt>My role</dt><dd>{d.role}</dd></div>
         <div><dt>Platform</dt><dd>{d.platform}</dd></div>
         <div><dt>Client</dt><dd>{d.client}</dd></div>
-        <div><dt>Type</dt><dd>{roleLabel[d.roleType]}</dd></div>
+        <div><dt>Team</dt><dd>{teamLabel[d.team]}</dd></div>
       </dl>
     </header>
 

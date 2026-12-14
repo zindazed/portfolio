@@ -16,4 +16,4 @@ outcome: A ministry's public face, built with React and Laravel.
 rank: { govtech: 8, lead: 10, remote: 8, ai: 11 }
 tint: teal
 ---
-Built with the team: a ReactJS front end on Laravel for the Ministry of Water and Environment.
+As part of the New Wave Technologies team, I helped build a ReactJS front end on Laravel for the Ministry of Water and Environment.

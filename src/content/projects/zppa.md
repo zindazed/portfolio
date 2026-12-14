@@ -16,4 +16,4 @@ outcome: Making sure Zambia's procurement platform does what the law needs it to
 rank: { govtech: 5, lead: 9, remote: 7, ai: 10 }
 tint: teal
 ---
-System testing and quality assurance for the Zambia Public Procurement Authority's web system.
+As part of the New Wave Technologies team, I carried out system testing and quality assurance for the Zambia Public Procurement Authority's web system.

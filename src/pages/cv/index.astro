@@ -59,7 +59,7 @@ const sk = [...skills].sort((a, b) => a.lens.govtech - b.lens.govtech);
               <span>{job.start} – {job.end}</span>
             </div>
             <p class="ladder">{job.progression.map((r, i) => <span>{i > 0 && <i>→</i>}{r}</span>)}</p>
-            <ul>{[0, 3, 4, 5].map((i) => <li>{job.highlights[i]}</li>)}</ul>
+            <ul>{[0, 3, 5].map((i) => <li>{job.highlights[i]}</li>)}</ul>
           </div>
         </div>
 
@@ -81,12 +81,12 @@ const sk = [...skills].sort((a, b) => a.lens.govtech - b.lens.govtech);
 
     <!-- PAGE 2 -->
     <section class="page">
-      <h2 class="big">All 13 systems, at a glance</h2>
-      <p class="lede">Built, led, maintained or tested at New Wave Technologies, 2023 to the present. Case studies at <b>zindazed.com/work</b>.</p>
+      <h2 class="big">13 systems with the New Wave Technologies team</h2>
+      <p class="lede">Built, led, maintained or tested as part of the team, 2023 to the present. Case studies at <b>zindazed.com/work</b>.</p>
       <table class="matrix">
         <thead><tr><th>Year</th><th>System</th><th>Client</th><th>Role</th><th>Stack</th></tr></thead>
         <tbody>
-          {projects.map((p) => (
+          {projects.filter((p) => p.data.team === 'nwt').map((p) => (
             <tr>
               <td class="y">{p.data.year}</td>
               <td><b>{p.data.name}</b><small>{p.data.platform.split('·')[0].trim()}</small></td>
@@ -111,6 +111,8 @@ const sk = [...skills].sort((a, b) => a.lens.govtech - b.lens.govtech);
         <div>
           <h2>Also</h2>
           {sk.slice(5).map((s) => <div class="sk"><h4>{s.group}</h4><p>{s.items.join(' · ')}</p></div>)}
+          <h2>With Makerere colleagues</h2>
+          {projects.filter((p) => p.data.team === 'makerere').map((p) => <div class="sk"><h4>{p.data.name}</h4><p>{p.data.platform}</p></div>)}
           <h2>References</h2>
           <p class="ref">Available on request, including New Wave Technologies leadership and Makerere University faculty.</p>
         </div>

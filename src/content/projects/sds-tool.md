@@ -16,4 +16,4 @@ outcome: Helped migrate a live government system to a modern Next.js front end.
 rank: { govtech: 9, lead: 6, remote: 10, ai: 12 }
 tint: clay
 ---
-Maintained the system, which was originally built in Laravel with Livewire and later migrated to a Next.js front end.
+As part of the New Wave Technologies team, I worked on the maintenance of the system, which was originally built in Laravel with Livewire and later migrated to a Next.js front end.

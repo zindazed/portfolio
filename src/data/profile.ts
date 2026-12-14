@@ -26,7 +26,7 @@ export const profile = {
   web3formsKey: '',
   status: 'Software Developer · New Wave Technologies, Kampala',
   stats: [
-    { value: 13, suffix: '', label: 'production systems shipped or maintained' },
+    { value: 13, suffix: '', label: 'production systems, with the New Wave Technologies team' },
     { value: 12, suffix: '', label: 'government & private institutions served' },
     { value: 3, suffix: '', label: 'countries: Uganda, Zambia, Tanzania' },
     { value: 6, suffix: '', label: 'systems I lead or have led' },
@@ -47,46 +47,46 @@ export const lenses: Record<
   govtech: {
     label: 'Public systems',
     title: 'Software Engineer · Digital Public Systems',
-    headline: 'I build the software public institutions run on.',
-    sub: 'Health records that sync to DHIS2 from clinics with no signal. Procurement oversight for PPDA. Human-rights case management for UHRC. Thirteen systems, three countries, built to be relied on.',
+    headline: 'Building the software public institutions run on.',
+    sub: 'Health records that sync to DHIS2 from clinics with no signal. Procurement oversight for PPDA. Human-rights case management for UHRC. Thirteen systems across three countries, built as part of the New Wave Technologies team.',
     proof: [
       'Lead developer of the PPDA Contract Management app and the UHRC HURIS app',
       'Offline-first health records system syncing to DHIS2 for UHF Uganda',
       'QA for Zambia’s public procurement authority (ZPPA)',
     ],
     summary:
-      'Software engineer who builds and maintains the systems public institutions depend on. Over three years at New Wave Technologies I have contributed to 13 production systems for ministries, regulators and health bodies in Uganda, Zambia and Tanzania, and I lead the development and long-term maintenance of six of them. I work across the whole stack: Flutter mobile and offline-first desktop apps, Laravel and Next.js platforms, REST APIs and integrations with national systems such as DHIS2.',
+      'Software engineer building and maintaining the systems public institutions depend on. As part of the New Wave Technologies team, I have contributed to 13 production systems for ministries, regulators and health bodies in Uganda, Zambia and Tanzania over three years, and I lead the development and long-term maintenance of six of them. The work spans the whole stack: Flutter mobile and offline-first desktop apps, Laravel and Next.js platforms, REST APIs and integrations with national systems such as DHIS2.',
   },
   lead: {
     label: 'Leadership',
     title: 'Lead Mobile & Full-Stack Engineer',
-    headline: 'I lead the teams that ship the app and the platform behind it.',
-    sub: 'Joined New Wave Technologies as a junior in 2023. Today I lead six of the thirteen production systems I’ve worked on, owning the Flutter apps, the Laravel or Next.js platforms behind them, and the years of evolution that follow launch.',
+    headline: 'Leading the teams that ship the app and the platform behind it.',
+    sub: 'Joined the New Wave Technologies team as a junior developer in 2023. Of the thirteen production systems I’ve worked on with that team, I now lead six: the Flutter apps, the Laravel or Next.js platforms behind them, and their evolution after launch.',
     proof: [
       'Team lead, NHOP Sales mobile app (Flutter + Laravel)',
       'Lead developer: PPDA CMS, UHRC HURIS, UHF CBHI',
       'Junior → Developer → Lead in three years',
     ],
     summary:
-      'Mobile and full-stack engineer who leads delivery end to end: Figma mockups, system and database design, Flutter apps, Laravel and Next.js platforms, and the maintenance that keeps them alive after launch. I joined New Wave Technologies as a junior developer in 2023 and now lead six of the 13 production systems I have contributed to, including the team behind the Nice House of Plastics sales app.',
+      'Mobile and full-stack engineer who leads delivery end to end: Figma mockups, system and database design, Flutter apps, Laravel and Next.js platforms, and the maintenance that keeps them alive after launch. I joined the New Wave Technologies team as a junior developer in 2023 and now lead six of the 13 production systems I have contributed to with that team, including the team that built the Nice House of Plastics sales app.',
   },
   remote: {
     label: 'Product',
     title: 'Product Engineer · Flutter, Laravel, Next.js',
     headline: 'Cross-platform products, from mockup to production.',
-    sub: 'Flutter apps and Laravel / Next.js platforms for clients in Uganda, Zambia and Tanzania, each taken from Figma design and data model through API, release and long-term maintenance.',
+    sub: 'Flutter apps and Laravel / Next.js platforms built with the New Wave Technologies team for clients in Uganda, Zambia and Tanzania, each taken from Figma design and data model through API, release and long-term maintenance.',
     proof: [
       'Figma mockup to production API, owned end to end',
       'Clients in Uganda, Zambia and Tanzania',
       'Git-based delivery on GitHub and GitLab',
     ],
     summary:
-      'Product engineer shipping cross-platform Flutter apps and Laravel / Next.js web platforms for clients across Uganda, Zambia and Tanzania. I take features from Figma mockup and database design through REST API, release and maintenance, in Git-based teams on GitHub and GitLab. Based in Kampala (UTC+3).',
+      'Product engineer who, as part of the New Wave Technologies team, ships cross-platform Flutter apps and Laravel / Next.js web platforms for clients across Uganda, Zambia and Tanzania. I take features from Figma mockup and database design through REST API, release and maintenance, in Git-based teams on GitHub and GitLab. Based in Kampala (UTC+3).',
   },
   ai: {
     label: 'Data & AI',
     title: 'Software Engineer · Data & AI (MSc in progress)',
-    headline: 'I build the systems that move health data, and I study what it can learn.',
+    headline: 'Building the systems that move health data, and studying what it can learn.',
     sub: 'An offline-first medical records system that syncs to DHIS2. Analytics dashboards for sales and health reporting. An MSc in Computer Science (AI & Data Science) at Makerere University, completing in 2027.',
     proof: [
       'MSc Computer Science, AI & Data Science, Makerere (2027)',
@@ -107,7 +107,7 @@ export const experience = [
     end: 'Present',
     progression: ['Junior Software Developer', 'Software Developer', 'Team & Technical Lead on key accounts'],
     highlights: [
-      'Contributed to 13 production systems for 12 government and private-sector clients in Uganda, Zambia and Tanzania.',
+      'As part of the New Wave Technologies team, contributed to 13 production systems for 12 government and private-sector clients in Uganda, Zambia and Tanzania.',
       'Lead the team that built the Nice House of Plastics sales app (Flutter + Laravel, 2025).',
       'Lead developer, and lead for ongoing maintenance and evolution, of PPDA CMS (2024), UHRC HURIS (2026) and UHF CBHI (2026).',
       'Lead the maintenance and evolution of the UHF Medical Records & Data Reporting System and the OAG Citizen Feedback app.',
@@ -175,7 +175,7 @@ export const education = [
     school: 'Makerere University',
     place: 'Kampala',
     years: '2019 – 2023',
-    note: 'Software design, development and maintenance. Final-year project supervised by Dr. Mary Nsabagwa.',
+    note: 'Software design, development and maintenance. Final-year project supervised by Dr. Mary Nsabagwa. Built a vital-monitoring app design and an Android finance app with fellow Makerere students.',
   },
 ];
 

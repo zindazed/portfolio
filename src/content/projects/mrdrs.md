@@ -29,7 +29,7 @@ arch:
 Many health facilities can't count on the internet. Records still have to be kept, and reporting still has to reach **DHIS2**, the national health information system.
 
 ## What I did
-I joined the development team that built MRDRS, a **desktop, offline-first** Flutter application that **syncs with DHIS2**. Today I **lead its maintenance and evolution**.
+As part of the New Wave Technologies team, I helped build MRDRS, a **desktop, offline-first** Flutter application that **syncs with DHIS2**. Today I **lead its maintenance and evolution**.
 
 ## Why it matters
 Offline-first sync is one of the hardest problems in software, and in health it's the difference between data and no data.

@@ -26,7 +26,7 @@ arch:
 Nice House of Plastics is one of Uganda's best-known manufacturers. It sells through a network of agents and customers across the country, and it needed one tool for that sales force.
 
 ## What I did
-I was **team lead** for the NHOP Sales mobile application: I coordinated the development team and shipped a Flutter app on a Laravel backend. I had already worked on the company's **analytics dashboard** (ReactJS + Laravel, 2024), so I knew the data the app had to feed.
+As part of the New Wave Technologies team, I was **team lead** for the NHOP Sales mobile application: I coordinated the development team and shipped a Flutter app on a Laravel backend. I had already worked on the company's **analytics dashboard** (ReactJS + Laravel, 2024), so I knew the data the app had to feed.
 
 ## Why it matters
 A commercial product where daily sales depend on the app working, delivered by a team I led.

@@ -7,8 +7,9 @@ import { roleLabel } from '../lib/projects';
 interface Props { projects: Project[] }
 const { projects } = Astro.props;
 const job = experience[0];
-const byYear = [...projects].sort((a, b) => a.data.year - b.data.year);
-const counts = Object.keys(roleLabel).map((k) => ({ k, label: roleLabel[k], n: projects.filter((p) => p.data.roleType === k).length }));
+const nwt = projects.filter((p) => p.data.team === 'nwt');
+const byYear = [...nwt].sort((a, b) => a.data.year - b.data.year);
+const counts = Object.keys(roleLabel).map((k) => ({ k, label: roleLabel[k], n: nwt.filter((p) => p.data.roleType === k).length }));
 const q = testimonials[0];
 ---
 <section class="section xp" id="experience">
@@ -16,7 +17,7 @@ const q = testimonials[0];
     <header class="section-head" data-reveal>
       <span class="eyebrow">Experience</span>
       <h2>From junior to lead in three years.</h2>
-      <p>One company, thirteen systems, and steadily more responsibility. I was trusted with the next system because the last one worked.</p>
+      <p>Thirteen systems with the New Wave Technologies team, and steadily more responsibility: from team member to lead on six of them.</p>
     </header>
 
     <div class="grid">
@@ -34,7 +35,7 @@ const q = testimonials[0];
         <ul class="hl">{job.highlights.map((h) => <li>{h}</li>)}</ul>
 
         <div class="roles">
-          <p class="mono cap">My role on each of the 13 systems</p>
+          <p class="mono cap">My role on each of the {nwt.length} New Wave Technologies systems</p>
           <div class="strip" role="img" aria-label={counts.map((c) => `${c.n} ${c.label}`).join(', ')}>
             {byYear.map((p) => <a href={`/work/${p.id}/`} class={`cell r-${p.data.roleType}`} title={`${p.data.name} (${p.data.year}): ${roleLabel[p.data.roleType]}`}><span>{p.data.year.toString().slice(2)}</span></a>)}
           </div>
