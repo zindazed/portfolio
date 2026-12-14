@@ -38,6 +38,7 @@ The **Contract Monitoring System** app, a Flutter app on PPDA's Contract Managem
 - **Project reports** with at least three photos as evidence, and resubmission when a report is rejected
 - **Follow-ups, checklists and defects** to track what was found and what has to be fixed
 - **Polls** for collecting views
+- **Offline sync**, so reports can be written with no signal and sent later
 - **Notifications**, a user manual, FAQs and account management, including deactivation
 
 ## What I did

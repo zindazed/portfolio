@@ -36,7 +36,7 @@ Many Ugandan health facilities can't count on the internet. Patients still have 
 MRDRS runs a facility's daily work on its own computers and phones: patients and visits, triage, lab and imaging, prescriptions and pharmacy stock, billing, and the Ministry's registers (outpatient, inpatient, antenatal, maternity, family planning, HIV and child health). Everything is stored on the device first, so the facility keeps working with no connection. The HMIS 033b, 105, 106a and 108 reports are counted from those records and sent to DHIS2 through the server, so no DHIS2 account ever sits on a facility's device.
 
 ## What I did
-As part of the New Wave Technologies team, I joined the app in 2025 and now **lead its maintenance and evolution**: over 170 of its commits are mine. My work includes:
+As part of the New Wave Technologies team, I have worked on the app since 2023 and now **lead its maintenance and evolution**: over 170 of its commits are mine. My work includes:
 
 - **The offline sync rollout** (2026): moving facilities onto two-way sync in stages, then making the sync **self-correcting**, so a device that falls out of step repairs itself instead of losing data.
 - **Clinical modules**: triage and outpatient, pharmacy, billing fixes, stock, and the DHIS2 report changes.

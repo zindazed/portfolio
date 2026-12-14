@@ -22,6 +22,8 @@ Edit `src/data/profile.ts` (identity, lenses, skills, testimonials) and `src/con
 - [ ] The "12 institutions" count, and "6 systems I lead or have led": PPDA CMS, HURIS, CBHI, NHOP Sales, plus lead maintenance on MRDRS and OAG.
 - [ ] Your BSc final-year project title, and your MSc research topic (for the AI/Data lens).
 - [ ] Any certifications, awards, hackathons or talks.
+- [ ] **HealthHub (2024)**: the health app with AI-powered search (Health_AI: Flask, LangChain, Mixtral via Groq). Who was the client, and did you write the Health_AI service itself or only integrate it in the app? It is mentioned on the Data & AI focus; it could get its own case study.
+- [ ] **NESIS**: confirm the open-source contribution can be listed (2 merged PRs to ametnes/nesis, May–June 2024).
 - [ ] Makerere collaborations (`vital-monitoring.md`): the year (set to 2023 for now) and the project or course it was for.
 
 ## 3. Photo

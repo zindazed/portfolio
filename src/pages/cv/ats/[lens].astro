@@ -52,10 +52,10 @@ const achievements = extra[lens] ? [extra[lens]!, ...impact] : impact;
     <p>{job.start} – {job.end} (progressed from {job.progression[0]})</p>
     <ul>{job.highlights.map((h) => <li>{h}</li>)}</ul>
 
-    <h2>Projects</h2>
+    <h2>Projects (New Wave Technologies team unless noted)</h2>
     <ul>
       {projects.map((p) => (
-        <li><b>{p.data.title}</b>, {p.data.client}, {p.data.country} ({p.data.year}). Team: {p.data.team === 'nwt' ? 'New Wave Technologies' : 'fellow Makerere University students'}. Role: {p.data.role}. Stack: {p.data.stack.join(', ')}.</li>
+        <li><b>{p.data.name}</b>, {p.data.clientShort}, {p.data.country} ({p.data.year}){p.data.team === 'makerere' && ', with Makerere University students'}. {p.data.role}. {p.data.stack.slice(0, 5).join(', ')}.</li>
       ))}
     </ul>
 

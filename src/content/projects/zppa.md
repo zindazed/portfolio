@@ -33,4 +33,6 @@ As part of the New Wave Technologies team, I carried out system testing and **pe
 - **Stress test**: ramping until something gives.
 - **True stress test**: ramping in stages to **3,000 concurrent users** over 34 minutes, with retries, and set to stop only if errors stayed above 30% for 45 seconds. The system served **1.88 million requests**, **99% successfully**, with 95% answered in under **335 ms**.
 
+I also ran **two rounds of automated security testing** (OWASP ZAP) on the procurement portal's staging system, in April and June 2026, before it went to production.
+
 On the way I found that the first stress run was limited by the testing machine, not the server: Windows ran out of network ports at 500 users. I widened the port range and re-ran, so the results measure ZPPA's system.

@@ -87,14 +87,14 @@ export const lenses: Record<
     label: 'Data & AI',
     title: 'Software Engineer · Data & AI (MSc in progress)',
     headline: 'Building the systems that move health data, and studying what it can learn.',
-    sub: 'An offline-first medical records system that syncs to DHIS2. Analytics dashboards for sales and health reporting. An MSc in Computer Science (AI & Data Science) at Makerere University, completing in 2027.',
+    sub: 'An offline-first medical records system that reports to DHIS2. Analytics over a national manufacturer’s sales. AI-powered search in a health app, and merged contributions to an open-source RAG platform. An MSc in Computer Science (AI & Data Science) at Makerere University, completing in 2027.',
     proof: [
       'MSc Computer Science, AI & Data Science, Makerere (2027)',
       'Built DHIS2 data sync for an offline-first medical records system',
-      'Analytics dashboards for NHOP sales and UHF reporting',
+      'Merged contributions to Nesis, an open-source RAG knowledge platform',
     ],
     summary:
-      'Software engineer working across production data systems and AI, with a background in the systems that generate and move the data: an offline-first medical records platform that syncs with DHIS2, analytics dashboards, and REST APIs integrating national systems. Currently completing an MSc in Computer Science (AI and Data Science) at Makerere University, expected 2027.',
+      'Software engineer working across production data systems and AI, with a background in the systems that generate and move the data: an offline-first medical records platform that syncs with DHIS2, analytics dashboards, and REST APIs integrating national systems. Integrated LLM-powered semantic search into a health app (2024) and contributed merged pull requests to Nesis, an open-source RAG platform. Currently completing an MSc in Computer Science (AI and Data Science) at Makerere University, expected 2027.',
   },
 };
 
