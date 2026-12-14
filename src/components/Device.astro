@@ -27,7 +27,7 @@ const kind = /^mobile/i.test(platform) ? 'phone' : /^desktop/i.test(platform) ? 
 <style>
   .device { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; }
   .browser, .window { border-radius: 12px; width: 100%; }
-  .phone { border-radius: 26px; width: 46%; margin-inline: auto; border: 6px solid var(--ink); }
+  .phone { border-radius: 26px; width: 46%; margin-inline: auto; border: 5px solid #1c232d; }
   .bar { display: flex; gap: 5px; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--line); }
   .bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
   .phone .bar { justify-content: center; } .phone .bar i { display: none; }
@@ -37,7 +37,7 @@ const kind = /^mobile/i.test(platform) ? 'phone' : /^desktop/i.test(platform) ? 
   .phone .screen { aspect-ratio: 9 / 16; }
   .screen :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
   .sketch { display: flex; height: 100%; }
-  .side { width: 22%; background: color-mix(in srgb, var(--tint) 85%, var(--ink)); }
+  .side { width: 22%; background: color-mix(in srgb, var(--tint) 22%, var(--bg)); border-right: 1px solid var(--line); }
   .phone .side { display: none; }
   .main { flex: 1; padding: 9%; display: flex; flex-direction: column; gap: 7%; }
   .main span { display: block; border-radius: 4px; background: color-mix(in srgb, var(--ink) 10%, transparent); }

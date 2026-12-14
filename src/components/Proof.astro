@@ -24,21 +24,20 @@ import { profile, clients } from '../data/profile';
 </section>
 
 <style>
-  .proof-strip { background: var(--ink); color: var(--bg); padding-bottom: 3.5rem; }
+  .proof-strip { background: var(--panel); border-block: 1px solid var(--line); padding-bottom: 3.5rem; }
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; padding-block: 3.5rem 2.5rem; }
-  .stat { border-left: 2px solid var(--gold); padding-left: 1.1rem; }
-  .num { display: block; font: 600 var(--step-4)/1 var(--font-display); color: var(--gold); font-variant-numeric: tabular-nums; }
-  .lbl { display: block; margin-top: 0.6rem; font-size: 0.92rem; opacity: 0.8; max-width: 16rem; }
-  .marquee { overflow: hidden; border-block: 1px solid color-mix(in srgb, var(--bg) 18%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .stat { border-left: 1px solid var(--line-strong); padding-left: 1.1rem; position: relative; }
+  .stat::before { content: ''; position: absolute; left: -1px; top: 0; height: 2.2rem; width: 2px; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+  .num { display: block; font: 600 var(--step-4)/1 var(--font-display); color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
+  .lbl { display: block; margin-top: 0.7rem; font: 0.74rem/1.5 var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); max-width: 16rem; }
+  .marquee { overflow: hidden; border-block: 1px solid var(--line); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
   .track { display: flex; width: max-content; animation: slide 55s linear infinite; }
   .marquee:hover .track { animation-play-state: paused; }
   ul { display: flex; list-style: none; margin: 0; padding: 0; }
-  li { display: flex; align-items: baseline; gap: 0.6rem; padding: 1.1rem 2.2rem; border-right: 1px solid color-mix(in srgb, var(--bg) 14%, transparent); white-space: nowrap; }
+  li { display: flex; align-items: baseline; gap: 0.6rem; padding: 1.1rem 2.2rem; border-right: 1px solid var(--line); white-space: nowrap; }
   li b { font: 600 1.35rem var(--font-display); }
-  li span { font-size: 0.82rem; opacity: 0.65; }
-  li i { font: normal 0.7rem var(--font-mono); color: var(--gold); }
+  li span { font-size: 0.82rem; color: var(--ink-soft); }
+  li i { font: normal 0.7rem var(--font-mono); color: var(--accent-2); }
   @keyframes slide { to { transform: translateX(-50%); } }
-  .bridge { color: color-mix(in srgb, var(--bg) 75%, transparent); }
-  .bridge::after { color: var(--gold); }
   @media (max-width: 800px) { .stats { grid-template-columns: repeat(2, 1fr); } }
 </style>

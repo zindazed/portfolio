@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 const { p, next } = Astro.props as { p: Project; next: Project };
 const { Content } = await render(p);
 const d = p.data;
-const tint = `var(--${d.tint === 'teal' ? 'accent-2' : d.tint === 'ochre' ? 'gold' : d.tint === 'clay' ? 'clay' : 'accent'})`;
+const tint = `var(--${d.tint === 'teal' ? 'accent-2' : d.tint === 'ochre' ? 'gold' : d.tint === 'clay' ? 'team' : 'accent'})`;
 ---
 <Base title={`${d.name}: ${d.client} · Zindazed Kasauli`} description={`${d.outcome} ${d.role}. ${d.platform}.`}>
   <Nav />
@@ -75,12 +75,12 @@ const tint = `var(--${d.tint === 'teal' ? 'accent-2' : d.tint === 'ochre' ? 'gol
   .case { padding-top: 7rem; }
   .back { text-decoration: none; color: var(--ink-soft); display: inline-block; margin-bottom: 2rem; }
   .eyebrow { color: var(--tint); }
-  h1 { font-size: var(--step-4); margin: 1rem 0; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; }
-  .outcome { font: 400 var(--step-2)/1.25 var(--font-display); color: var(--ink-soft); max-width: 40rem; }
-  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2.5rem 0 0; padding-top: 1.5rem; border-top: 2px solid var(--ink); }
+  h1 { font-size: var(--step-4); margin: 1rem 0; }
+  .outcome { font: 400 var(--step-2)/1.3 var(--font-display); letter-spacing: -0.02em; color: var(--ink-soft); max-width: 40rem; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line-strong); }
   dt { font: 600 0.7rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); }
   dd { margin: 0.3rem 0 0; font-weight: 500; }
-  .hero-art { margin-block: 3rem; padding: clamp(1.5rem, 5vw, 4rem); border-radius: calc(var(--radius) + 6px); background: linear-gradient(150deg, color-mix(in srgb, var(--tint) 30%, var(--bg)), var(--bg-2)); display: flex; justify-content: center; }
+  .hero-art { margin-block: 3rem; padding: clamp(1.5rem, 5vw, 4rem); border-radius: calc(var(--radius) + 6px); border: 1px solid var(--line); background: radial-gradient(90% 80% at 50% 0%, color-mix(in srgb, var(--tint) 16%, transparent), transparent 70%), linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 32px, var(--bg-2); display: flex; justify-content: center; }
   .hero-art :global(.browser), .hero-art :global(.window) { max-width: 820px; }
   .hero-art :global(.phone) { width: min(300px, 70%); }
   .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; margin-bottom: 3rem; }
@@ -89,25 +89,26 @@ const tint = `var(--${d.tint === 'teal' ? 'accent-2' : d.tint === 'ochre' ? 'gol
   .prose :global(h2) { font-size: var(--step-2); margin: 2.2rem 0 0.8rem; }
   .prose :global(h2:first-child) { margin-top: 0; }
   .prose :global(p) { font-size: var(--step-1); line-height: 1.6; color: color-mix(in srgb, var(--ink) 88%, transparent); }
-  .prose :global(strong) { color: var(--ink); background: linear-gradient(transparent 62%, color-mix(in srgb, var(--gold) 40%, transparent) 0); }
+  .prose :global(strong) { color: var(--ink); background: linear-gradient(transparent 70%, color-mix(in srgb, var(--accent) 30%, transparent) 0); }
   aside h2 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-soft); margin: 0 0 0.8rem; font-weight: 600; }
   aside { position: sticky; top: 6rem; align-self: start; }
   .stack { list-style: none; padding: 0; margin: 0 0 2.2rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .stack li { font: 500 0.82rem var(--font-mono); padding: 0.4em 0.75em; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); }
+  .stack li { font: 500 0.82rem var(--font-mono); padding: 0.4em 0.75em; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); }
   .arch { list-style: none; padding: 0; margin: 0; counter-reset: a; }
   .arch li { position: relative; padding: 0 0 1.4rem 2.2rem; counter-increment: a; animation: rise 0.6s var(--ease) both; animation-delay: var(--d); }
-  .arch li::before { content: counter(a); position: absolute; left: 0; top: 0; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--tint); color: #fff; font: 600 0.75rem/1.5rem var(--font-mono); text-align: center; }
+  .arch li::before { content: counter(a); position: absolute; left: 0; top: 0; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--tint); color: var(--on-accent); font: 600 0.75rem/1.5rem var(--font-mono); text-align: center; }
   .arch li:not(:last-child)::after { content: ''; position: absolute; left: 0.72rem; top: 1.7rem; bottom: 0.2rem; border-left: 2px dashed var(--line); }
   .arch b { display: block; }
   .arch span { color: var(--ink-soft); font-size: 0.92rem; }
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
   .gallery { display: grid; gap: 1rem; padding-bottom: 4rem; }
   .gallery :global(img) { border-radius: var(--radius); border: 1px solid var(--line); width: 100%; height: auto; }
-  .next { display: block; background: var(--ink); color: var(--bg); text-decoration: none; padding-block: clamp(3rem, 8vw, 5rem); transition: background 0.3s; }
-  .next:hover { background: var(--tint); color: #fff; }
+  .next { display: block; background: var(--panel); border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; padding-block: clamp(3rem, 8vw, 5rem); transition: background 0.3s; }
+  .next:hover { background: color-mix(in srgb, var(--tint) 14%, var(--panel)); color: var(--ink); }
+  .next .mono { color: var(--tint); }
   .next > span { display: flex; flex-direction: column; gap: 0.6rem; }
   .next strong { font: 600 var(--step-4)/1 var(--font-display); }
-  .next em { font: italic var(--step-1) var(--font-display); opacity: 0.8; }
+  .next em { font: normal var(--step-1) var(--font-body); color: var(--ink-soft); }
   @media (max-width: 860px) {
     .facts { grid-template-columns: 1fr 1fr; }
     .body { grid-template-columns: 1fr; }

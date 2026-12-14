@@ -7,9 +7,6 @@ export function setLens(id: string, opts: { animate?: boolean } = {}) {
   const changed = d.dataset.lens !== id;
   d.dataset.lens = id;
   try { localStorage.setItem('lens', id); } catch {}
-  const url = new URL(location.href);
-  url.searchParams.set('lens', id);
-  history.replaceState(null, '', url);
   document.querySelectorAll<HTMLButtonElement>('[data-lens-btn]').forEach((b) =>
     b.setAttribute('aria-pressed', String(b.dataset.lensBtn === id)),
   );

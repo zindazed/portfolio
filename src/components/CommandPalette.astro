@@ -14,7 +14,7 @@ const items: Item[] = [
   { group: 'Actions', label: 'Download ATS-friendly CV', hint: 'PDF, matches current lens', action: 'ats' },
   { group: 'Actions', label: 'Copy email address', hint: profile.email, action: 'copy', arg: profile.email },
   { group: 'Actions', label: 'WhatsApp Zindazed', hint: profile.phone, href: `https://wa.me/${profile.whatsapp}` },
-  { group: 'Actions', label: 'Toggle dark mode', action: 'theme' },
+  { group: 'Actions', label: 'Toggle light / dark mode', action: 'theme' },
   { group: 'Actions', label: 'View printable CV page', href: '/cv/' },
   { group: 'Actions', label: 'hire zindazed', hint: 'you know you want to', action: 'hire', keys: 'hire recruit offer job' },
 ];
@@ -35,7 +35,7 @@ const items: Item[] = [
 
 <style>
   .palette { border: 0; padding: 0; background: transparent; width: min(640px, 92vw); margin: 12vh auto auto; color: var(--ink); }
-  .palette::backdrop { background: rgba(23, 16, 12, 0.5); backdrop-filter: blur(4px); }
+  .palette::backdrop { background: rgba(3, 5, 8, 0.7); backdrop-filter: blur(4px); }
   .palette[open] .box { animation: pop 0.25s var(--ease); }
   @keyframes pop { from { transform: translateY(10px) scale(0.98); opacity: 0; } }
   .box { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.5); overflow: hidden; }
@@ -49,7 +49,7 @@ const items: Item[] = [
   :global(.pal-item[aria-selected='true']) { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
   :global(.pal-empty) { padding: 1.2rem; color: var(--ink-soft); }
   .foot { display: flex; gap: 1.2rem; padding: 0.7rem 1.1rem; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.7rem; margin: 0; }
-  .fab { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; width: 3.2rem; height: 3.2rem; border-radius: 50%; border: 0; background: var(--ink); color: var(--bg); font-size: 1.3rem; box-shadow: var(--shadow); cursor: pointer; display: none; }
+  .fab { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; width: 3.2rem; height: 3.2rem; border-radius: 12px; border: 0; background: var(--accent); color: var(--on-accent); font-size: 1.3rem; box-shadow: var(--shadow); cursor: pointer; display: none; }
   @media (hover: none), (max-width: 760px) { .fab { display: block; } }
   :global(.confetti) { position: fixed; top: -20px; width: 12px; height: 12px; z-index: 300; pointer-events: none; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 </style>
@@ -90,7 +90,7 @@ const items: Item[] = [
     list.querySelector(`#pal-${sel}`)?.scrollIntoView({ block: 'nearest' });
   };
   const confetti = () => {
-    const colors = ['#c4532d', '#d9a441', '#1f6f6b', '#8a4b2f'];
+    const colors = ['#ffb020', '#ffd27a', '#3dd6e0', '#e8edf2'];
     for (let i = 0; i < 90; i++) {
       const c = document.createElement('i');
       c.className = 'confetti';
@@ -115,7 +115,10 @@ const items: Item[] = [
     }
     if (it.href) {
       if (it.href.startsWith('http')) open(it.href, '_blank', 'noopener');
-      else location.href = it.href;
+      else if (it.href.startsWith('/#') && location.pathname === '/') {
+        document.querySelector(it.href.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+        history.replaceState(null, '', it.href.slice(1));
+      } else location.href = it.href;
     }
   };
   const openP = () => { q.value = ''; sel = 0; render(); dlg.showModal(); q.focus(); };

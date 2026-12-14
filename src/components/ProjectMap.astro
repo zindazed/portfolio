@@ -53,7 +53,7 @@ const years = [...new Set(projects.map((p) => p.data.year))].sort();
 ---
 <figure class="map" data-map aria-labelledby="map-cap">
   <div class="map-top">
-    <span class="mono">THE MAP · 2023 → <b data-map-year>{years.at(-1)}</b></span>
+    <span class="mono"><i class="rec" aria-hidden="true"></i>LIVE · DEPLOYMENTS 2023 → <b data-map-year>{years.at(-1)}</b></span>
     <button class="replay mono" type="button" data-map-replay aria-label="Replay the journey">↻ replay</button>
   </div>
   <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Map of 13 projects across Uganda, Zambia and Tanzania">
@@ -61,7 +61,7 @@ const years = [...new Set(projects.map((p) => p.data.year))].sort();
       <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
         <line x1="0" y1="0" x2="0" y2="7" class="hatch-line" />
       </pattern>
-      <radialGradient id="glow"><stop offset="0" stop-color="var(--gold)" stop-opacity=".45" /><stop offset="1" stop-color="var(--gold)" stop-opacity="0" /></radialGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="var(--accent)" stop-opacity=".28" /><stop offset="1" stop-color="var(--accent)" stop-opacity="0" /></radialGradient>
     </defs>
     <g class="land">
       {shapes.map((s: any) => <path d={s.d} class={s.name ? `focus c-${s.name.toLowerCase()}` : 'other'} />)}
@@ -117,49 +117,58 @@ const years = [...new Set(projects.map((p) => p.data.year))].sort();
   .map {
     margin: 0;
     position: relative;
-    background: color-mix(in srgb, var(--surface) 75%, transparent);
-    border: 1px solid var(--line);
-    border-radius: calc(var(--radius) + 6px);
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
+      color-mix(in srgb, var(--surface) 80%, transparent);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
     padding: 1rem 1rem 0.5rem;
     box-shadow: var(--shadow);
     overflow: hidden;
   }
-  .map-top { display: flex; justify-content: space-between; align-items: center; color: var(--ink-soft); padding: 0 0.3rem; }
+  .map::before, .map::after { content: ''; position: absolute; width: 14px; height: 14px; border: 2px solid var(--accent); pointer-events: none; }
+  .map::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+  .map::after { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
+  .rec { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #ff4d4d; margin-right: 0.55em; animation: blink-dot 1.6s infinite; }
+  @keyframes blink-dot { 50% { opacity: 0.25; } }
+  .map-top { font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; color: var(--ink-soft); padding: 0 0.3rem; }
   .map-top b { color: var(--accent); }
-  .replay { background: none; border: 1px solid var(--line); border-radius: 99px; padding: 0.3em 0.8em; color: var(--ink-soft); cursor: pointer; }
+  .replay { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 0.3em 0.8em; color: var(--ink-soft); cursor: pointer; }
   .replay:hover { color: var(--accent); border-color: var(--accent); }
   svg { width: 100%; height: auto; overflow: visible; }
-  .other { fill: color-mix(in srgb, var(--ink) 6%, transparent); stroke: var(--line); stroke-width: 0.6; }
-  .focus { stroke: var(--bg); stroke-width: 1.4; }
-  .c-uganda { fill: color-mix(in srgb, var(--accent) 26%, var(--bg)); }
-  .c-tanzania { fill: color-mix(in srgb, var(--gold) 30%, var(--bg)); }
-  .c-zambia { fill: color-mix(in srgb, var(--accent-2) 24%, var(--bg)); }
+  .other { fill: color-mix(in srgb, var(--ink) 3%, transparent); stroke: var(--line); stroke-width: 0.6; }
+  .focus { stroke: color-mix(in srgb, var(--accent-2) 60%, transparent); stroke-width: 1.1; }
+  .c-uganda { fill: color-mix(in srgb, var(--accent) 16%, var(--bg)); stroke: color-mix(in srgb, var(--accent) 70%, transparent); }
+  .c-tanzania { fill: color-mix(in srgb, var(--accent-2) 9%, var(--bg)); }
+  .c-zambia { fill: color-mix(in srgb, var(--accent-2) 9%, var(--bg)); }
   .hatch { pointer-events: none; opacity: 0.5; }
-  .hatch-line { stroke: color-mix(in srgb, var(--ink) 14%, transparent); stroke-width: 1; }
+  .hatch-line { stroke: color-mix(in srgb, var(--accent-2) 14%, transparent); stroke-width: 1; }
   .route { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 4 5; opacity: 0.8; }
-  .ring { fill: none; stroke: color-mix(in srgb, var(--ink) 22%, transparent); stroke-dasharray: 2 4; }
+  .ring { fill: none; stroke: color-mix(in srgb, var(--accent) 40%, transparent); stroke-dasharray: 2 4; transform-origin: center; transform-box: fill-box; animation: spin 40s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
   .city-dot { fill: var(--ink); }
-  .city-label { font: 600 13px var(--font-mono); fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+  .city-label { font: 600 13px var(--font-mono); fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; letter-spacing: 0.04em; }
   .city-label.strong { font-size: 13.5px; fill: var(--accent); }
   .node { cursor: pointer; outline: none; }
-  .node .dot { stroke: var(--bg); stroke-width: 2.5; transition: r 0.25s var(--ease); }
+  .node .dot { stroke: var(--bg); stroke-width: 2.5; filter: drop-shadow(0 0 6px currentColor); transition: r 0.25s var(--ease); }
   .node .halo { fill: transparent; transition: fill 0.25s; }
   .node-label { font: 600 10.5px var(--font-mono); fill: var(--ink-soft); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
   .node:hover .node-label, .node:focus-visible .node-label, .node.active .node-label { opacity: 1; }
   .node:hover .dot, .node:focus-visible .dot, .node.active .dot { r: 12; }
-  .node:hover .halo, .node:focus-visible .halo, .node.active .halo { fill: color-mix(in srgb, var(--gold) 35%, transparent); }
-  .r-lead .dot, .k.r-lead { fill: var(--accent); background: var(--accent); }
-  .r-maintenance .dot, .k.r-maintenance { fill: var(--accent-2); background: var(--accent-2); }
-  .r-team .dot, .k.r-team { fill: var(--gold); background: var(--gold); }
+  .node:hover .halo, .node:focus-visible .halo, .node.active .halo { fill: color-mix(in srgb, var(--accent) 25%, transparent); }
+  .r-lead .dot, .k.r-lead { fill: var(--accent); background: var(--accent); color: var(--accent); }
+  .r-maintenance .dot, .k.r-maintenance { fill: var(--accent-2); background: var(--accent-2); color: var(--accent-2); }
+  .r-team .dot, .k.r-team { fill: var(--team); background: var(--team); }
   .r-qa .dot, .k.r-qa { fill: var(--clay); background: var(--clay); }
   .r-lead .halo { animation: pulse 2.6s var(--ease) infinite; }
-  @keyframes pulse { 0%, 100% { fill: transparent; } 50% { fill: color-mix(in srgb, var(--accent) 18%, transparent); } }
+  @keyframes pulse { 0%, 100% { fill: transparent; } 50% { fill: color-mix(in srgb, var(--accent) 22%, transparent); } }
   .map-panel { min-height: 7.2rem; padding: 0.6rem 0.4rem 0.8rem; border-top: 1px dashed var(--line); }
   .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; color: var(--ink-soft); font-size: 0.72rem; margin-bottom: 0.6rem; }
   .legend span { display: inline-flex; align-items: center; gap: 0.4em; }
   .k { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
   .hint { color: var(--ink-soft); margin: 0; font-size: 0.95rem; }
-  :global(.map-card) h3 { font-size: 1.25rem; }
+  :global(.map-card) h3 { font-size: 1.3rem; }
   :global(.map-card) .meta { font: 0.75rem var(--font-mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
   :global(.map-card) p { margin: 0.3rem 0 0.4rem; font-size: 0.95rem; color: var(--ink-soft); }
   :global(.map-card) a { font-weight: 600; font-size: 0.9rem; }
@@ -193,7 +202,7 @@ const years = [...new Set(projects.map((p) => p.data.year))].sort();
 
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const play = () => {
-      if (reduce) return;
+      if (reduce || document.hidden) return;
       const years = [...new Set(nodes.map((n) => +n.dataset.year!))].sort();
       const tl = gsap.timeline();
       tl.set(nodes, { opacity: 0 })

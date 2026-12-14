@@ -16,11 +16,16 @@ export function initMotion() {
   new MutationObserver(() => (document.querySelector('dialog[open]') ? lenis.stop() : lenis.start()))
     .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
 
-  ScrollTrigger.batch('[data-reveal]', {
-    start: 'top 88%',
-    once: true,
-    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08 }),
-  });
+  // Reveal on scroll. Anything already above the fold (e.g. after an anchor jump) shows at once,
+  // so content can never be left invisible.
+  const items = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
+  const sweep = () => {
+    for (const el of items) if (!el.classList.contains('in') && el.getBoundingClientRect().top < innerHeight * 0.92) el.classList.add('in');
+  };
+  document.documentElement.classList.add('motion');
+  sweep();
+  addEventListener('scroll', sweep, { passive: true });
+  addEventListener('hashchange', sweep);
 
   document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
     const end = +el.dataset.count!;

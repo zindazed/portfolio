@@ -19,12 +19,16 @@ import { profile, lenses } from '../data/profile';
 </Base>
 <style>
   :global(body::before) { display: none; }
-  .og { width: 1200px; height: 630px; position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 380px; background: radial-gradient(circle at 80% 20%, #ecd3a0, #f4ebdd 55%); }
+  .og { width: 1200px; height: 630px; position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 380px; background:
+    radial-gradient(circle at 85% 10%, rgba(255,176,32,.22), transparent 45%),
+    linear-gradient(rgba(148,163,184,.07) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(148,163,184,.07) 1px, transparent 1px) 0 0 / 40px 40px, #07090c; color: #e8edf2; }
   .txt { padding: 70px 0 0 72px; }
-  .k { font: 600 20px var(--font-mono); color: #c4532d; text-transform: uppercase; letter-spacing: 0.12em; }
-  h1 { font-size: 76px; line-height: 1; margin: 22px 0; color: #2b1d16; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; }
-  .s { font-size: 26px; color: #5c4636; }
-  .u { font: 600 24px var(--font-mono); color: #1f6f6b; margin-top: 30px; }
-  .og :global(.p) { width: 380px; height: 608px; object-fit: cover; object-position: 50% 10%; }
-  .kitenge { position: absolute; left: 0; right: 0; bottom: 0; }
+  .k { font: 600 19px var(--font-mono); color: #3dd6e0; text-transform: uppercase; letter-spacing: 0.12em; }
+  .k::before { content: '● '; color: #3ddc84; }
+  h1 { font-size: 64px; max-width: 760px; line-height: 1; margin: 24px 0; letter-spacing: -0.04em; color: #f2f5f8; }
+  .s { font: 22px var(--font-mono); color: #8d99a6; }
+  .u { font: 600 24px var(--font-mono); color: #ffb020; margin-top: 30px; }
+  .og :global(.p) { width: 380px; height: 630px; object-fit: cover; object-position: 50% 10%; filter: grayscale(.2) contrast(1.05); mask: linear-gradient(90deg, transparent, #000 30%); }
+  .kitenge { position: absolute; left: 0; right: 0; bottom: 18px; }
 </style>

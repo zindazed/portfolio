@@ -73,6 +73,7 @@ const W = 170, H = 56;
 
 <style>
   .build { background: var(--bg-2); }
+  .stage { background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 26px 26px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 26px 26px; border: 1px solid var(--line); border-radius: var(--radius); padding: 0.6rem; }
   .layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(2rem, 5vw, 5rem); }
   .stage { position: sticky; top: 6rem; align-self: start; }
   svg { width: 100%; height: auto; }
@@ -85,7 +86,7 @@ const W = 170, H = 56;
   .elabel { font: 600 10.5px var(--font-mono); fill: var(--ink-soft); }
   .node, .edge { opacity: 0.45; transition: opacity 0.45s var(--ease); }
   .node.on, .edge.on { opacity: 1; }
-  .node.on rect { fill: color-mix(in srgb, var(--accent) 14%, var(--surface)); stroke: var(--accent); }
+  .node.on rect { fill: color-mix(in srgb, var(--accent) 12%, var(--surface)); stroke: var(--accent); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 45%, transparent)); }
   .edge.on path { stroke: var(--accent); stroke-dasharray: 6 6; animation: flow 1s linear infinite; }
   .edge.on .elabel { fill: var(--accent); }
   .loop.on { stroke: var(--accent-2); animation: flow 2s linear infinite; }
