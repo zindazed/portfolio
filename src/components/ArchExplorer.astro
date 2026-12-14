@@ -1,0 +1,125 @@
+---
+const nodes = [
+  { id: 'design', x: 260, y: 46, label: 'Design', sub: 'Figma · draw.io · schema', s: [1, 6] },
+  { id: 'app', x: 130, y: 150, label: 'Flutter app', sub: 'mobile & desktop', s: [2, 3, 6] },
+  { id: 'web', x: 390, y: 150, label: 'Next.js / React', sub: 'web & dashboards', s: [2, 6] },
+  { id: 'store', x: 130, y: 250, label: 'Local store', sub: 'works with no signal', s: [3, 4, 6] },
+  { id: 'api', x: 260, y: 350, label: 'Laravel REST API', sub: 'auth · rules · audit', s: [4, 5, 6] },
+  { id: 'db', x: 130, y: 450, label: 'MySQL', sub: 'modelled for reporting', s: [5, 6] },
+  { id: 'ext', x: 390, y: 450, label: 'DHIS2 & partners', sub: 'national systems', s: [5, 6] },
+];
+const edges = [
+  ['design', 'app', [2, 6]], ['design', 'web', [2, 6]], ['app', 'store', [3, 6]],
+  ['store', 'api', [4, 6], 'sync'], ['web', 'api', [4, 6]], ['api', 'db', [5, 6]], ['api', 'ext', [5, 6], 'integrate'],
+] as const;
+const at = (id: string) => nodes.find((n) => n.id === id)!;
+const steps = [
+  { t: 'Design before code', d: 'Every system I lead starts as Figma screens, draw.io flows, an API contract and a database model. Disagreements are cheaper on paper.' },
+  { t: 'One codebase, every screen', d: 'Flutter for phones and offline desktops, Next.js and React for the web. Field officers, clinicians and admins each get the interface they need.' },
+  { t: 'Offline is the default', d: 'Clinics and field sites lose signal. Apps like MRDRS keep working on a local store, so no record waits for the network.' },
+  { t: 'Sync, then the API', d: 'When a connection appears, data syncs to Laravel REST APIs I design: authentication, validation, business rules and an audit trail.' },
+  { t: 'Data that reports itself', d: 'Schemas are modelled for reporting from day one, and integrations push data to national systems such as DHIS2.' },
+  { t: 'Then I stay', d: 'Launch is the start. I lead maintenance and evolution on six production systems: new requirements, fixes and releases, year after year.' },
+];
+const W = 170, H = 56;
+---
+<section class="section build" id="build">
+  <div class="wrap">
+    <header class="section-head" data-reveal>
+      <span class="eyebrow">How I build</span>
+      <h2>The system behind the screens.</h2>
+      <p>Most of my work is invisible: sync engines, APIs, data models and integrations. Scroll through how a typical system comes together.</p>
+    </header>
+    <div class="layout" data-arch data-step="1">
+      <div class="stage">
+        <svg viewBox="0 0 520 510" role="img" aria-label="Architecture: design, Flutter and web clients, offline store, Laravel API, MySQL and DHIS2 integrations">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="arrow" /></marker>
+          </defs>
+          <rect x="8" y="8" width="504" height="494" rx="26" class="loop" data-s="6" />
+          {edges.map(([a, b, s, lbl]) => {
+            const A = at(a), B = at(b);
+            const y1 = A.y + H / 2, y2 = B.y - H / 2;
+            const d = `M${A.x},${y1} C${A.x},${(y1 + y2) / 2} ${B.x},${(y1 + y2) / 2} ${B.x},${y2 - 4}`;
+            return (
+              <g class="edge" data-s={s.join(' ')}>
+                <path d={d} marker-end="url(#arr)" />
+                {lbl && <text x={(A.x + B.x) / 2 + 10} y={(y1 + y2) / 2} class="elabel">{lbl}</text>}
+              </g>
+            );
+          })}
+          {nodes.map((n) => (
+            <g class="node" data-s={n.s.join(' ')}>
+              <rect x={n.x - W / 2} y={n.y - H / 2} width={W} height={H} rx="14" />
+              <text x={n.x} y={n.y - 3} text-anchor="middle" class="nl">{n.label}</text>
+              <text x={n.x} y={n.y + 15} text-anchor="middle" class="ns">{n.sub}</text>
+            </g>
+          ))}
+        </svg>
+      </div>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li data-step-item={i + 1}>
+            <span class="num mono">0{i + 1}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <p class="bridge">That’s the method. Here’s the track record.</p>
+  </div>
+</section>
+
+<style>
+  .build { background: var(--bg-2); }
+  .layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(2rem, 5vw, 5rem); }
+  .stage { position: sticky; top: 6rem; align-self: start; }
+  svg { width: 100%; height: auto; }
+  .loop { fill: none; stroke: var(--line); stroke-dasharray: 6 8; transition: stroke 0.5s; }
+  .node rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; transition: fill 0.45s var(--ease), stroke 0.45s; }
+  .nl { font: 600 15px var(--font-display); fill: var(--ink); }
+  .ns { font: 10.5px var(--font-mono); fill: var(--ink-soft); }
+  .edge path { fill: none; stroke: var(--line); stroke-width: 2; transition: stroke 0.45s; }
+  .arrow { fill: var(--ink-soft); }
+  .elabel { font: 600 10.5px var(--font-mono); fill: var(--ink-soft); }
+  .node, .edge { opacity: 0.45; transition: opacity 0.45s var(--ease); }
+  .node.on, .edge.on { opacity: 1; }
+  .node.on rect { fill: color-mix(in srgb, var(--accent) 14%, var(--surface)); stroke: var(--accent); }
+  .edge.on path { stroke: var(--accent); stroke-dasharray: 6 6; animation: flow 1s linear infinite; }
+  .edge.on .elabel { fill: var(--accent); }
+  .loop.on { stroke: var(--accent-2); animation: flow 2s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -24; } }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps li { min-height: 52vh; display: flex; flex-direction: column; justify-content: center; opacity: 0.35; transition: opacity 0.4s; }
+  .steps li.on { opacity: 1; }
+  .steps li:last-child { min-height: 40vh; }
+  .num { color: var(--accent); font-weight: 600; }
+  .steps h3 { font-size: var(--step-2); margin: 0.4rem 0 0.8rem; }
+  .steps p { font-size: var(--step-1); color: var(--ink-soft); line-height: 1.5; max-width: 30rem; }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .stage { top: 4.2rem; z-index: 2; background: var(--bg-2); padding-block: 0.5rem; border-bottom: 1px solid var(--line); }
+    .stage svg { max-height: 38vh; }
+    .steps li { min-height: 46vh; }
+  }
+  @media (prefers-reduced-motion: reduce) { .steps li { opacity: 1; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-arch]');
+  if (root) {
+    const items = [...root.querySelectorAll<HTMLElement>('[data-step-item]')];
+    const parts = [...root.querySelectorAll<SVGElement>('[data-s]')];
+    const set = (n: string) => {
+      items.forEach((i) => i.classList.toggle('on', i.dataset.stepItem === n));
+      parts.forEach((p) => p.classList.toggle('on', p.dataset.s!.split(' ').includes(n)));
+    };
+    set('1');
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => e.isIntersecting && set((e.target as HTMLElement).dataset.stepItem!)),
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    items.forEach((i) => io.observe(i));
+  }
+</script>

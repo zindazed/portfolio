@@ -1,0 +1,140 @@
+---
+import { getCollection } from 'astro:content';
+import { profile, lenses, LENS_IDS, cvFiles } from '../data/profile';
+const projects = (await getCollection('projects')).sort((a, b) => b.data.year - a.data.year);
+type Item = { group: string; label: string; hint?: string; href?: string; action?: string; arg?: string; keys?: string };
+const items: Item[] = [
+  ...[
+    ['Home', '/#top'], ['Selected work', '/#work'], ['How I build', '/#build'],
+    ['Experience', '/#experience'], ['Education', '/#education'], ['Skills', '/#skills'], ['Contact', '/#contact'],
+  ].map(([label, href]) => ({ group: 'Go to', label, href })),
+  ...projects.map((p) => ({ group: 'Projects', label: p.data.name, hint: `${p.data.clientShort} · ${p.data.year}`, href: `/work/${p.id}/`, keys: `${p.data.client} ${p.data.stack.join(' ')}` })),
+  ...LENS_IDS.map((id) => ({ group: 'I’m hiring for…', label: `${lenses[id].label}`, hint: lenses[id].title, action: 'lens', arg: id })),
+  { group: 'Actions', label: 'Download designed CV', hint: 'PDF', href: cvFiles.designed, action: 'download' },
+  { group: 'Actions', label: 'Download ATS-friendly CV', hint: 'PDF, matches current lens', action: 'ats' },
+  { group: 'Actions', label: 'Copy email address', hint: profile.email, action: 'copy', arg: profile.email },
+  { group: 'Actions', label: 'WhatsApp Zindazed', hint: profile.phone, href: `https://wa.me/${profile.whatsapp}` },
+  { group: 'Actions', label: 'Toggle dark mode', action: 'theme' },
+  { group: 'Actions', label: 'View printable CV page', href: '/cv/' },
+  { group: 'Actions', label: 'hire zindazed', hint: 'you know you want to', action: 'hire', keys: 'hire recruit offer job' },
+];
+---
+<dialog class="palette" data-palette aria-label="Command palette">
+  <div class="box">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      <input type="text" placeholder="Search projects, sections, actions… try “hire”" aria-label="Search" data-q autocomplete="off" spellcheck="false" />
+      <kbd>Esc</kbd>
+    </div>
+    <ul role="listbox" data-list></ul>
+    <p class="foot mono"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Ctrl</kbd><kbd>K</kbd> toggle</span></p>
+  </div>
+  <script type="application/json" data-items set:html={JSON.stringify(items)} />
+</dialog>
+<button class="fab" type="button" data-open-palette aria-label="Open command palette">⌘</button>
+
+<style>
+  .palette { border: 0; padding: 0; background: transparent; width: min(640px, 92vw); margin: 12vh auto auto; color: var(--ink); }
+  .palette::backdrop { background: rgba(23, 16, 12, 0.5); backdrop-filter: blur(4px); }
+  .palette[open] .box { animation: pop 0.25s var(--ease); }
+  @keyframes pop { from { transform: translateY(10px) scale(0.98); opacity: 0; } }
+  .box { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.5); overflow: hidden; }
+  .search { display: flex; align-items: center; gap: 0.8rem; padding: 1rem 1.1rem; border-bottom: 1px solid var(--line); }
+  .search svg { width: 1.2rem; color: var(--ink-soft); flex: none; }
+  input { flex: 1; border: 0; background: transparent; font: 500 1.05rem var(--font-body); color: var(--ink); outline: none; }
+  ul { list-style: none; margin: 0; padding: 0.5rem; max-height: 52vh; overflow: auto; }
+  :global(.pal-group) { font: 600 0.68rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); padding: 0.7rem 0.7rem 0.3rem; }
+  :global(.pal-item) { display: flex; justify-content: space-between; gap: 1rem; padding: 0.65rem 0.75rem; border-radius: 10px; cursor: pointer; }
+  :global(.pal-item small) { color: var(--ink-soft); font-size: 0.8rem; text-align: right; }
+  :global(.pal-item[aria-selected='true']) { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+  :global(.pal-empty) { padding: 1.2rem; color: var(--ink-soft); }
+  .foot { display: flex; gap: 1.2rem; padding: 0.7rem 1.1rem; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.7rem; margin: 0; }
+  .fab { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; width: 3.2rem; height: 3.2rem; border-radius: 50%; border: 0; background: var(--ink); color: var(--bg); font-size: 1.3rem; box-shadow: var(--shadow); cursor: pointer; display: none; }
+  @media (hover: none), (max-width: 760px) { .fab { display: block; } }
+  :global(.confetti) { position: fixed; top: -20px; width: 12px; height: 12px; z-index: 300; pointer-events: none; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+</style>
+
+<script>
+  import { setLens } from '../scripts/lens';
+  type Item = { group: string; label: string; hint?: string; href?: string; action?: string; arg?: string; keys?: string };
+  const dlg = document.querySelector<HTMLDialogElement>('[data-palette]')!;
+  const q = dlg.querySelector<HTMLInputElement>('[data-q]')!;
+  const list = dlg.querySelector<HTMLUListElement>('[data-list]')!;
+  const items: Item[] = JSON.parse(dlg.querySelector('[data-items]')!.textContent!);
+  let shown: Item[] = [];
+  let sel = 0;
+
+  const score = (it: Item, s: string) => {
+    if (!s) return 1;
+    const hay = `${it.label} ${it.hint ?? ''} ${it.keys ?? ''} ${it.group}`.toLowerCase();
+    if (hay.includes(s)) return 3 - hay.indexOf(s) / 200;
+    let i = 0;
+    for (const ch of hay) if (ch === s[i]) i++;
+    return i === s.length ? 1 : 0;
+  };
+  const render = () => {
+    const s = q.value.trim().toLowerCase();
+    const scored = items.map((it) => [it, score(it, s)] as const);
+    const exact = scored.some(([, v]) => v >= 2);
+    shown = scored.filter(([, v]) => (exact ? v >= 2 : v > 0))
+      .sort((a, b) => (s ? b[1] - a[1] : 0)).map(([it]) => it)
+      .filter((it) => s || it.action !== 'hire');
+    sel = Math.min(sel, Math.max(shown.length - 1, 0));
+    let html = '', g = '';
+    shown.forEach((it, i) => {
+      if (!s && it.group !== g) { g = it.group; html += `<li class="pal-group" role="presentation">${g}</li>`; }
+      html += `<li class="pal-item" role="option" id="pal-${i}" data-i="${i}" aria-selected="${i === sel}"><span>${it.label}</span><small>${it.hint ?? ''}</small></li>`;
+    });
+    list.innerHTML = html || '<li class="pal-empty">Nothing found. Try “flutter”, “DHIS2” or “hire”.</li>';
+    q.setAttribute('aria-activedescendant', `pal-${sel}`);
+    list.querySelector(`#pal-${sel}`)?.scrollIntoView({ block: 'nearest' });
+  };
+  const confetti = () => {
+    const colors = ['#c4532d', '#d9a441', '#1f6f6b', '#8a4b2f'];
+    for (let i = 0; i < 90; i++) {
+      const c = document.createElement('i');
+      c.className = 'confetti';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = colors[i % 4];
+      document.body.appendChild(c);
+      c.animate(
+        [{ transform: 'translateY(0) rotate(0)' }, { transform: `translateY(${innerHeight + 60}px) rotate(${Math.random() * 720}deg)` }],
+        { duration: 1600 + Math.random() * 1600, easing: 'cubic-bezier(.2,.6,.4,1)', delay: Math.random() * 300 },
+      ).onfinish = () => c.remove();
+    }
+  };
+  const run = (it: Item) => {
+    dlg.close();
+    const lens = document.documentElement.dataset.lens || 'govtech';
+    switch (it.action) {
+      case 'lens': setLens(it.arg!); document.querySelector('#top')?.scrollIntoView({ behavior: 'smooth' }); return;
+      case 'copy': navigator.clipboard.writeText(it.arg!); return;
+      case 'theme': (document.querySelector('[data-theme-toggle]') as HTMLButtonElement)?.click(); return;
+      case 'ats': location.href = `/cv/Zindazed-Kasauli-CV-ATS-${lens}.pdf`; return;
+      case 'hire': confetti(); setTimeout(() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }), 500); return;
+    }
+    if (it.href) {
+      if (it.href.startsWith('http')) open(it.href, '_blank', 'noopener');
+      else location.href = it.href;
+    }
+  };
+  const openP = () => { q.value = ''; sel = 0; render(); dlg.showModal(); q.focus(); };
+  document.querySelectorAll('[data-open-palette]').forEach((b) => b.addEventListener('click', openP));
+  addEventListener('keydown', (e) => {
+    if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement).tagName))) {
+      e.preventDefault();
+      dlg.open ? dlg.close() : openP();
+    }
+  });
+  q.addEventListener('input', () => { sel = 0; render(); });
+  q.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { sel = (sel + 1) % shown.length; render(); e.preventDefault(); }
+    if (e.key === 'ArrowUp') { sel = (sel - 1 + shown.length) % shown.length; render(); e.preventDefault(); }
+    if (e.key === 'Enter' && shown[sel]) run(shown[sel]);
+  });
+  list.addEventListener('click', (e) => {
+    const li = (e.target as HTMLElement).closest<HTMLElement>('[data-i]');
+    if (li) run(shown[+li.dataset.i!]);
+  });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+</script>

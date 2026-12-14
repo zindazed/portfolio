@@ -1,0 +1,43 @@
+---
+import { skills, languages, LENS_IDS } from '../data/profile';
+const orderVars = (s: (typeof skills)[number]) => LENS_IDS.map((l) => `--o-${l}:${s.lens[l]}`).join(';');
+---
+<section class="section skills" id="skills">
+  <div class="wrap">
+    <header class="section-head" data-reveal>
+      <span class="eyebrow">Skills</span>
+      <h2>No percentage bars. Just where I’ve used it.</h2>
+      <p>Every skill below is tied to systems in production. Switch the lens at the top and this list reorders itself.</p>
+    </header>
+    <div class="grid">
+      {skills.map((s) => (
+        <article class="sk" style={orderVars(s)} data-reveal>
+          <h3>{s.group}</h3>
+          <ul>{s.items.map((i) => <li>{i}</li>)}</ul>
+          <p class="mono where">↳ {s.proof}</p>
+        </article>
+      ))}
+      <article class="sk lang" style="--o-govtech:99;--o-lead:99;--o-remote:99;--o-ai:99" data-reveal>
+        <h3>Languages</h3>
+        <ul>{languages.map((l) => <li title={l.level}>{l.name}</li>)}</ul>
+        <p class="mono where">↳ {languages.map((l) => `${l.name}: ${l.level}`).join(' · ')}</p>
+      </article>
+    </div>
+    <p class="bridge">Convinced, or curious? Either way, let’s talk.</p>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; }
+  html[data-lens='govtech'] .sk { order: var(--o-govtech); }
+  html[data-lens='lead'] .sk { order: var(--o-lead); }
+  html[data-lens='remote'] .sk { order: var(--o-remote); }
+  html[data-lens='ai'] .sk { order: var(--o-ai); }
+  .sk { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem; display: flex; flex-direction: column; gap: 0.9rem; transition: border-color 0.3s, transform 0.3s var(--ease); }
+  .sk:hover { border-color: var(--accent); transform: translateY(-3px); }
+  h3 { font-size: var(--step-1); }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  li { font-size: 0.86rem; font-weight: 500; padding: 0.35em 0.75em; border-radius: 99px; background: color-mix(in srgb, var(--accent-2) 12%, transparent); }
+  .where { color: var(--ink-soft); margin: auto 0 0; font-size: 0.74rem; }
+  .lang li { background: color-mix(in srgb, var(--gold) 22%, transparent); }
+</style>

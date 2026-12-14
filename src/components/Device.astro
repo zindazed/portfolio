@@ -1,0 +1,50 @@
+---
+// A stylised device frame: shows the real screenshot if there is one, otherwise an abstract UI sketch.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { platform: string; cover?: ImageMetadata; label: string }
+const { platform, cover, label } = Astro.props;
+const kind = /^mobile/i.test(platform) ? 'phone' : /^desktop/i.test(platform) ? 'window' : 'browser';
+---
+<div class={`device ${kind}`} aria-hidden={cover ? undefined : 'true'}>
+  <div class="bar"><i></i><i></i><i></i>{kind === 'browser' && <span class="url"></span>}</div>
+  <div class="screen">
+    {cover ? (
+      <Image src={cover} alt={`Screenshot of ${label}`} widths={[400, 800]} sizes="(max-width: 800px) 90vw, 400px" />
+    ) : (
+      <div class="sketch">
+        <div class="side"></div>
+        <div class="main">
+          <span class="h"></span>
+          <div class="cards"><span></span><span></span><span></span></div>
+          <span class="l"></span><span class="l s"></span><span class="l"></span><span class="l s"></span>
+        </div>
+      </div>
+    )}
+  </div>
+</div>
+
+<style>
+  .device { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; }
+  .browser, .window { border-radius: 12px; width: 100%; }
+  .phone { border-radius: 26px; width: 46%; margin-inline: auto; border: 6px solid var(--ink); }
+  .bar { display: flex; gap: 5px; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  .bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+  .phone .bar { justify-content: center; } .phone .bar i { display: none; }
+  .phone .bar::after { content: ''; width: 34%; height: 6px; border-radius: 6px; background: var(--line); }
+  .url { flex: 1; height: 10px; margin-left: 8px; border-radius: 6px; background: var(--line); }
+  .screen { aspect-ratio: 16 / 10; overflow: hidden; }
+  .phone .screen { aspect-ratio: 9 / 16; }
+  .screen :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+  .sketch { display: flex; height: 100%; }
+  .side { width: 22%; background: color-mix(in srgb, var(--tint) 85%, var(--ink)); }
+  .phone .side { display: none; }
+  .main { flex: 1; padding: 9%; display: flex; flex-direction: column; gap: 7%; }
+  .main span { display: block; border-radius: 4px; background: color-mix(in srgb, var(--ink) 10%, transparent); }
+  .h { height: 9%; width: 55%; background: var(--tint) !important; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6%; height: 22%; }
+  .phone .cards { grid-template-columns: 1fr 1fr; height: 30%; }
+  .phone .cards span:last-child { display: none; }
+  .cards span { background: color-mix(in srgb, var(--tint) 22%, transparent) !important; }
+  .l { height: 5%; } .l.s { width: 70%; }
+</style>

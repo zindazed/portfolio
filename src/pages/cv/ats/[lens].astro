@@ -1,0 +1,74 @@
+---
+// Plain, single-column CV that applicant-tracking systems parse cleanly. One per recruiter lens.
+import { profile, lenses, LENS_IDS, experience, skills, education, languages, impact, type LensId } from '../../../data/profile';
+import { allProjects, byLens } from '../../../lib/projects';
+
+export function getStaticPaths() {
+  return LENS_IDS.map((lens) => ({ params: { lens } }));
+}
+const lens = Astro.params.lens as LensId;
+const L = lenses[lens];
+const projects = byLens(await allProjects(), lens);
+const sk = [...skills].sort((a, b) => a.lens[lens] - b.lens[lens]);
+const job = experience[0];
+const extra: Partial<Record<LensId, string>> = {
+  ai: 'Completing an MSc in Computer Science (AI & Data Science) at Makerere University, expected 2027, building on production experience integrating health data with DHIS2.',
+  remote: 'Delivered for clients in three countries (Uganda, Zambia, Tanzania) using Git-based workflows on GitHub and GitLab; based in UTC+3.',
+};
+const achievements = extra[lens] ? [extra[lens]!, ...impact] : impact;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>{profile.name} – {L.title} – CV</title>
+    <style>
+      @page { size: A4; margin: 16mm 17mm; }
+      body { font: 10.5pt/1.42 Arial, Helvetica, sans-serif; color: #111; max-width: 180mm; margin: 0 auto; }
+      h1 { font-size: 20pt; margin: 0; }
+      h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #444; padding-bottom: 2px; margin: 14px 0 6px; }
+      h3 { font-size: 10.5pt; margin: 8px 0 2px; }
+      p { margin: 0 0 4px; }
+      ul { margin: 2px 0 6px; padding-left: 18px; }
+      li { margin-bottom: 2px; }
+      a { color: #111; text-decoration: none; }
+      .t { font-size: 12pt; font-weight: bold; margin: 2px 0 4px; }
+    </style>
+  </head>
+  <body>
+    <h1>{profile.fullName}</h1>
+    <p class="t">{L.title}</p>
+    <p>{profile.location} | {profile.phone} | <a href={`mailto:${profile.email}`}>{profile.email}</a> | <a href={profile.site}>www.zindazed.com</a> | <a href={profile.links.linkedin}>linkedin.com/in/zindazed-kasauli-55ab011a9</a> | <a href={profile.links.github}>github.com/zindazed</a></p>
+
+    <h2>Summary</h2>
+    <p>{L.summary}</p>
+
+    <h2>Key Achievements</h2>
+    <ul>{achievements.map((a) => <li>{a}</li>)}</ul>
+
+    <h2>Professional Experience</h2>
+    <h3>{job.progression.at(-2)} / Team Lead, {job.org}, {job.place}</h3>
+    <p>{job.start} – {job.end} (progressed from {job.progression[0]})</p>
+    <ul>{job.highlights.map((h) => <li>{h}</li>)}</ul>
+
+    <h2>Projects</h2>
+    <ul>
+      {projects.map((p) => (
+        <li><b>{p.data.title}</b>, {p.data.client}, {p.data.country} ({p.data.year}). Role: {p.data.role}. Stack: {p.data.stack.join(', ')}.</li>
+      ))}
+    </ul>
+
+    <h2>Skills</h2>
+    <ul>{sk.map((s) => <li><b>{s.group}:</b> {s.items.join(', ')}</li>)}</ul>
+
+    <h2>Education</h2>
+    <ul>{education.map((e) => <li><b>{e.degree}</b>, {e.school}, {e.years}. {e.note}</li>)}</ul>
+
+    <h2>Languages</h2>
+    <p>{languages.map((l) => `${l.name} (${l.level})`).join('; ')}</p>
+
+    <h2>References</h2>
+    <p>Available on request.</p>
+  </body>
+</html>

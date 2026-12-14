@@ -1,0 +1,99 @@
+---
+import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
+---
+<section class="section contact" id="contact">
+  <div class="wrap grid">
+    <div data-reveal>
+      <span class="eyebrow">Contact</span>
+      <h2>Let’s talk about the system you need built.</h2>
+      <p class="lead">I reply within one working day, East Africa Time (UTC+3). The fastest route is WhatsApp or email.</p>
+      <ul class="direct">
+        <li><span class="mono">Email</span><a href={`mailto:${profile.email}`}>{profile.email}</a><button type="button" class="copy mono" data-copy={profile.email}>copy</button></li>
+        <li><span class="mono">WhatsApp</span><a href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noopener">{profile.phone}</a></li>
+        <li><span class="mono">LinkedIn</span><a href={profile.links.linkedin} target="_blank" rel="noopener">in/zindazed-kasauli</a></li>
+        <li><span class="mono">GitHub</span><a href={profile.links.github} target="_blank" rel="noopener">github.com/zindazed</a></li>
+      </ul>
+      <div class="downloads">
+        <a class="btn primary" href={cvFiles.designed} download>Designed CV (PDF)</a>
+        {LENS_IDS.map((id) => <a class="btn" data-for={id} href={cvFiles.ats(id)} download>ATS-friendly CV · {lenses[id].label}</a>)}
+      </div>
+    </div>
+
+    <form class="form" data-contact data-key={profile.web3formsKey} data-email={profile.email} data-reveal>
+      <input type="hidden" name="subject" value="New message from zindazed.com" />
+      <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" />
+      <label>Your name<input name="name" required autocomplete="name" /></label>
+      <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+      <label>Company / organisation<input name="company" autocomplete="organization" /></label>
+      <label>What are you hiring for?
+        <select name="role">
+          <option>Full-time role</option><option>Contract / project</option><option>Lead / senior position</option><option>Just saying hello</option>
+        </select>
+      </label>
+      <label class="full">Message<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn primary" type="submit">Send message →</button>
+      <p class="mono state" data-state aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contact { background: var(--ink); color: var(--bg); }
+  .contact .eyebrow { color: var(--gold); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  h2 { font-size: var(--step-3); margin: 1rem 0; color: var(--bg); }
+  .lead { opacity: 0.8; font-size: var(--step-1); line-height: 1.5; }
+  .direct { list-style: none; padding: 0; margin: 2rem 0; }
+  .direct li { display: flex; align-items: center; gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid color-mix(in srgb, var(--bg) 16%, transparent); }
+  .direct span { width: 6.5rem; opacity: 0.6; }
+  .direct a { font-weight: 600; color: var(--bg); }
+  .direct a:hover { color: var(--gold); }
+  .copy { margin-left: auto; background: none; border: 1px solid color-mix(in srgb, var(--bg) 30%, transparent); color: var(--bg); border-radius: 99px; padding: 0.3em 0.8em; cursor: pointer; }
+  .downloads { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .downloads .btn { color: var(--bg); border-color: color-mix(in srgb, var(--bg) 40%, transparent); }
+  .downloads .btn.primary { background: var(--gold); border-color: var(--gold); color: var(--coffee); }
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; background: color-mix(in srgb, var(--bg) 6%, transparent); border: 1px solid color-mix(in srgb, var(--bg) 14%, transparent); border-radius: var(--radius); padding: clamp(1.2rem, 3vw, 2rem); }
+  label { display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem; font-weight: 500; opacity: 0.95; }
+  .full { grid-column: 1 / -1; }
+  input, select, textarea { font: inherit; font-size: 1rem; color: var(--bg); background: color-mix(in srgb, var(--bg) 8%, transparent); border: 1px solid color-mix(in srgb, var(--bg) 22%, transparent); border-radius: 10px; padding: 0.75rem 0.85rem; }
+  select option { color: #111; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); border-color: transparent; }
+  .form .btn { grid-column: 1 / -1; justify-content: center; background: var(--gold); color: var(--coffee); border-color: var(--gold); }
+  .state { grid-column: 1 / -1; margin: 0; min-height: 1.2em; color: var(--gold); }
+  :global([data-theme='dark']) .contact { background: #0f0a08; }
+  :global([data-theme='dark']) .contact h2, :global([data-theme='dark']) .contact .direct a { color: var(--ink); }
+  @media (max-width: 860px) { .grid, .form { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(b.dataset.copy!);
+      b.textContent = 'copied ✓';
+      setTimeout(() => (b.textContent = 'copy'), 1600);
+    }),
+  );
+  const form = document.querySelector<HTMLFormElement>('[data-contact]');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const state = form.querySelector<HTMLElement>('[data-state]')!;
+    const fd = new FormData(form);
+    const key = form.dataset.key;
+    if (!key) {
+      // No form service configured yet: hand the message to the visitor's mail app.
+      const body = `${fd.get('message')}\n\n— ${fd.get('name')} (${fd.get('email')})\n${fd.get('company') || ''}\nRe: ${fd.get('role')}`;
+      location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Hello from zindazed.com')}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+    fd.append('access_key', key);
+    state.textContent = 'Sending…';
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
+      const j = await r.json();
+      state.textContent = j.success ? 'Thank you! I’ll reply within one working day.' : 'Something went wrong. Please email me directly.';
+      if (j.success) form.reset();
+    } catch {
+      state.textContent = 'Network error. Please email me directly.';
+    }
+  });
+</script>

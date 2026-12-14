@@ -1,0 +1,139 @@
+---
+import type { Project } from '../lib/projects';
+import { roleLabel } from '../lib/projects';
+import { LENS_IDS } from '../data/profile';
+import Device from './Device.astro';
+interface Props { projects: Project[] }
+const { projects } = Astro.props;
+const featured = projects.filter((p) => p.data.featured);
+const all = [...projects].sort((a, b) => b.data.year - a.data.year);
+const tint = (t: string) => `var(--${t === 'teal' ? 'accent-2' : t === 'ochre' ? 'gold' : t === 'clay' ? 'clay' : 'accent'})`;
+const minRank = (l: (typeof LENS_IDS)[number]) => Math.min(...featured.map((p) => p.data.rank[l]));
+const tops = (p: Project) => LENS_IDS.filter((l) => p.data.rank[l] === minRank(l)).join(' ');
+const orderVars = (p: Project) => LENS_IDS.map((l) => `--o-${l}:${p.data.rank[l]}`).join(';');
+---
+<section class="section work" id="work">
+  <div class="wrap">
+    <header class="section-head" data-reveal>
+      <span class="eyebrow">Selected work</span>
+      <h2>Six systems, and the stories behind them.</h2>
+      <p>Each one solved a real constraint: no internet, sensitive data, field staff, a legacy codebase. The order changes with the role you’re hiring for.</p>
+    </header>
+
+    <div class="cards">
+      {featured.map((p) => (
+        <a class:list={['card', { top: tops(p).split(' ').includes('govtech') }]} data-top={tops(p)} href={`/work/${p.id}/`} style={`${orderVars(p)};--tint:${tint(p.data.tint)}`} data-reveal>
+          <div class="art"><Device platform={p.data.platform} cover={p.data.cover} label={p.data.name} /></div>
+          <div class="body">
+            <div class="meta mono">
+              <span>{p.data.year}</span><span>{p.data.clientShort}</span><span>{p.data.country}</span>
+            </div>
+            <h3>{p.data.name}</h3>
+            <p class="outcome">{p.data.outcome}</p>
+            <div class="foot">
+              <span class={`role r-${p.data.roleType}`}>{p.data.role.split('·')[0].trim()}</span>
+              <span class="go" aria-hidden="true">Case study →</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="index" data-reveal>
+      <div class="index-head">
+        <h3>All 13 systems</h3>
+        <div class="filters" role="group" aria-label="Filter by my role">
+          <button type="button" aria-pressed="true" data-filter="all">All</button>
+          {Object.entries(roleLabel).map(([k, v]) => <button type="button" aria-pressed="false" data-filter={k}>{v}</button>)}
+        </div>
+      </div>
+      <ol class="rows">
+        {all.map((p) => (
+          <li data-role={p.data.roleType}>
+            <a href={`/work/${p.id}/`}>
+              <span class="y mono">{p.data.year}</span>
+              <span class="n">{p.data.name}<small>{p.data.client}</small></span>
+              <span class="c mono">{p.data.country}</span>
+              <span class="s">{p.data.platform}</span>
+              <span class={`role r-${p.data.roleType}`}>{roleLabel[p.data.roleType]}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <p class="bridge">Screens are the easy part. Here’s what sits underneath them.</p>
+  </div>
+</section>
+
+<style>
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+  html[data-lens='govtech'] .card { order: var(--o-govtech); }
+  html[data-lens='lead'] .card { order: var(--o-lead); }
+  html[data-lens='remote'] .card { order: var(--o-remote); }
+  html[data-lens='ai'] .card { order: var(--o-ai); }
+  .card {
+    display: flex; flex-direction: column; text-decoration: none; color: inherit;
+    background: color-mix(in srgb, var(--tint) 9%, var(--surface));
+    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: var(--shadow); color: inherit; }
+  .card.top { grid-column: span 2; grid-row: span 2; }
+  .card.top .art { flex: 1; }
+  .card.top .body { flex: 0 0 auto; }
+  .card.top h3 { font-size: var(--step-3); }
+  .art { padding: 1.6rem 1.6rem 0; background: linear-gradient(160deg, color-mix(in srgb, var(--tint) 30%, transparent), transparent 70%); display: flex; align-items: flex-end; justify-content: center; }
+  .card.top .art { padding: 2.4rem 3rem; align-items: center; }
+  .card.top .art :global(.browser), .card.top .art :global(.window) { width: 88%; }
+  .art :global(.device) { transition: transform 0.5s var(--ease); }
+  .card:hover .art :global(.device) { transform: translateY(-6px) rotate(-1deg); }
+  .body { padding: 1.4rem 1.5rem 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+  .meta { display: flex; gap: 0.9rem; color: var(--ink-soft); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .meta span:first-child { color: var(--tint); font-weight: 600; }
+  h3 { font-size: var(--step-2); }
+  .outcome { color: var(--ink-soft); margin: 0; }
+  .foot { margin-top: auto; padding-top: 0.6rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .go { font-weight: 600; font-size: 0.88rem; color: var(--tint); }
+  .role { font: 500 0.72rem/1 var(--font-mono); padding: 0.45em 0.7em; border-radius: 99px; white-space: nowrap; border: 1px solid currentColor; }
+  .r-lead { color: var(--accent); } .r-maintenance { color: var(--accent-2); } .r-team { color: color-mix(in srgb, var(--gold) 70%, var(--ink)); } .r-qa { color: var(--clay); }
+  :global([data-theme='dark']) .r-qa { color: #d08a66; }
+
+  .index { margin-top: clamp(3rem, 7vw, 5rem); }
+  .index-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem; padding-bottom: 1rem; border-bottom: 2px solid var(--ink); }
+  .index-head h3 { font-size: var(--step-2); }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .filters button { font: 500 0.8rem/1 var(--font-body); padding: 0.55em 0.9em; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--ink-soft); cursor: pointer; }
+  .filters button[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li { border-bottom: 1px solid var(--line); }
+  .rows li[hidden] { display: none; }
+  .rows a { display: grid; grid-template-columns: 4rem 1.6fr 0.7fr 1.3fr auto; gap: 1rem; align-items: center; padding: 1rem 0.4rem; text-decoration: none; transition: background 0.2s, padding 0.3s var(--ease); }
+  .rows a:hover { background: color-mix(in srgb, var(--gold) 14%, transparent); padding-left: 1rem; color: inherit; }
+  .n { font: 600 1.15rem var(--font-display); display: flex; flex-direction: column; }
+  .n small { font: 400 0.8rem var(--font-body); color: var(--ink-soft); }
+  .y, .c { color: var(--ink-soft); }
+  .s { font-size: 0.88rem; color: var(--ink-soft); }
+  @media (max-width: 960px) {
+    .cards { grid-template-columns: 1fr 1fr; }
+    .card.top { grid-column: span 2; grid-row: auto; }
+  }
+  @media (max-width: 680px) {
+    .cards { grid-template-columns: 1fr; }
+    .card.top { grid-column: auto; }
+    .card.top h3 { font-size: var(--step-2); }
+    .rows a { grid-template-columns: 3rem 1fr auto; }
+    .c, .s { display: none; }
+  }
+</style>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const rows = document.querySelectorAll<HTMLLIElement>('.rows li');
+  btns.forEach((b) =>
+    b.addEventListener('click', () => {
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const f = b.dataset.filter;
+      rows.forEach((r) => (r.hidden = f !== 'all' && r.dataset.role !== f));
+    }),
+  );
+</script>

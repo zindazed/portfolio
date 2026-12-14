@@ -1,0 +1,29 @@
+---
+import { profile } from '../data/profile';
+const year = new Date().getFullYear();
+---
+<footer class="foot">
+  <div class="kitenge" aria-hidden="true"></div>
+  <div class="wrap row">
+    <p class="brand">Zindazed<span>.</span></p>
+    <p class="mono note">Designed &amp; built by hand in Kampala with Astro. No template. Press <kbd>Ctrl</kbd> <kbd>K</kbd> to get around.</p>
+    <ul>
+      <li><a href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href={profile.links.github} target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href={profile.links.youtube} target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href={profile.links.x} target="_blank" rel="noopener">X</a></li>
+    </ul>
+    <p class="mono copy">© {year} {profile.fullName}</p>
+  </div>
+</footer>
+
+<style>
+  .foot { background: var(--bg-2); }
+  .row { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem 2rem; align-items: center; padding-block: 2.5rem; }
+  .brand { font: 700 1.6rem var(--font-display); margin: 0; }
+  .brand span { color: var(--accent); }
+  .note, .copy { color: var(--ink-soft); margin: 0; font-size: 0.75rem; }
+  ul { list-style: none; display: flex; gap: 1.2rem; margin: 0; padding: 0; font-weight: 500; font-size: 0.9rem; }
+  .copy { grid-column: 1 / -1; }
+  @media (max-width: 760px) { .row { grid-template-columns: 1fr; } }
+</style>

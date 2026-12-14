@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import { profile, lenses } from '../data/profile';
+import CommandPalette from '../components/CommandPalette.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  palette?: boolean;
+}
+const {
+  title = `${profile.name} — Software Engineer building digital public systems`,
+  description = `${profile.name} builds Flutter apps, Laravel & Next.js platforms and data integrations for governments and companies in Uganda, Zambia and Tanzania. 13 production systems. MSc AI & Data Science (2027).`,
+  palette = true,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = new URL('/og.png', Astro.site);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.fullName,
+  alternateName: profile.name,
+  jobTitle: lenses.govtech.title,
+  url: profile.site,
+  email: `mailto:${profile.email}`,
+  image: new URL('/og.png', Astro.site).href,
+  address: { '@type': 'PostalAddress', addressLocality: 'Kampala', addressCountry: 'UG' },
+  worksFor: { '@type': 'Organization', name: 'New Wave Technologies Limited', url: 'https://www.nwt.ug' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Makerere University' },
+  knowsAbout: ['Flutter', 'Laravel', 'Next.js', 'REST APIs', 'DHIS2', 'Offline-first sync', 'Figma'],
+  sameAs: [profile.links.linkedin, profile.links.github, profile.links.youtube, profile.links.x],
+};
+---
+<!doctype html>
+<html lang="en" data-lens="govtech">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#2b1d16" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      // Applied before paint: theme + recruiter lens (?lens=lead|govtech|remote|ai).
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var t = localStorage.getItem('theme');
+          if (t) d.dataset.theme = t;
+          var q = new URLSearchParams(location.search).get('lens');
+          var ok = ['govtech', 'lead', 'remote', 'ai'];
+          var l = ok.indexOf(q) > -1 ? q : localStorage.getItem('lens');
+          if (ok.indexOf(l) > -1) d.dataset.lens = l;
+        } catch (e) {}
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+    {palette && <CommandPalette />}
+  </body>
+</html>

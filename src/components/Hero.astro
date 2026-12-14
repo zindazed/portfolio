@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/me/portrait.jpg';
+import { profile, lenses, LENS_IDS, cvFiles } from '../data/profile';
+import ProjectMap from './ProjectMap.astro';
+import type { Project } from '../lib/projects';
+interface Props { projects: Project[] }
+const { projects } = Astro.props;
+---
+<section class="hero" id="top">
+  <div class="wrap grid">
+    <div class="copy">
+      <p class="status" data-intro>
+        <Image src={portrait} alt="Portrait of Zindazed Kasauli" width={120} class="avatar" />
+        <span><span class="live" aria-hidden="true"></span>{profile.status}</span>
+      </p>
+
+      <p class="eyebrow" data-intro>{profile.name} · Software Engineer · {profile.location}</p>
+
+      <h1 data-intro>
+        {LENS_IDS.map((id) => <span data-for={id}>{lenses[id].headline}</span>)}
+      </h1>
+
+      <div class="sub" data-intro>
+        {LENS_IDS.map((id) => <p data-for={id}>{lenses[id].sub}</p>)}
+      </div>
+
+      <div class="lens" data-intro role="group" aria-label="Show me what matters for your role">
+        <span class="mono lens-label">I’m hiring for</span>
+        <div class="seg">
+          {LENS_IDS.map((id) => (
+            <button type="button" data-lens-btn={id} aria-pressed={id === 'govtech' ? 'true' : 'false'}>{lenses[id].label}</button>
+          ))}
+        </div>
+      </div>
+
+      {LENS_IDS.map((id) => (
+        <ul class="proof" data-for={id} data-intro>
+          {lenses[id].proof.map((p) => <li>{p}</li>)}
+        </ul>
+      ))}
+
+      <div class="ctas" data-intro>
+        <a class="btn primary" href="#work">See the work <span aria-hidden="true">→</span></a>
+        <a class="btn" href={cvFiles.designed} download data-cv-link>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" /></svg>
+          Download CV
+        </a>
+        <a class="btn ghost" href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noopener">WhatsApp me</a>
+      </div>
+    </div>
+
+    <div class="visual" data-intro>
+      <ProjectMap projects={projects} />
+    </div>
+  </div>
+  <a href="#proof" class="scroll-cue mono" aria-label="Scroll to the proof">scroll<span></span></a>
+</section>
+
+<style>
+  .hero { padding-top: clamp(6.5rem, 12vw, 8.5rem); padding-bottom: 3rem; overflow: hidden; }
+  .hero::before {
+    content: ''; position: absolute; inset: -20% -10% auto auto; width: 60vw; height: 60vw; z-index: -1;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--gold) 28%, transparent), transparent);
+  }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .status { display: inline-flex; align-items: center; gap: 0.75rem; font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 1.6rem; background: var(--surface); border: 1px solid var(--line); padding: 0.3rem 0.9rem 0.3rem 0.3rem; border-radius: 99px; }
+  .status :global(.avatar) { width: 2.3rem; height: 2.3rem; border-radius: 50%; object-fit: cover; object-position: 50% 4%; border: 2px solid var(--gold); }
+  .live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3aa76d; margin-right: 0.5rem; box-shadow: 0 0 0 0 #3aa76d; animation: live 2s infinite; vertical-align: 1px; }
+  @keyframes live { 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+  h1 { font-size: var(--step-4); margin: 1.1rem 0 1.4rem; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; font-weight: 560; max-width: 14ch; }
+  .sub p { font-size: var(--step-1); line-height: 1.5; color: var(--ink-soft); max-width: 38rem; }
+  .lens { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1rem; margin: 1.6rem 0 1.2rem; }
+  .lens-label { color: var(--ink-soft); }
+  .seg { display: inline-flex; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px; gap: 2px; }
+  .seg button { font: 600 0.85rem/1 var(--font-body); border: 0; background: transparent; color: var(--ink-soft); padding: 0.6em 1em; border-radius: 999px; cursor: pointer; transition: background 0.25s, color 0.25s; }
+  .seg button:hover { color: var(--ink); }
+  .seg button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+  .proof { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 0.45rem; }
+  .proof li { padding-left: 1.7rem; position: relative; font-weight: 500; }
+  .proof li::before { content: ''; position: absolute; left: 0; top: 0.45em; width: 0.95rem; height: 0.6rem; border-left: 2.5px solid var(--accent-2); border-bottom: 2.5px solid var(--accent-2); transform: rotate(-45deg) translateY(-2px); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .btn.ghost { border-color: transparent; text-decoration: underline; text-decoration-color: var(--accent); }
+  .scroll-cue { position: absolute; left: 50%; bottom: 0.5rem; transform: translateX(-50%); text-decoration: none; color: var(--ink-soft); display: flex; flex-direction: column; align-items: center; gap: 0.4rem; font-size: 0.7rem; }
+  .scroll-cue span { width: 1px; height: 2.2rem; background: linear-gradient(var(--ink-soft), transparent); animation: cue 1.8s infinite; transform-origin: top; }
+  @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: 1fr; }
+    .scroll-cue { display: none; }
+  }
+</style>

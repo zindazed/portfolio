@@ -1,0 +1,30 @@
+---
+// 1200×630 social card, screenshotted to /og.png by scripts/build-pdfs.mjs.
+import { Image } from 'astro:assets';
+import portrait from '../assets/me/portrait.jpg';
+import Base from '../layouts/Base.astro';
+import { profile, lenses } from '../data/profile';
+---
+<Base title="OG" palette={false}>
+  <div class="og">
+    <div class="txt">
+      <p class="k">{profile.name} · Software Engineer · Kampala</p>
+      <h1>{lenses.govtech.headline}</h1>
+      <p class="s">13 systems · 12 institutions · Uganda, Zambia, Tanzania</p>
+      <p class="u">zindazed.com</p>
+    </div>
+    <Image src={portrait} alt="" width={500} class="p" />
+    <div class="kitenge"></div>
+  </div>
+</Base>
+<style>
+  :global(body::before) { display: none; }
+  .og { width: 1200px; height: 630px; position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 380px; background: radial-gradient(circle at 80% 20%, #ecd3a0, #f4ebdd 55%); }
+  .txt { padding: 70px 0 0 72px; }
+  .k { font: 600 20px var(--font-mono); color: #c4532d; text-transform: uppercase; letter-spacing: 0.12em; }
+  h1 { font-size: 76px; line-height: 1; margin: 22px 0; color: #2b1d16; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; }
+  .s { font-size: 26px; color: #5c4636; }
+  .u { font: 600 24px var(--font-mono); color: #1f6f6b; margin-top: 30px; }
+  .og :global(.p) { width: 380px; height: 608px; object-fit: cover; object-position: 50% 10%; }
+  .kitenge { position: absolute; left: 0; right: 0; bottom: 0; }
+</style>

@@ -1,0 +1,79 @@
+---
+import { cvFiles } from '../data/profile';
+const links = [
+  ['Work', '/#work'],
+  ['How I build', '/#build'],
+  ['Experience', '/#experience'],
+  ['Skills', '/#skills'],
+  ['Contact', '/#contact'],
+];
+---
+<header class="nav" data-nav>
+  <div class="wrap row">
+    <a href="/" class="brand" aria-label="Zindazed Kasauli, home">Zindazed<span>.</span></a>
+    <nav aria-label="Main">
+      <ul>{links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn palette-btn" type="button" data-open-palette aria-label="Open command palette (Ctrl+K)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <kbd class="hide-sm">Ctrl K</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /></svg>
+      </button>
+      <a class="btn primary cv-btn hide-sm" href={cvFiles.designed} download data-cv-link>Download CV</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed; inset: 0 0 auto; z-index: 50;
+    padding-block: 0.8rem;
+    transition: background 0.3s, box-shadow 0.3s, transform 0.4s var(--ease);
+  }
+  .nav.scrolled {
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px) saturate(1.3);
+    box-shadow: 0 1px 0 var(--line);
+  }
+  .nav.hidden { transform: translateY(-110%); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .brand { font: 700 1.45rem/1 var(--font-display); text-decoration: none; letter-spacing: -0.03em; }
+  .brand span { color: var(--accent); }
+  ul { display: flex; gap: 1.8rem; list-style: none; margin: 0; padding: 0; }
+  nav a { text-decoration: none; font-weight: 500; font-size: 0.93rem; position: relative; }
+  nav a::after { content: ''; position: absolute; left: 0; right: 100%; bottom: -4px; height: 2px; background: var(--accent); transition: right 0.3s var(--ease); }
+  nav a:hover::after { right: 0; }
+  .tools { display: flex; align-items: center; gap: 0.5rem; }
+  .icon-btn {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 999px; height: 2.6rem; min-width: 2.6rem; padding: 0 0.75rem; cursor: pointer; justify-content: center;
+  }
+  .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .icon-btn svg { width: 1.05rem; height: 1.05rem; }
+  .cv-btn { padding: 0.75em 1.15em; }
+  @media (max-width: 900px) { nav { display: none; } }
+  @media (max-width: 560px) { .hide-sm { display: none; } }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]')!;
+  let last = 0;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    nav.classList.toggle('scrolled', y > 24);
+    nav.classList.toggle('hidden', y > 400 && y > last);
+    last = y;
+  }, { passive: true });
+  document.querySelectorAll('[data-theme-toggle]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const d = document.documentElement;
+      const next = d.dataset.theme === 'dark' ? 'light' : 'dark';
+      d.dataset.theme = next;
+      localStorage.setItem('theme', next);
+    }),
+  );
+</script>

@@ -1,0 +1,186 @@
+---
+import QRCode from 'qrcode';
+import Base from '../../layouts/Base.astro';
+import { profile, lenses, experience, skills, education, languages, impact } from '../../data/profile';
+import { allProjects, roleLabel } from '../../lib/projects';
+
+const projects = (await allProjects()).sort((a, b) => b.data.year - a.data.year || a.data.rank.govtech - b.data.rank.govtech);
+const qr = await QRCode.toString(profile.site, { type: 'svg', margin: 0, color: { dark: '#2b1d16', light: '#0000' } });
+const L = lenses.govtech;
+const job = experience[0];
+const sk = [...skills].sort((a, b) => a.lens.govtech - b.lens.govtech);
+---
+<Base title="CV · Zindazed Kasauli" palette={false}>
+  <main class="cv">
+    <!-- PAGE 1 -->
+    <section class="page">
+      <header class="top">
+        <div class="id">
+          <p class="kicker">Curriculum Vitae · {new Date().getFullYear()}</p>
+          <h1>{profile.name}</h1>
+          <p class="title">{L.title}</p>
+          <p class="hook">{L.headline}</p>
+        </div>
+        <div class="contact">
+          <ul>
+            <li><b>Email</b><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+            <li><b>Phone</b><span>{profile.phone}</span></li>
+            <li><b>Web</b><a href={profile.site}>zindazed.com</a></li>
+            <li><b>LinkedIn</b><a href={profile.links.linkedin}>in/zindazed-kasauli</a></li>
+            <li><b>GitHub</b><a href={profile.links.github}>github.com/zindazed</a></li>
+            <li><b>Based</b><span>{profile.location} · {profile.timezone}</span></li>
+          </ul>
+          <a class="qr" href={profile.site} aria-label="Open the interactive portfolio">
+            <Fragment set:html={qr} />
+            <span>Scan for the<br />interactive version</span>
+          </a>
+        </div>
+      </header>
+      <div class="stripe"></div>
+
+      <div class="stats">
+        {profile.stats.map((s) => <div><strong>{s.value}</strong><span>{s.label}</span></div>)}
+      </div>
+
+      <div class="cols">
+        <div class="main">
+          <h2>Profile</h2>
+          <p class="summary">{L.summary}</p>
+
+          <h2>Selected impact</h2>
+          <ul class="impact">{impact.map((i) => <li>{i}</li>)}</ul>
+
+          <h2>Experience</h2>
+          <div class="job">
+            <div class="job-head">
+              <h3>{job.org}</h3>
+              <span>{job.start} – {job.end}</span>
+            </div>
+            <p class="ladder">{job.progression.map((r, i) => <span>{i > 0 && <i>→</i>}{r}</span>)}</p>
+            <ul>{[0, 3, 4, 5].map((i) => <li>{job.highlights[i]}</li>)}</ul>
+          </div>
+        </div>
+
+        <aside class="side">
+          <h2>Core stack</h2>
+          {sk.slice(0, 5).map((s) => (
+            <div class="sk"><h4>{s.group}</h4><p>{s.items.join(' · ')}</p></div>
+          ))}
+          <h2>Education</h2>
+          {education.map((e) => (
+            <div class="edu"><h4>{e.degree}</h4><p>{e.school} · {e.years}</p></div>
+          ))}
+          <h2>Languages</h2>
+          {languages.map((l) => <div class="edu"><h4>{l.name}</h4><p>{l.level}</p></div>)}
+        </aside>
+      </div>
+      <footer class="pf"><span>{profile.name} · CV</span><span>1 / 2</span></footer>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="page">
+      <h2 class="big">All 13 systems, at a glance</h2>
+      <p class="lede">Built, led, maintained or tested at New Wave Technologies, 2023 to the present. Case studies at <b>zindazed.com/work</b>.</p>
+      <table class="matrix">
+        <thead><tr><th>Year</th><th>System</th><th>Client</th><th>Role</th><th>Stack</th></tr></thead>
+        <tbody>
+          {projects.map((p) => (
+            <tr>
+              <td class="y">{p.data.year}</td>
+              <td><b>{p.data.name}</b><small>{p.data.platform.split('·')[0].trim()}</small></td>
+              <td>{p.data.clientShort}<small>{p.data.country}</small></td>
+              <td><span class={`tag r-${p.data.roleType}`}>{roleLabel[p.data.roleType]}</span></td>
+              <td class="st">{p.data.stack.slice(0, 4).join(', ')}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div class="cols two">
+        <div>
+          <h2>How I work</h2>
+          <ul class="impact small">
+            <li><b>Design before code:</b> Figma mockups, draw.io system flows, REST API contracts and database models.</li>
+            <li><b>Offline by default:</b> apps that keep working without signal and sync when they can (MRDRS → DHIS2).</li>
+            <li><b>Own it after launch:</b> lead maintenance and evolution on six production systems.</li>
+            <li><b>Quality:</b> system testing and QA for national platforms (ZPPA, Zambia).</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Also</h2>
+          {sk.slice(5).map((s) => <div class="sk"><h4>{s.group}</h4><p>{s.items.join(' · ')}</p></div>)}
+          <h2>References</h2>
+          <p class="ref">Available on request, including New Wave Technologies leadership and Makerere University faculty.</p>
+        </div>
+      </div>
+      <footer class="pf"><span>Interactive version with case studies: zindazed.com</span><span>2 / 2</span></footer>
+    </section>
+  </main>
+</Base>
+
+<style>
+  @page { size: A4; margin: 0; }
+  :global(html) { background: #d9cdb9; }
+  :global(body::before) { display: none; }
+  :global(:root) { --ink: #2b1d16; --bg: #fbf6ee; }
+  .cv { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 0; font-size: 9.4pt; line-height: 1.45; color: #2b1d16; }
+  .page { width: 210mm; height: 297mm; background: #fbf6ee; position: relative; overflow: hidden; padding: 13mm 14mm 14mm; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18); display: flex; flex-direction: column; }
+  @media print {
+    :global(html) { background: none; }
+    .cv { padding: 0; gap: 0; }
+    .page { box-shadow: none; break-after: page; }
+  }
+  a { color: inherit; text-decoration: none; }
+  h1 { font-size: 34pt; letter-spacing: -0.03em; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; line-height: 1; }
+  h2 { font: 600 8pt var(--font-mono); text-transform: uppercase; letter-spacing: 0.14em; color: #c4532d; margin: 4mm 0 1.8mm; display: flex; align-items: center; gap: 2mm; }
+  h2::after { content: ''; flex: 1; height: 1px; background: rgba(43, 29, 22, 0.15); }
+  h3 { font-size: 13pt; }
+  h4 { font: 600 9pt var(--font-body); margin: 0; letter-spacing: 0; }
+  .top { display: grid; grid-template-columns: 1fr 72mm; gap: 8mm; align-items: start; }
+  .kicker { font: 600 7.5pt var(--font-mono); text-transform: uppercase; letter-spacing: 0.16em; color: #1f6f6b; margin: 0 0 2mm; }
+  .title { font-weight: 600; font-size: 11pt; margin: 2mm 0 1.5mm; }
+  .hook { font: italic 400 13pt/1.3 var(--font-display); color: #c4532d; margin: 0; }
+  .contact { display: grid; grid-template-columns: 1fr auto; gap: 3mm; }
+  .contact ul { list-style: none; margin: 0; padding: 0; font-size: 8.2pt; }
+  .contact li { display: flex; gap: 2mm; padding: 0.6mm 0; }
+  .contact b { width: 13mm; font: 600 7pt var(--font-mono); text-transform: uppercase; color: #5c4636; padding-top: 0.6mm; }
+  .qr { display: flex; flex-direction: column; align-items: center; gap: 1.2mm; width: 20mm; text-align: center; font: 6.3pt/1.2 var(--font-mono); color: #5c4636; }
+  .qr :global(svg) { width: 20mm; height: 20mm; }
+  .stripe { height: 3mm; margin: 6mm -14mm 0; background:
+    linear-gradient(135deg, #c4532d 25%, transparent 25%) -3mm 0 / 6mm 6mm,
+    linear-gradient(225deg, #d9a441 25%, transparent 25%) -3mm 0 / 6mm 6mm,
+    linear-gradient(315deg, #1f6f6b 25%, transparent 25%) 0 0 / 6mm 6mm,
+    linear-gradient(45deg, #c4532d 25%, transparent 25%) 0 0 / 6mm 6mm; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); background: #2b1d16; color: #f4ebdd; margin: 0 -14mm; padding: 4mm 14mm; gap: 5mm; }
+  .stats div { border-left: 1.5px solid #d9a441; padding-left: 3mm; }
+  .stats strong { display: block; font: 600 22pt/1 var(--font-display); color: #d9a441; }
+  .stats span { font-size: 7.4pt; opacity: 0.85; line-height: 1.3; display: block; margin-top: 1mm; }
+  .cols { display: grid; grid-template-columns: 1fr 58mm; gap: 8mm; flex: 1; }
+  .cols.two { grid-template-columns: 1fr 1fr; flex: 0; }
+  .summary { margin: 0; }
+  .impact { margin: 0; padding-left: 4mm; display: grid; gap: 1.6mm; }
+  .impact li::marker { color: #c4532d; }
+  .impact.small { font-size: 8.8pt; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .job-head span { font: 600 8pt var(--font-mono); color: #5c4636; }
+  .ladder { font: 600 7.6pt var(--font-mono); color: #1f6f6b; margin: 1mm 0 2mm; }
+  .ladder i { font-style: normal; margin: 0 1.5mm; color: #c4532d; }
+  .job ul { margin: 0; padding-left: 4mm; display: grid; gap: 1.2mm; }
+  .side { border-left: 1px solid rgba(43, 29, 22, 0.15); padding-left: 6mm; }
+  .side h2:first-child, .main h2:first-child { margin-top: 4.5mm; }
+  .sk, .edu { margin-bottom: 2.4mm; }
+  .sk p, .edu p { margin: 0.4mm 0 0; font-size: 8.3pt; color: #5c4636; }
+  .pf { margin-top: auto; padding-top: 3mm; display: flex; justify-content: space-between; font: 7pt var(--font-mono); color: #8a7563; border-top: 1px solid rgba(43, 29, 22, 0.12); }
+  .big { font: 600 20pt var(--font-display); text-transform: none; letter-spacing: -0.02em; color: #2b1d16; margin: 0 0 1mm; }
+  .big::after { display: none; }
+  .lede { color: #5c4636; margin: 0 0 4mm; }
+  .matrix { width: 100%; border-collapse: collapse; font-size: 8.2pt; }
+  .matrix th { text-align: left; font: 600 6.8pt var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; color: #5c4636; border-bottom: 1.5px solid #2b1d16; padding: 1.5mm 2mm 1.5mm 0; }
+  .matrix td { padding: 1.55mm 2mm 1.55mm 0; border-bottom: 1px solid rgba(43, 29, 22, 0.1); vertical-align: top; }
+  .matrix small { display: block; color: #8a7563; font-size: 7pt; }
+  .matrix .y { font: 600 8pt var(--font-mono); color: #c4532d; }
+  .matrix .st { color: #5c4636; font-size: 7.6pt; }
+  .tag { font: 600 6.6pt var(--font-mono); padding: 0.4mm 1.6mm; border-radius: 9px; border: 1px solid currentColor; white-space: nowrap; }
+  .r-lead { color: #c4532d; } .r-maintenance { color: #1f6f6b; } .r-team { color: #9a7020; } .r-qa { color: #8a4b2f; }
+  .ref { margin: 0; color: #5c4636; }
+</style>

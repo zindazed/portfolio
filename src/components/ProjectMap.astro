@@ -1,0 +1,215 @@
+---
+// Build-time map: Natural Earth (world-atlas) → SVG paths with d3-geo. No map library ships to the browser.
+import { geoMercator, geoPath } from 'd3-geo';
+import { feature } from 'topojson-client';
+import world from 'world-atlas/countries-50m.json';
+import type { Project } from '../lib/projects';
+import { roleLabel } from '../lib/projects';
+
+interface Props { projects: Project[] }
+const { projects } = Astro.props;
+
+const W = 560, H = 600;
+const topo: any = world;
+const countries: any = feature(topo, topo.objects.countries);
+const focusIds = { '800': 'Uganda', '894': 'Zambia', '834': 'Tanzania' } as Record<string, string>;
+const focus = { type: 'FeatureCollection', features: countries.features.filter((f: any) => focusIds[f.id]) };
+const projection = geoMercator().fitExtent([[30, 70], [W - 40, H - 20]], focus as any);
+const path = geoPath(projection);
+const shapes = countries.features
+  .map((f: any) => ({ id: f.id, name: focusIds[f.id], d: path(f) }))
+  .filter((s: any) => s.d);
+
+const kampala = projection([32.5825, 0.3476])!;
+const cities = [
+  { name: 'Kampala', xy: kampala },
+  { name: 'Lusaka', xy: projection([28.3228, -15.3875])! },
+  { name: 'Dar es Salaam', xy: projection([39.2083, -6.7924])! },
+];
+
+// Uganda's projects cluster in Kampala, so fan them out in a ring around the city.
+const ug = projects.filter((p) => p.data.country === 'Uganda').sort((a, b) => a.data.year - b.data.year);
+const R = 58;
+const nodes = projects.map((p) => {
+  let x: number, y: number;
+  if (p.data.country === 'Uganda') {
+    const i = ug.indexOf(p);
+    const a = -Math.PI / 2 + (i / ug.length) * Math.PI * 2;
+    x = kampala[0] + Math.cos(a) * R;
+    y = kampala[1] + Math.sin(a) * R;
+  } else {
+    [x, y] = projection([p.data.lon, p.data.lat])!;
+  }
+  return { p, x: +x.toFixed(1), y: +y.toFixed(1) };
+});
+
+const arc = (a: number[], b: number[], bend = 0.25) => {
+  const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+  const dx = b[0] - a[0], dy = b[1] - a[1];
+  return `M${a[0].toFixed(1)},${a[1].toFixed(1)} Q${(mx - dy * bend).toFixed(1)},${(my + dx * bend).toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)}`;
+};
+const routes = [arc(kampala, cities[1].xy, -0.22), arc(kampala, cities[2].xy, 0.25)];
+const years = [...new Set(projects.map((p) => p.data.year))].sort();
+---
+<figure class="map" data-map aria-labelledby="map-cap">
+  <div class="map-top">
+    <span class="mono">THE MAP · 2023 → <b data-map-year>{years.at(-1)}</b></span>
+    <button class="replay mono" type="button" data-map-replay aria-label="Replay the journey">↻ replay</button>
+  </div>
+  <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Map of 13 projects across Uganda, Zambia and Tanzania">
+    <defs>
+      <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="7" class="hatch-line" />
+      </pattern>
+      <radialGradient id="glow"><stop offset="0" stop-color="var(--gold)" stop-opacity=".45" /><stop offset="1" stop-color="var(--gold)" stop-opacity="0" /></radialGradient>
+    </defs>
+    <g class="land">
+      {shapes.map((s: any) => <path d={s.d} class={s.name ? `focus c-${s.name.toLowerCase()}` : 'other'} />)}
+    </g>
+    {shapes.filter((s: any) => s.name).map((s: any) => <path d={s.d} class="hatch" fill="url(#hatch)" />)}
+    <g class="routes">
+      {routes.map((d) => <path d={d} class="route" pathLength="1" />)}
+    </g>
+    <circle cx={kampala[0]} cy={kampala[1]} r={R + 26} fill="url(#glow)" />
+    <circle cx={kampala[0]} cy={kampala[1]} r={R} class="ring" />
+    <g class="cities">
+      {cities.map((c) => (
+        <g>
+          <circle cx={c.xy[0]} cy={c.xy[1]} r="3.2" class="city-dot" />
+          {c.name !== 'Kampala' && (
+            <text x={c.xy[0] + (c.name === 'Lusaka' ? 12 : -12)} y={c.xy[1] + 4} class="city-label" text-anchor={c.name === 'Lusaka' ? 'start' : 'end'}>{c.name}</text>
+          )}
+        </g>
+      ))}
+      <text x={kampala[0]} y={kampala[1] - R - 34} class="city-label strong" text-anchor="middle">Kampala · {ug.length} systems</text>
+    </g>
+    <g class="nodes">
+      {nodes.map(({ p, x, y }) => (
+        <a
+          href={`/work/${p.id}/`}
+          class={`node r-${p.data.roleType}`}
+          data-node={p.id}
+          data-year={p.data.year}
+          aria-label={`${p.data.name}, ${p.data.client}, ${p.data.year}. ${roleLabel[p.data.roleType]}`}
+        >
+          <circle cx={x} cy={y} r="17" class="halo" />
+          <circle cx={x} cy={y} r="9" class="dot" />
+          <text x={x} y={y + 30} text-anchor="middle" class="node-label">{p.data.clientShort}</text>
+        </a>
+      ))}
+    </g>
+  </svg>
+  <figcaption id="map-cap" class="map-panel" data-map-panel aria-live="polite">
+    <div class="legend mono">
+      <span><i class="k r-lead"></i>Lead</span>
+      <span><i class="k r-maintenance"></i>Maintain &amp; evolve</span>
+      <span><i class="k r-team"></i>Built with team</span>
+      <span><i class="k r-qa"></i>QA</span>
+    </div>
+    <p class="hint">Every dot is a production system. <strong>Hover or tap one.</strong></p>
+  </figcaption>
+  <script type="application/json" data-map-data set:html={JSON.stringify(Object.fromEntries(projects.map((p) => [p.id, {
+    name: p.data.name, client: p.data.client, year: p.data.year, role: p.data.role, outcome: p.data.outcome, platform: p.data.platform, country: p.data.country,
+  }])))} />
+</figure>
+
+<style>
+  .map {
+    margin: 0;
+    position: relative;
+    background: color-mix(in srgb, var(--surface) 75%, transparent);
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) + 6px);
+    padding: 1rem 1rem 0.5rem;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .map-top { display: flex; justify-content: space-between; align-items: center; color: var(--ink-soft); padding: 0 0.3rem; }
+  .map-top b { color: var(--accent); }
+  .replay { background: none; border: 1px solid var(--line); border-radius: 99px; padding: 0.3em 0.8em; color: var(--ink-soft); cursor: pointer; }
+  .replay:hover { color: var(--accent); border-color: var(--accent); }
+  svg { width: 100%; height: auto; overflow: visible; }
+  .other { fill: color-mix(in srgb, var(--ink) 6%, transparent); stroke: var(--line); stroke-width: 0.6; }
+  .focus { stroke: var(--bg); stroke-width: 1.4; }
+  .c-uganda { fill: color-mix(in srgb, var(--accent) 26%, var(--bg)); }
+  .c-tanzania { fill: color-mix(in srgb, var(--gold) 30%, var(--bg)); }
+  .c-zambia { fill: color-mix(in srgb, var(--accent-2) 24%, var(--bg)); }
+  .hatch { pointer-events: none; opacity: 0.5; }
+  .hatch-line { stroke: color-mix(in srgb, var(--ink) 14%, transparent); stroke-width: 1; }
+  .route { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 4 5; opacity: 0.8; }
+  .ring { fill: none; stroke: color-mix(in srgb, var(--ink) 22%, transparent); stroke-dasharray: 2 4; }
+  .city-dot { fill: var(--ink); }
+  .city-label { font: 600 13px var(--font-mono); fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+  .city-label.strong { font-size: 13.5px; fill: var(--accent); }
+  .node { cursor: pointer; outline: none; }
+  .node .dot { stroke: var(--bg); stroke-width: 2.5; transition: r 0.25s var(--ease); }
+  .node .halo { fill: transparent; transition: fill 0.25s; }
+  .node-label { font: 600 10.5px var(--font-mono); fill: var(--ink-soft); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
+  .node:hover .node-label, .node:focus-visible .node-label, .node.active .node-label { opacity: 1; }
+  .node:hover .dot, .node:focus-visible .dot, .node.active .dot { r: 12; }
+  .node:hover .halo, .node:focus-visible .halo, .node.active .halo { fill: color-mix(in srgb, var(--gold) 35%, transparent); }
+  .r-lead .dot, .k.r-lead { fill: var(--accent); background: var(--accent); }
+  .r-maintenance .dot, .k.r-maintenance { fill: var(--accent-2); background: var(--accent-2); }
+  .r-team .dot, .k.r-team { fill: var(--gold); background: var(--gold); }
+  .r-qa .dot, .k.r-qa { fill: var(--clay); background: var(--clay); }
+  .r-lead .halo { animation: pulse 2.6s var(--ease) infinite; }
+  @keyframes pulse { 0%, 100% { fill: transparent; } 50% { fill: color-mix(in srgb, var(--accent) 18%, transparent); } }
+  .map-panel { min-height: 7.2rem; padding: 0.6rem 0.4rem 0.8rem; border-top: 1px dashed var(--line); }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; color: var(--ink-soft); font-size: 0.72rem; margin-bottom: 0.6rem; }
+  .legend span { display: inline-flex; align-items: center; gap: 0.4em; }
+  .k { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .hint { color: var(--ink-soft); margin: 0; font-size: 0.95rem; }
+  :global(.map-card) h3 { font-size: 1.25rem; }
+  :global(.map-card) .meta { font: 0.75rem var(--font-mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+  :global(.map-card) p { margin: 0.3rem 0 0.4rem; font-size: 0.95rem; color: var(--ink-soft); }
+  :global(.map-card) a { font-weight: 600; font-size: 0.9rem; }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  const root = document.querySelector<HTMLElement>('[data-map]');
+  if (root) {
+    const data = JSON.parse(root.querySelector('[data-map-data]')!.textContent || '{}');
+    const panel = root.querySelector<HTMLElement>('[data-map-panel]')!;
+    const yearEl = root.querySelector<HTMLElement>('[data-map-year]')!;
+    const initial = panel.innerHTML;
+    const nodes = [...root.querySelectorAll<SVGAElement>('[data-node]')];
+    const show = (el: SVGAElement) => {
+      nodes.forEach((n) => n.classList.toggle('active', n === el));
+      const p = data[el.dataset.node!];
+      panel.innerHTML = `<div class="map-card"><div class="meta">${p.year} · ${p.country} · ${p.platform}</div>
+        <h3>${p.name}</h3><p>${p.outcome}</p>
+        <a href="/work/${el.dataset.node}/">Read the case study →</a></div>`;
+    };
+    nodes.forEach((n) => {
+      n.addEventListener('mouseenter', () => show(n));
+      n.addEventListener('focus', () => show(n));
+      // First tap on touch shows the card; second tap follows the link.
+      n.addEventListener('click', (e) => {
+        if (matchMedia('(hover: none)').matches && !n.classList.contains('active')) { e.preventDefault(); show(n); }
+      });
+    });
+    root.addEventListener('mouseleave', () => { nodes.forEach((n) => n.classList.remove('active')); panel.innerHTML = initial; });
+
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const play = () => {
+      if (reduce) return;
+      const years = [...new Set(nodes.map((n) => +n.dataset.year!))].sort();
+      const tl = gsap.timeline();
+      tl.set(nodes, { opacity: 0 })
+        .set('.route', { strokeDashoffset: 1, strokeDasharray: '1 1' })
+        .from('.land path.focus', { opacity: 0, duration: 0.6, stagger: 0.12 });
+      years.forEach((y) => {
+        tl.call(() => { yearEl.textContent = String(y); })
+          .to(nodes.filter((n) => +n.dataset.year! === y), {
+            opacity: 1, duration: 0.45, stagger: 0.1, ease: 'back.out(3)',
+            transformOrigin: 'center', scale: 1, startAt: { scale: 0.2 },
+          }, '+=0.15');
+        if (y === 2025) tl.to('.route', { strokeDashoffset: 0, duration: 0.9, ease: 'power2.out' }, '<');
+      });
+      tl.set('.route', { strokeDasharray: '4 5' });
+    };
+    play();
+    root.querySelector('[data-map-replay]')?.addEventListener('click', play);
+  }
+</script>

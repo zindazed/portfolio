@@ -1,0 +1,225 @@
+// One source of truth for the site and every CV variant.
+// Anything marked TODO is waiting on real material (see CONTENT-NEEDED.md).
+
+export type LensId = 'govtech' | 'lead' | 'remote' | 'ai';
+
+export const LENS_IDS: LensId[] = ['govtech', 'lead', 'remote', 'ai'];
+
+export const profile = {
+  name: 'Zindazed Kasauli',
+  fullName: 'Zindazed Abdshahd Kasauli',
+  shortName: 'Zindazed',
+  location: 'Kampala, Uganda',
+  timezone: 'EAT (UTC+3)',
+  email: 'zindazed@gmail.com',
+  phone: '+256 704 405463',
+  whatsapp: '256704405463',
+  site: 'https://www.zindazed.com',
+  links: {
+    linkedin: 'https://www.linkedin.com/in/zindazed-kasauli-55ab011a9/',
+    github: 'https://github.com/zindazed',
+    youtube: 'https://www.youtube.com/@zindazed',
+    x: 'https://x.com/Zindazed_',
+    nwt: 'https://www.nwt.ug/team/zindazed-kasauli',
+  },
+  // Web3Forms access key (public by design). Empty = form falls back to email.
+  web3formsKey: '',
+  status: 'Software Developer at New Wave Technologies · Open to senior & lead roles',
+  stats: [
+    { value: 13, suffix: '', label: 'production systems shipped or maintained' },
+    { value: 12, suffix: '', label: 'government & private institutions served' },
+    { value: 3, suffix: '', label: 'countries: Uganda, Zambia, Tanzania' },
+    { value: 6, suffix: '', label: 'systems I lead or have led' },
+  ],
+};
+
+export const lenses: Record<
+  LensId,
+  {
+    label: string;
+    title: string;
+    headline: string;
+    sub: string;
+    proof: string[];
+    summary: string;
+  }
+> = {
+  govtech: {
+    label: 'Gov-tech',
+    title: 'Software Engineer · Digital Public Systems',
+    headline: 'I build the software public institutions run on.',
+    sub: 'Health records that sync to DHIS2 from clinics with no signal. Procurement oversight for PPDA. Human-rights case management for UHRC. Thirteen systems, three countries, built to be relied on.',
+    proof: [
+      'Lead developer of the PPDA Contract Management app and the UHRC HURIS app',
+      'Offline-first health records system syncing to DHIS2 for UHF Uganda',
+      'QA for Zambia’s public procurement authority (ZPPA)',
+    ],
+    summary:
+      'Software engineer who builds and maintains the systems public institutions depend on. Over three years at New Wave Technologies I have contributed to 13 production systems for ministries, regulators and health bodies in Uganda, Zambia and Tanzania, and I lead the development and long-term maintenance of six of them. I work across the whole stack: Flutter mobile and offline-first desktop apps, Laravel and Next.js platforms, REST APIs and integrations with national systems such as DHIS2.',
+  },
+  lead: {
+    label: 'Lead dev',
+    title: 'Lead Mobile & Full-Stack Engineer',
+    headline: 'I lead the teams that ship the app and the platform behind it.',
+    sub: 'Joined New Wave Technologies as a junior in 2023. Today I lead six of the thirteen production systems I’ve worked on, owning the Flutter apps, the Laravel or Next.js platforms behind them, and the years of evolution that follow launch.',
+    proof: [
+      'Team lead, NHOP Sales mobile app (Flutter + Laravel)',
+      'Lead developer: PPDA CMS, UHRC HURIS, UHF CBHI',
+      'Junior → Developer → Lead in three years',
+    ],
+    summary:
+      'Mobile and full-stack engineer who leads delivery end to end: Figma mockups, system and database design, Flutter apps, Laravel and Next.js platforms, and the maintenance that keeps them alive after launch. I joined New Wave Technologies as a junior developer in 2023 and now lead six of the 13 production systems I have contributed to, including the team behind the Nice House of Plastics sales app.',
+  },
+  remote: {
+    label: 'Remote',
+    title: 'Product Engineer · Flutter, Laravel, Next.js',
+    headline: 'Clients across three countries. One reliable engineer.',
+    sub: 'I already ship for clients in Uganda, Zambia and Tanzania. I work in English and in Git, write things down, and sit in UTC+3, overlapping the European working day and the US morning.',
+    proof: [
+      'Shipped for clients in 3 countries, remote-friendly by habit',
+      'Owns features from Figma mockup to production API',
+      'Fluent English · GitHub & GitLab workflows · UTC+3',
+    ],
+    summary:
+      'Product engineer shipping cross-platform Flutter apps and Laravel / Next.js web platforms for clients across Uganda, Zambia and Tanzania. I take features from Figma mockup and database design through REST API, release and maintenance, and I work comfortably in distributed, Git-based teams. Based in Kampala (UTC+3) with working-day overlap with Europe and the Middle East.',
+  },
+  ai: {
+    label: 'AI / Data',
+    title: 'Software Engineer · Data & AI (MSc in progress)',
+    headline: 'I move health data at national scale. Now I’m teaching it to think.',
+    sub: 'I build the pipes first: an offline-first records system that syncs to DHIS2, and analytics dashboards for sales and health. Now I’m adding the intelligence with an MSc in Computer Science (AI & Data Science) at Makerere, finishing in 2027.',
+    proof: [
+      'MSc Computer Science, AI & Data Science, Makerere (2027)',
+      'Built DHIS2 data sync for an offline-first medical records system',
+      'Analytics dashboards for NHOP sales and UHF reporting',
+    ],
+    summary:
+      'Software engineer moving into AI and data science, with a production background in the systems that generate and move the data: an offline-first medical records platform that syncs with DHIS2, analytics dashboards, and REST APIs integrating national systems. Currently completing an MSc in Computer Science (AI and Data Science) at Makerere University, expected 2027.',
+  },
+};
+
+export const experience = [
+  {
+    org: 'New Wave Technologies Limited',
+    orgUrl: 'https://www.nwt.ug',
+    place: 'Kampala, Uganda',
+    start: 'Sep 2023',
+    end: 'Present',
+    progression: ['Junior Software Developer', 'Software Developer', 'Team & Technical Lead on key accounts'],
+    highlights: [
+      'Contributed to 13 production systems for 12 government and private-sector clients in Uganda, Zambia and Tanzania.',
+      'Lead the team that built the Nice House of Plastics sales app (Flutter + Laravel, 2025).',
+      'Lead developer, and lead for ongoing maintenance and evolution, of PPDA CMS (2024), UHRC HURIS (2026) and UHF CBHI (2026).',
+      'Lead the maintenance and evolution of the UHF Medical Records & Data Reporting System and the OAG Citizen Feedback app.',
+      'Design the systems before building them: Figma mockups, draw.io system flows, REST API contracts and MySQL schemas.',
+      'System testing and quality assurance for the ZPPA web system, Zambia (2026).',
+    ],
+  },
+];
+
+export const skills = [
+  {
+    group: 'Mobile & desktop',
+    items: ['Flutter', 'Dart', 'Offline-first sync', 'SQLite'],
+    proof: 'PPDA CMS, HURIS, NHOP Sales, OAG, Wajibu, MRDRS',
+    lens: { govtech: 1, lead: 1, remote: 1, ai: 3 },
+  },
+  {
+    group: 'Backend & APIs',
+    items: ['Laravel', 'Livewire', 'PHP', 'REST API design', 'CodeIgniter', 'Yii'],
+    proof: 'Every system I’ve shipped, plus legacy TMIS and e-health licensing',
+    lens: { govtech: 2, lead: 2, remote: 2, ai: 2 },
+  },
+  {
+    group: 'Web',
+    items: ['Next.js', 'TypeScript', 'React', 'JavaScript', 'HTML/CSS'],
+    proof: 'CBHI, SDS Tool, MWE portal, NHOP dashboard',
+    lens: { govtech: 3, lead: 3, remote: 1, ai: 4 },
+  },
+  {
+    group: 'Data & integration',
+    items: ['MySQL', 'SQL', 'DHIS2 integration', 'Data modelling', 'Analytics dashboards'],
+    proof: 'MRDRS ↔ DHIS2, NHOP analytics, UHF reporting',
+    lens: { govtech: 4, lead: 5, remote: 4, ai: 1 },
+  },
+  {
+    group: 'Design & architecture',
+    items: ['Figma', 'UI/UX', 'draw.io system flows', 'Database design'],
+    proof: 'Mockups and data models for the systems I lead',
+    lens: { govtech: 5, lead: 4, remote: 3, ai: 5 },
+  },
+  {
+    group: 'AI & data science (MSc)',
+    items: ['Machine learning', 'Deep learning', 'NLP', 'Data mining', 'Data visualisation'],
+    proof: 'MSc Computer Science coursework, Makerere University',
+    lens: { govtech: 6, lead: 6, remote: 6, ai: 1 },
+  },
+  {
+    group: 'Ways of working',
+    items: ['Git', 'GitHub', 'GitLab', 'QA & system testing', 'Requirements engineering'],
+    proof: 'ZPPA QA, multi-team delivery at NWT',
+    lens: { govtech: 7, lead: 7, remote: 5, ai: 7 },
+  },
+];
+
+export const education = [
+  {
+    degree: 'MSc Computer Science (AI & Data Science)',
+    school: 'Makerere University',
+    place: 'Kampala',
+    years: '2024 – 2027 (expected)',
+    note: 'Machine learning, deep learning, natural language processing, data mining and data visualisation.',
+  },
+  {
+    degree: 'BSc Software Engineering',
+    school: 'Makerere University',
+    place: 'Kampala',
+    years: '2019 – 2023',
+    note: 'Software design, development and maintenance. Final-year project supervised by Dr. Mary Nsabagwa.',
+  },
+];
+
+export const languages = [
+  { name: 'English', level: 'Fluent: reading, speaking, writing' },
+  { name: 'Luganda', level: 'Native speaker' },
+];
+
+export const testimonials = [
+  {
+    quote:
+      'Zindazed is a software engineer with a diverse skill set encompassing React, Laravel, Flutter, and Figma. With a degree in Software Engineering from Makerere University, Zindazed brings a solid foundation of theoretical knowledge coupled with practical experience in the field.',
+    name: 'New Wave Technologies',
+    role: 'Official team profile',
+    url: 'https://www.nwt.ug/team/zindazed-kasauli',
+  },
+  // TODO: add 2–3 named testimonials (director, client contact, teammate) with permission.
+];
+
+export const clients = [
+  { short: 'PPDA', name: 'Public Procurement and Disposal of Public Assets Authority', country: 'UG' },
+  { short: 'UHRC', name: 'Uganda Human Rights Commission', country: 'UG' },
+  { short: 'UHF', name: 'Uganda Healthcare Federation', country: 'UG' },
+  { short: 'OAG', name: 'Office of the Auditor General', country: 'UG' },
+  { short: 'MWE', name: 'Ministry of Water and Environment', country: 'UG' },
+  { short: 'MoES', name: 'Ministry of Education and Sports', country: 'UG' },
+  { short: 'MoPS', name: 'Ministry of Public Service', country: 'UG' },
+  { short: 'AHPC', name: 'Allied Health Professionals Council', country: 'UG' },
+  { short: 'UMDPC', name: 'Uganda Medical and Dental Practitioners Council', country: 'UG' },
+  { short: 'NHOP', name: 'Nice House of Plastics', country: 'UG' },
+  { short: 'ZPPA', name: 'Zambia Public Procurement Authority', country: 'ZM' },
+  { short: 'Wajibu', name: 'Wajibu Institute', country: 'TZ' },
+];
+
+export const cvFiles = {
+  designed: '/cv/Zindazed-Kasauli-CV.pdf',
+  ats: (lens: LensId) => `/cv/Zindazed-Kasauli-CV-ATS-${lens}.pdf`,
+};
+
+// Achievement bullets (Bock's XYZ shape where the facts allow). Add numbers as they arrive.
+export const impact = [
+  'Rose from junior developer to lead on 6 of 13 production systems within three years at New Wave Technologies, serving 12 institutions across Uganda, Zambia and Tanzania.',
+  'Led the team that built the Nice House of Plastics sales app (Flutter + Laravel), putting a national manufacturer’s field sales force on a single mobile tool.',
+  'Lead developer of mobile apps for two Ugandan oversight bodies, PPDA (Contract Management, 2024) and UHRC (HURIS, 2026), owning Figma design, API contract, release and ongoing evolution.',
+  'Lead developer of UHF’s Community Based Health Insurance platform (Next.js + TypeScript on Laravel), from system flows and database design to delivery.',
+  'Lead the evolution of MRDRS, an offline-first Flutter desktop system that keeps health-facility records working without internet and syncs them to DHIS2.',
+];
