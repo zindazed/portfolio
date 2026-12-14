@@ -16,6 +16,8 @@ outcome: Citizens can lodge and follow a human-rights complaint, learn their rig
 featured: true
 rank: { govtech: 2, lead: 3, remote: 4, ai: 8 }
 tint: clay
+cover: ../../assets/projects/huris-complaint.jpg
+gallery: [../../assets/projects/huris-complaint.jpg, ../../assets/projects/huris-home.jpg, ../../assets/projects/huris-rights.jpg, ../../assets/projects/huris-offices.jpg]
 metrics:
   - { value: "25", label: "screens in the app" }
   - { value: "Mar–Aug 2026", label: "first commit to release" }
@@ -32,11 +34,12 @@ The Uganda Human Rights Commission handles complaints from across the country. F
 ## The app
 A Flutter app for the public, on Android and iOS:
 
-- **Lodge a complaint** with photos and the place it happened, then follow its progress in a list of your own complaints
-- **Chat with the Commission** from inside the app
-- **Learn your rights**: the Bill of Rights, civil and political rights, and the Commission's thematic areas
-- **Find a regional office**, with its location
+- **Lodge a complaint** in an 8-step form (complainant, victims, relatives, respondents, statement, evidence, attachments), with the GPS location, then follow its progress
+- **AI Fill**: upload a written statement or document and the form fills itself from it, with a confidence score, for the person to check
+- **Live chat** with the Commission's support desk from inside the app
+- **Learn your rights**: the Bill of Rights and the Commission's thematic areas, from civil and political rights to group rights
+- **Find one of the Commission's 14 regional offices**, with contacts and the districts each covers
 - **Notifications** when something changes, plus FAQs and an account with secure password recovery by one-time code
 
 ## What I did
-As part of the New Wave Technologies team, I am the **lead developer of the mobile app**: I built it from the first commit (March 2026) to release (August 2026) on the team's Laravel API. I built the complaint flow, chat, the human-rights content, regional offices, notifications and the sign-in and password-recovery flow, and I lead its **maintenance and evolution**.
+As part of the New Wave Technologies team, I am the **lead developer of the mobile app**: I built it from the first commit (March 2026) to release (August 2026) on the team's Laravel API. I built the complaint wizard and the app side of AI Fill, chat, the human-rights content, regional offices, notifications and the sign-in and password-recovery flow, and I lead its **maintenance and evolution**.

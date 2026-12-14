@@ -58,7 +58,7 @@ const tint = `var(--${d.tint === 'teal' ? 'accent-2' : d.tint === 'ochre' ? 'gol
     </div>
 
     {d.gallery.length > 0 && (
-      <div class="wrap gallery">{d.gallery.map((g) => <Image src={g} alt={`${d.name} screen`} widths={[600, 1200]} sizes="(max-width: 900px) 92vw, 900px" />)}</div>
+      <div class="wrap gallery">{d.gallery.map((g) => <Image src={g} alt={`${d.name} screen`} class={g.height > g.width ? 'tall' : 'wide'} widths={g.height > g.width ? [300, 600] : [600, 1200]} sizes={g.height > g.width ? '(max-width: 900px) 45vw, 260px' : '(max-width: 900px) 92vw, 900px'} />)}</div>
     )}
 
     <a class="next" href={`/work/${next.id}/`}>
@@ -102,7 +102,9 @@ const tint = `var(--${d.tint === 'teal' ? 'accent-2' : d.tint === 'ochre' ? 'gol
   .arch b { display: block; }
   .arch span { color: var(--ink-soft); font-size: 0.92rem; }
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
-  .gallery { display: grid; gap: 1rem; padding-bottom: 4rem; }
+  .gallery { display: grid; gap: 1rem; padding-bottom: 4rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); align-items: start; }
+  .gallery :global(img.wide) { grid-column: 1 / -1; }
+  .gallery :global(img.tall) { border-radius: 22px !important; border: 4px solid #1c232d !important; }
   .gallery :global(img) { border-radius: var(--radius); border: 1px solid var(--line); width: 100%; height: auto; }
   .next { display: block; background: var(--panel); border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; padding-block: clamp(3rem, 8vw, 5rem); transition: background 0.3s; }
   .next:hover { background: color-mix(in srgb, var(--tint) 14%, var(--panel)); color: var(--ink); }

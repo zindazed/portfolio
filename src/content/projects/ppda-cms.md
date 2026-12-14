@@ -12,10 +12,12 @@ roleType: lead
 role: Lead developer · lead for maintenance & evolution
 platform: Mobile app · Flutter + Laravel API
 stack: [Flutter, Dart, SQLite, Firebase Messaging, Laravel, REST API, Figma]
-outcome: Officers in the field report on public contracts from their phones, with photo evidence, follow-ups and checklists.
+outcome: "Civil society monitors report on government contracts from site, with photo evidence, follow-ups and checklists."
 featured: true
 rank: { govtech: 1, lead: 2, remote: 3, ai: 7 }
 tint: teal
+cover: ../../assets/projects/ppda-signin.jpg
+gallery: [../../assets/projects/ppda-signin.jpg]
 metrics:
   - { value: "3+", label: "photos required on every site report" }
   - { value: "2025", label: "first commit to Play Store release" }
@@ -27,10 +29,10 @@ arch:
 ---
 
 ## The problem
-Uganda's Public Procurement and Disposal of Public Assets Authority (PPDA) monitors how public contracts are delivered. The evidence is on site: a road, a building, a delivery. The people who see it needed a way to report from there.
+Uganda's Public Procurement and Disposal of Public Assets Authority (PPDA) monitors how public contracts are delivered. Civil society organisations help it watch: the evidence is on site, in a road, a building or a delivery. The people who see it needed a way to report from there.
 
 ## The app
-A Flutter app on PPDA's Contract Management System:
+The **Contract Monitoring System** app, a Flutter app on PPDA's Contract Management System for civil society monitors:
 
 - **Projects**: each contract's details, in the hand of the person monitoring it
 - **Project reports** with at least three photos as evidence, and resubmission when a report is rejected
