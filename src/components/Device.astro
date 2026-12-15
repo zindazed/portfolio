@@ -12,7 +12,7 @@ const widths = tall ? [300, 600, 720] : [480, 800, 1200, 1600];
 ---
 <div class={`device ${kind}`} aria-hidden={cover ? undefined : 'true'}>
   <div class="bar"><i></i><i></i><i></i>{kind === 'browser' && <span class="url"></span>}</div>
-  <div class="screen">
+  <div class="screen" style={cover ? `aspect-ratio: ${cover.width} / ${cover.height}` : undefined}>
     {cover ? (
       <Image src={cover} alt={`Screenshot of ${label}`} widths={widths.filter((w) => w <= cover.width)} sizes={sizes} />
     ) : (
@@ -31,7 +31,7 @@ const widths = tall ? [300, 600, 720] : [480, 800, 1200, 1600];
 <style>
   .device { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; }
   .browser, .window { border-radius: 12px; width: 100%; }
-  .phone { border-radius: 26px; width: 46%; margin-inline: auto; border: 5px solid #1c232d; }
+  .phone { border-radius: 26px; width: 41%; margin-inline: auto; border: 5px solid #1c232d; }
   .bar { display: flex; gap: 5px; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--line); }
   .bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
   .phone .bar { justify-content: center; } .phone .bar i { display: none; }
