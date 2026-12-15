@@ -33,7 +33,7 @@ const tint = `var(--${d.tint === 'teal' ? 'accent-2' : d.tint === 'ochre' ? 'gol
       </dl>
     </header>
 
-    <div class="wrap hero-art"><Device platform={d.platform} cover={d.cover} label={d.name} /></div>
+    <div class="wrap hero-art"><Device platform={d.platform} cover={d.cover} label={d.name} sizes="(max-width: 900px) 92vw, 820px" /></div>
 
     {d.metrics.length > 0 && (
       <div class="wrap metrics">{d.metrics.map((m) => <div><b>{m.value}</b><span>{m.label}</span></div>)}</div>
@@ -58,7 +58,7 @@ const tint = `var(--${d.tint === 'teal' ? 'accent-2' : d.tint === 'ochre' ? 'gol
     </div>
 
     {d.gallery.length > 0 && (
-      <div class="wrap gallery">{d.gallery.map((g) => <Image src={g} alt={`${d.name} screen`} class={g.height > g.width ? 'tall' : 'wide'} widths={g.height > g.width ? [300, 600] : [600, 1200]} sizes={g.height > g.width ? '(max-width: 900px) 45vw, 260px' : '(max-width: 900px) 92vw, 900px'} />)}</div>
+      <div class="wrap gallery">{d.gallery.map((g) => <Image src={g} alt={`${d.name} screen`} class={g.height > g.width ? 'tall' : 'wide'} widths={g.height > g.width ? [300, 600] : [600, 1200, 1600].filter((w) => w <= g.width)} sizes={g.height > g.width ? '(max-width: 900px) 45vw, 260px' : '(max-width: 1300px) 92vw, 1200px'} />)}</div>
     )}
 
     <a class="next" href={`/work/${next.id}/`}>

@@ -17,7 +17,7 @@ featured: true
 rank: { govtech: 0, lead: 4, remote: 0, ai: 0 }
 tint: teal
 cover: ../../assets/projects/mrdrs-home.jpg
-gallery: [../../assets/projects/mrdrs-home.jpg, ../../assets/projects/mrdrs-phone-signin.jpg, ../../assets/projects/p4-min.jpg]
+gallery: [../../assets/projects/mrdrs-home.jpg, ../../assets/projects/mrdrs-phone-signin.jpg]
 metrics:
   - { value: "64", label: "tables in each device's offline database" }
   - { value: "4", label: "HMIS reports to DHIS2: 033b, 105, 106a, 108" }

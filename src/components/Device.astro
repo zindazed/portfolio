@@ -2,15 +2,19 @@
 // A stylised device frame: shows the real screenshot if there is one, otherwise an abstract UI sketch.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-interface Props { platform: string; cover?: ImageMetadata; label: string }
-const { platform, cover, label } = Astro.props;
-const kind = /^mobile/i.test(platform) ? 'phone' : /^desktop/i.test(platform) ? 'window' : 'browser';
+interface Props { platform: string; cover?: ImageMetadata; label: string; sizes?: string }
+const { platform, cover, label, sizes = '(max-width: 800px) 90vw, 400px' } = Astro.props;
+// The screenshot's own shape decides the frame, so a web screen never lands in a phone frame.
+const tall = cover ? cover.height > cover.width : /^mobile/i.test(platform);
+const kind = tall ? 'phone' : /^desktop/i.test(platform) ? 'window' : 'browser';
+// Enough resolution for the largest rendering on 2x screens.
+const widths = tall ? [300, 600, 720] : [480, 800, 1200, 1600];
 ---
 <div class={`device ${kind}`} aria-hidden={cover ? undefined : 'true'}>
   <div class="bar"><i></i><i></i><i></i>{kind === 'browser' && <span class="url"></span>}</div>
   <div class="screen">
     {cover ? (
-      <Image src={cover} alt={`Screenshot of ${label}`} widths={[400, 800]} sizes="(max-width: 800px) 90vw, 400px" />
+      <Image src={cover} alt={`Screenshot of ${label}`} widths={widths.filter((w) => w <= cover.width)} sizes={sizes} />
     ) : (
       <div class="sketch">
         <div class="side"></div>

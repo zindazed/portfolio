@@ -18,8 +18,8 @@ outcome: A calm, clear interface for monitoring vital signs and guiding patients
 link: https://www.figma.com/proto/IBrfFuJHa7koHIp13IVQsb/waleness?node-id=9-14&node-type=canvas&t=hQAxG2N1DjAaSw2O-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=11%3A164
 rank: { govtech: 14, lead: 14, remote: 13, ai: 8 }
 tint: teal
-cover: ../../assets/projects/p1-min.jpg
-gallery: [../../assets/projects/p1-min.jpg]
+cover: ../../assets/projects/vital-monitoring-vitals.jpg
+gallery: [../../assets/projects/vital-monitoring-vitals.jpg]
 ---
 
 ## The project

@@ -15,8 +15,8 @@ stack: [React, JavaScript, Laravel, MySQL, Analytics]
 outcome: A national manufacturer's sales against targets, by region, channel, agent and product.
 rank: { govtech: 10, lead: 7, remote: 9, ai: 2 }
 tint: ochre
-cover: ../../assets/projects/p2-min.jpg
-gallery: [../../assets/projects/p2-min.jpg, ../../assets/projects/nicetwo-signin.jpg]
+cover: ../../assets/projects/nicetwo-signin.jpg
+gallery: [../../assets/projects/nicetwo-signin.jpg]
 ---
 
 ## The problem

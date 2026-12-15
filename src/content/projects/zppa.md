@@ -15,6 +15,8 @@ stack: [k6, JavaScript, Performance testing, System testing, QA]
 outcome: "Performance, stress and security testing of Zambia's public procurement system before it went to production."
 rank: { govtech: 5, lead: 9, remote: 7, ai: 10 }
 tint: teal
+cover: ../../assets/projects/zppa-supplier-portal.jpg
+gallery: [../../assets/projects/zppa-supplier-portal.jpg, ../../assets/projects/zppa-open-data.jpg, ../../assets/projects/zppa-authority-signin.jpg]
 metrics:
   - { value: "4", label: "stages of k6 performance testing" }
   - { value: "2", label: "rounds of OWASP ZAP security testing" }

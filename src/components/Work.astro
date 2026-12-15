@@ -23,7 +23,7 @@ const orderVars = (p: Project) => LENS_IDS.map((l) => `--o-${l}:${p.data.rank[l]
     <div class="cards">
       {featured.map((p) => (
         <a class:list={['card', { top: tops(p).split(' ').includes('govtech') }]} data-top={tops(p)} href={`/work/${p.id}/`} style={`${orderVars(p)};--tint:${tint(p.data.tint)}`} data-reveal>
-          <div class="art"><Device platform={p.data.platform} cover={p.data.cover} label={p.data.name} /></div>
+          <div class="art"><Device platform={p.data.platform} cover={p.data.cover} label={p.data.name} sizes="(max-width: 800px) 90vw, 620px" /></div>
           <div class="body">
             <div class="meta mono">
               <span>{p.data.year}</span><span>{p.data.clientShort}</span><span>{p.data.country}</span>
