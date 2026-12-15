@@ -12,8 +12,6 @@ export const profile = {
   location: 'Kampala, Uganda',
   timezone: 'EAT (UTC+3)',
   email: 'zindazed@gmail.com',
-  // Web3Forms access key (free, from web3forms.com). It only lets the form send to this inbox, so it is safe to publish.
-  web3formsKey: '',
   phone: '+256 704 405463',
   whatsapp: '256704405463',
   site: 'https://www.zindazed.com',

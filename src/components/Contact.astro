@@ -19,8 +19,8 @@ import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
       </div>
     </div>
 
-    <form class="form" data-contact data-key={profile.web3formsKey} data-email={profile.email} data-reveal>
-      <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <form class="form" data-contact data-email={profile.email} data-reveal>
+      <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <label>Your name<input name="name" required autocomplete="name" /></label>
       <label>Email<input name="email" type="email" required autocomplete="email" /></label>
       <label>Company / organisation<input name="company" autocomplete="organization" /></label>
@@ -86,7 +86,7 @@ import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
     const state = form.querySelector<HTMLElement>('[data-state]')!;
     const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     const fd = new FormData(form);
-    if (fd.get('botcheck')) return; // bots tick hidden boxes; people don't
+    if (fd.get('_honey')) return; // bots fill hidden fields; people don't
     const name = String(fd.get('name') || '').trim();
     const email = String(fd.get('email') || '').trim();
     const company = String(fd.get('company') || '').trim();
@@ -94,29 +94,25 @@ import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
     button.disabled = true;
     state.dataset.tone = '';
     state.textContent = 'Sending…';
-    const key = form.dataset.key;
-    if (!key) {
-      // No form service key yet: hand the message to the visitor's own mail app instead.
-      location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(`zindazed.com: message from ${name}`)}&body=${encodeURIComponent(`${message}\n\n${name} · ${email}${company ? ` · ${company}` : ''}`)}`;
-      button.disabled = false;
-      state.textContent = '';
-      return;
-    }
+    const slow = setTimeout(() => (state.textContent = 'Still sending… this can take a few seconds.'), 6000);
+    const ctrl = new AbortController();
+    const giveUp = setTimeout(() => ctrl.abort(), 60000);
     try {
-      // Web3Forms emails the message to my inbox; Reply goes straight to the sender.
-      const r = await fetch('https://api.web3forms.com/submit', {
+      // FormSubmit delivers the message to my inbox; Reply goes straight to the sender.
+      const r = await fetch(`https://formsubmit.co/ajax/${form.dataset.email}`, {
         method: 'POST',
+        signal: ctrl.signal,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          access_key: key,
-          subject: `zindazed.com: message from ${name}`,
-          from_name: 'zindazed.com contact form',
-          replyto: email,
           name, email, company: company || '—', message,
+          _subject: `zindazed.com: message from ${name}`,
+          _replyto: email,
+          _template: 'table',
+          _captcha: 'false',
         }),
       });
       const j = await r.json().catch(() => ({}));
-      if (r.ok && j.success) {
+      if (r.ok && String(j.success) === 'true') {
         state.textContent = '';
         form.reset();
         form.querySelector<HTMLElement>('[data-sent-text]')!.textContent =
@@ -130,6 +126,8 @@ import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
       state.dataset.tone = 'err';
       state.innerHTML = `It didn't go through. Please email <a href="mailto:${form.dataset.email}">${form.dataset.email}</a> directly.`;
     } finally {
+      clearTimeout(slow);
+      clearTimeout(giveUp);
       button.disabled = false;
     }
   });
