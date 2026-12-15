@@ -47,7 +47,7 @@ export const lenses: Record<
 > = {
   govtech: {
     label: 'Public systems',
-    title: 'Software Engineer · Digital Public Systems',
+    title: 'Software Engineer · AI/ML Researcher',
     headline: 'Building the software public institutions run on.',
     sub: 'Health records that sync to DHIS2 from clinics with no signal. Procurement oversight for PPDA. Human-rights case management for UHRC. Thirteen systems across three countries, built as part of the New Wave Technologies team.',
     proof: [
