@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import portrait from '../assets/me/portrait.jpg';
-import { profile, lenses, LENS_IDS, cvFiles } from '../data/profile';
+import { profile } from '../data/profile';
 import ProjectMap from './ProjectMap.astro';
 import Art from './Art.astro';
 import type { Project } from '../lib/projects';
@@ -10,79 +10,27 @@ const { projects } = Astro.props;
 ---
 <section class="hero" id="top">
   <Art variant="hero" />
-  <div class="wrap grid">
-    <div class="copy">
-      <p class="status" data-intro>
-        <Image src={portrait} alt="Portrait of Zindazed Kasauli" width={120} class="avatar" />
-        <span><span class="live" aria-hidden="true"></span>{profile.status}</span>
-      </p>
-
-      <div class="lens" data-intro role="group" aria-label="Focus">
-        <span class="mono lens-label">Focus</span>
-        <div class="seg">
-          {LENS_IDS.map((id) => (
-            <button type="button" data-lens-btn={id} aria-pressed={id === 'govtech' ? 'true' : 'false'}>{lenses[id].label}</button>
-          ))}
-        </div>
+  <div class="wrap">
+    <header class="hello" data-intro>
+      <Image src={portrait} alt="Portrait of Zindazed Kasauli" width={160} class="avatar" />
+      <div>
+        <p class="hi">Hi, I’m Zindazed <span aria-hidden="true">👋</span></p>
+        <h1>I build software that public institutions run on.</h1>
+        <p class="sub">{profile.status}</p>
       </div>
-
-      <h1 data-intro>
-        {LENS_IDS.map((id) => <span data-for={id}>{lenses[id].headline}</span>)}
-      </h1>
-
-      <div class="sub" data-intro>
-        {LENS_IDS.map((id) => <p data-for={id}>{lenses[id].sub}</p>)}
-      </div>
-
-      {LENS_IDS.map((id) => (
-        <ul class="proof" data-for={id} data-intro>
-          {lenses[id].proof.map((p) => <li>{p}</li>)}
-        </ul>
-      ))}
-
-      <div class="ctas" data-intro>
-        <a class="btn primary" href="#work">See the work <span aria-hidden="true">→</span></a>
-        <a class="btn" href={cvFiles.designed} download data-cv-link>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" /></svg>
-          Download CV
-        </a>
-      </div>
-    </div>
-
-    <div class="visual" data-intro>
+    </header>
+    <div data-intro>
       <ProjectMap projects={projects} />
     </div>
   </div>
-  <a href="#proof" class="scroll-cue" aria-label="Scroll to the proof"><span></span></a>
 </section>
 
 <style>
-  .hero { padding-top: clamp(6.5rem, 12vw, 8.5rem); padding-bottom: 4rem; overflow: hidden; }
-  .grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-  .status { display: inline-flex; align-items: center; gap: 0.75rem; font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 1.2rem; background: var(--surface); border: 1px solid var(--line); padding: 0.3rem 0.9rem 0.3rem 0.3rem; border-radius: 999px; }
-  .status :global(.avatar) { width: 2.3rem; height: 2.3rem; border-radius: 50%; object-fit: cover; object-position: 50% 4%; border: 1px solid var(--line-strong); }
-  .live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); margin-right: 0.5rem; box-shadow: 0 0 0 0 var(--accent-2); animation: live 3.2s ease-out infinite; vertical-align: 1px; }
-  @keyframes live { 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
-  h1 { font-size: var(--step-4); margin: 0.4rem 0 1.4rem; font-weight: 600; max-width: 15ch; color: var(--ink); }
-  .sub p { font-size: var(--step-1); line-height: 1.5; color: var(--ink-soft); max-width: 38rem; }
-  .lens { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1rem; margin: 0 0 1.4rem; }
-  .lens-label { color: var(--ink-soft); }
-  .seg { display: inline-flex; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px; gap: 2px; }
-  .seg button { font: 600 0.85rem/1 var(--font-body); border: 0; background: transparent; color: var(--ink-soft); padding: 0.6em 1.05em; border-radius: 999px; cursor: pointer; transition: background 0.25s, color 0.25s; }
-  .seg button:hover { color: var(--ink); }
-  .seg button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
-  .proof { list-style: none; padding: 0; margin: 1.6rem 0 2rem; display: grid; gap: 0.45rem; }
-  .proof li { padding-left: 2.1rem; position: relative; font-weight: 500; }
-  .proof li { padding-left: 1.7rem; }
-  .proof li::before { content: ''; position: absolute; left: 0.2rem; top: 0.55em; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-2) 18%, transparent); }
-  .ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; }
-  .btn.ghost { border-color: transparent; text-decoration: underline; text-decoration-color: var(--accent); }
-  .scroll-cue { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); width: 1.6rem; height: 2.6rem; border-radius: 999px; border: 1.5px solid var(--line-strong); display: flex; justify-content: center; padding-top: 0.45rem; }
-  .scroll-cue span { width: 4px; height: 8px; border-radius: 999px; background: var(--accent-2); animation: cue 2.8s ease-in-out infinite; }
-  @keyframes cue { 0%, 100% { transform: translateY(0); opacity: 1; } 60% { transform: translateY(10px); opacity: 0.2; } }
-  @media (max-width: 520px) { .seg { border-radius: 20px; } }
-  @media (max-width: 960px) {
-    .grid { grid-template-columns: 1fr; }
-    .scroll-cue { display: none; }
-  }
+  .hero { padding-top: clamp(6rem, 11vw, 8rem); padding-bottom: clamp(3rem, 7vw, 5rem); overflow: hidden; }
+  .hello { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 1.6rem); margin-bottom: clamp(1.5rem, 4vw, 2.5rem); max-width: 46rem; }
+  .hello :global(.avatar) { width: clamp(4rem, 8vw, 5.5rem); height: clamp(4rem, 8vw, 5.5rem); border-radius: 50%; object-fit: cover; object-position: 50% 4%; flex: none; border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--line); }
+  .hi { margin: 0 0 0.3rem; color: var(--accent-2); font-weight: 600; }
+  h1 { font-size: var(--step-3); line-height: 1.08; letter-spacing: -0.03em; max-width: 20ch; }
+  .sub { margin: 0.6rem 0 0; color: var(--ink-soft); font-size: 0.95rem; }
+  @media (max-width: 560px) { .hello { align-items: flex-start; } }
 </style>
