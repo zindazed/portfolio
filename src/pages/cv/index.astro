@@ -1,11 +1,14 @@
 ---
 import QRCode from 'qrcode';
+import { Image } from 'astro:assets';
+import portrait from '../../assets/me/portrait.jpg';
+import { tagline } from '../../data/tagline';
 import Base from '../../layouts/Base.astro';
 import { profile, lenses, experience, skills, education, publications, languages, impact } from '../../data/profile';
 import { allProjects, roleLabel } from '../../lib/projects';
 
 const projects = (await allProjects()).sort((a, b) => b.data.year - a.data.year || a.data.rank.govtech - b.data.rank.govtech);
-const qr = await QRCode.toString(profile.site, { type: 'svg', margin: 0, color: { dark: '#0b1220', light: '#ffffff' } });
+const qr = await QRCode.toString(profile.site, { type: 'svg', margin: 0, color: { dark: '#12201f', light: '#ffffff' } });
 const L = lenses.govtech;
 const job = experience[0];
 const sk = [...skills].sort((a, b) => a.lens.govtech - b.lens.govtech);
@@ -17,10 +20,13 @@ const sk = [...skills].sort((a, b) => a.lens.govtech - b.lens.govtech);
       <div class="mast">
       <header class="top">
         <div class="id">
-          <p class="kicker">Curriculum Vitae · {new Date().getFullYear()}</p>
-          <h1>{profile.name}</h1>
-          <p class="title">{L.title}</p>
-          <p class="hook">{L.headline}</p>
+          <Image src={portrait} alt="" width={240} class="photo" />
+          <div>
+            <p class="kicker">Curriculum vitae · {new Date().getFullYear()}</p>
+            <h1>{profile.name}</h1>
+            <p class="title">{L.title}</p>
+            <p class="hook">{tagline}</p>
+          </div>
         </div>
         <div class="contact">
           <ul>
@@ -37,7 +43,6 @@ const sk = [...skills].sort((a, b) => a.lens.govtech - b.lens.govtech);
           </a>
         </div>
       </header>
-      <div class="stripe"></div>
 
       <div class="stats">
         {profile.stats.map((s) => <div><strong>{s.value}</strong><span>{s.label}</span></div>)}
@@ -58,7 +63,7 @@ const sk = [...skills].sort((a, b) => a.lens.govtech - b.lens.govtech);
               <h3>{job.org}</h3>
               <span>{job.start} – {job.end}</span>
             </div>
-            <p class="ladder">{job.progression.map((r, i) => <span>{i > 0 && <i>→</i>}{r}</span>)}</p>
+            <p class="ladder">{job.progression.map((r, i) => <span>{i > 0 && <i aria-hidden="true">›</i>}{r}</span>)}</p>
             <ul>{[0, 3, 5].map((i) => <li>{job.highlights[i]}</li>)}</ul>
           </div>
         </div>
@@ -105,7 +110,7 @@ const sk = [...skills].sort((a, b) => a.lens.govtech - b.lens.govtech);
           <h2>How I work</h2>
           <ul class="impact small">
             <li><b>Design before code:</b> Figma mockups, draw.io system flows, REST API contracts and database models.</li>
-            <li><b>Offline by default:</b> apps that keep working without signal and sync when they can (MRDRS → DHIS2).</li>
+            <li><b>Offline by default:</b> apps that keep working without signal and sync when they can (MRDRS to DHIS2).</li>
             <li><b>Own it after launch:</b> lead maintenance and evolution on six production systems.</li>
             <li><b>Quality:</b> load, stress and security testing for national platforms (ZPPA, Zambia).</li>
           </ul>
@@ -127,12 +132,14 @@ const sk = [...skills].sort((a, b) => a.lens.govtech - b.lens.govtech);
 </Base>
 
 <style>
+  /* Same calm palette as the site: deep teal, warm amber, mint; paper-white pages. */
   @page { size: A4; margin: 0; }
-  :global(html) { background: #1a1f27; }
+  :global(html) { background: #0b1517; }
   :global(body::before) { display: none; }
-  :global(:root) { --ink: #0b1220; --bg: #ffffff; }
-  .cv { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 0; font-size: 9.4pt; line-height: 1.45; color: #0b1220; }
-  .page { width: 210mm; height: 297mm; background: #ffffff; position: relative; overflow: hidden; padding: 13mm 14mm 14mm; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18); display: flex; flex-direction: column; }
+  :global(:root) { --ink: #12201f; --bg: #ffffff; }
+  .cv { --teal: #0b1517; --amber: #f2b24a; --warm: #b5650d; --mint: #6fd3b8; --deep: #1f7a6b; --soft: #52625f; --faint: #7d8c89; --rule: rgba(18, 32, 31, 0.12);
+    display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 0; font-size: 9.4pt; line-height: 1.45; color: #12201f; }
+  .page { width: 210mm; height: 297mm; background: #ffffff; position: relative; overflow: hidden; padding: 13mm 14mm 14mm; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; }
   /* Fit the A4 pages to narrow screens (screen only; print and PDF unaffected) */
   @media screen and (max-width: 840px) { .page { zoom: 0.88; } }
   @media screen and (max-width: 740px) { .page { zoom: 0.76; } }
@@ -146,54 +153,60 @@ const sk = [...skills].sort((a, b) => a.lens.govtech - b.lens.govtech);
     .page { box-shadow: none; break-after: page; }
   }
   a { color: inherit; text-decoration: none; }
-  h1 { font-size: 32pt; letter-spacing: -0.04em; line-height: 1; color: #f2f5f8; }
-  .mast { background: #0b0f14; color: #e8edf2; margin: -13mm -14mm 0; padding: 12mm 14mm 0; background-image: linear-gradient(rgba(148,163,184,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.07) 1px, transparent 1px); background-size: 6mm 6mm; }
-  h2 { font: 600 8pt var(--font-mono); text-transform: uppercase; letter-spacing: 0.14em; color: #b45309; margin: 4mm 0 1.8mm; display: flex; align-items: center; gap: 2mm; }
-  h2::after { content: ''; flex: 1; height: 1px; background: rgba(15, 23, 42, 0.15); }
-  h3 { font-size: 13pt; }
-  h4 { font: 600 9pt var(--font-body); margin: 0; letter-spacing: 0; }
-  .top { display: grid; grid-template-columns: 1fr 72mm; gap: 8mm; align-items: start; }
-  .kicker { font: 600 7.2pt var(--font-mono); text-transform: uppercase; letter-spacing: 0.16em; color: #3dd6e0; margin: 0 0 2.5mm; }
-  .kicker::before { content: '● '; color: #3ddc84; }
-  .title { font-weight: 600; font-size: 11pt; margin: 2.5mm 0 1.5mm; color: #c9d2dc; }
-  .hook { font: 500 12.5pt/1.3 var(--font-display); letter-spacing: -0.01em; color: #ffb020; margin: 0; }
+
+  /* Masthead: one solid deep-teal band with a soft rounded corner */
+  .mast { background: var(--teal); color: #e7efec; margin: -13mm -14mm 0; padding: 10mm 14mm 0; border-radius: 0 0 9mm 0; }
+  h1 { font-size: 27pt; letter-spacing: -0.035em; line-height: 1; color: #ffffff; white-space: nowrap; }
+  .top { display: grid; grid-template-columns: 1fr 70mm; gap: 6mm; align-items: center; }
+  .id { display: flex; align-items: center; gap: 4mm; }
+  .id :global(.photo) { width: 20mm; height: 20mm; border-radius: 50%; object-fit: cover; object-position: 50% 4%; flex: none; border: 0.8mm solid #142629; }
+  .kicker { font: 600 8pt var(--font-body); color: var(--mint); margin: 0 0 2mm; }
+  .title { font-weight: 600; font-size: 10.5pt; margin: 2mm 0 1.2mm; color: #c7d6d2; }
+  .hook { font: 500 11.5pt/1.3 var(--font-display); letter-spacing: -0.01em; color: var(--amber); margin: 0; }
   .contact { display: grid; grid-template-columns: 1fr auto; gap: 3mm; }
   .contact ul { list-style: none; margin: 0; padding: 0; font-size: 8.2pt; }
-  .contact li { display: flex; gap: 2mm; padding: 0.6mm 0; color: #e8edf2; }
-  .contact b { width: 13mm; font: 600 7pt var(--font-mono); text-transform: uppercase; color: #8d99a6; padding-top: 0.6mm; }
-  .qr { display: flex; flex-direction: column; align-items: center; gap: 1.2mm; width: 21mm; text-align: center; font: 6.3pt/1.2 var(--font-mono); color: #8d99a6; }
-  .qr :global(svg) { width: 21mm; height: 21mm; background: #fff; padding: 1.2mm; border-radius: 1.5mm; }
-  .stripe { height: 2.5mm; margin: 6mm -14mm 0; background: linear-gradient(90deg, #ffb020 0 30mm, transparent 30mm) 0 0 / 100% 0.5mm no-repeat, repeating-linear-gradient(90deg, rgba(148,163,184,.35) 0 0.3mm, transparent 0.3mm 3mm) 0 1mm / 100% 1.5mm no-repeat; }
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); color: #e8edf2; margin: 0 -14mm; padding: 4mm 14mm 5mm; gap: 5mm; }
-  .stats div { border-left: 0.3mm solid rgba(148,163,184,.4); padding-left: 3mm; box-shadow: inset 0.5mm 0 0 #ffb020; }
-  .stats strong { display: block; font: 600 22pt/1 var(--font-display); letter-spacing: -0.04em; color: #f2f5f8; }
-  .stats span { font: 6.6pt/1.35 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; color: #8d99a6; line-height: 1.3; display: block; margin-top: 1mm; }
+  .contact li { display: flex; gap: 2mm; padding: 0.6mm 0; color: #e7efec; }
+  .contact b { width: 13mm; font: 600 7.6pt var(--font-body); color: #95a9a5; padding-top: 0.3mm; }
+  .qr { display: flex; flex-direction: column; align-items: center; gap: 1.2mm; width: 21mm; text-align: center; font: 6.6pt/1.25 var(--font-body); color: #95a9a5; }
+  .qr :global(svg) { width: 21mm; height: 21mm; background: #fff; padding: 1.2mm; border-radius: 2.5mm; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); color: #e7efec; margin: 0 -14mm; padding: 4.5mm 14mm 5mm; gap: 5mm; }
+  .stats div { padding-left: 3mm; border-left: 0.6mm solid var(--amber); }
+  .stats strong { display: block; font: 600 21pt/1 var(--font-display); letter-spacing: -0.04em; color: #ffffff; }
+  .stats span { font: 7.2pt/1.35 var(--font-body); color: #95a9a5; display: block; margin-top: 1.2mm; }
+
+  /* Section headings: sentence case with a short mint rule, like the site */
+  h2 { font: 600 10.5pt var(--font-display); letter-spacing: -0.01em; color: #12201f; margin: 4.5mm 0 1.8mm; display: flex; align-items: center; gap: 2.2mm; }
+  h2::before { content: ''; width: 5mm; height: 0.6mm; border-radius: 1mm; background: var(--deep); flex: none; }
+  h3 { font-size: 13pt; }
+  h4 { font: 600 9pt var(--font-body); margin: 0; letter-spacing: 0; }
   .cols { display: grid; grid-template-columns: 1fr 58mm; gap: 8mm; flex: 1; }
   .cols.two { grid-template-columns: 1fr 1fr; flex: 0; }
   .summary { margin: 0; }
   .impact { margin: 0; padding-left: 4mm; display: grid; gap: 1.6mm; }
-  .impact li::marker { color: #b45309; }
+  .impact li::marker { color: var(--deep); }
   .impact.small { font-size: 8.8pt; }
   .job-head { display: flex; justify-content: space-between; align-items: baseline; }
-  .job-head span { font: 600 8pt var(--font-mono); color: #4b5768; }
-  .ladder { font: 600 7.6pt var(--font-mono); color: #0e7490; margin: 1mm 0 2mm; }
-  .ladder i { font-style: normal; margin: 0 1.5mm; color: #b45309; }
+  .job-head span { font: 600 8.2pt var(--font-body); color: var(--soft); }
+  .ladder { font: 600 8pt var(--font-body); color: var(--deep); margin: 1mm 0 2mm; }
+  .ladder i { font-style: normal; margin: 0 1.8mm; color: var(--warm); }
   .job ul { margin: 0; padding-left: 4mm; display: grid; gap: 1.2mm; }
-  .side { border-left: 1px solid rgba(15, 23, 42, 0.15); padding-left: 6mm; }
-  .side h2:first-child, .main h2:first-child { margin-top: 4.5mm; }
+  .side { border-left: 1px solid var(--rule); padding-left: 6mm; }
+  .side h2:first-child, .main h2:first-child { margin-top: 5mm; }
   .sk, .edu { margin-bottom: 2.4mm; }
-  .sk p, .edu p { margin: 0.4mm 0 0; font-size: 8.3pt; color: #4b5768; }
-  .pf { margin-top: auto; padding-top: 3mm; display: flex; justify-content: space-between; font: 7pt var(--font-mono); color: #7b8794; border-top: 1px solid rgba(15, 23, 42, 0.12); }
-  .big { font: 600 20pt var(--font-display); text-transform: none; letter-spacing: -0.02em; color: #0b1220; margin: 0 0 1mm; }
-  .big::after { display: none; }
-  .lede { color: #4b5768; margin: 0 0 4mm; }
+  .sk p, .edu p { margin: 0.4mm 0 0; font-size: 8.3pt; color: var(--soft); }
+  .pf { margin-top: auto; padding-top: 3mm; display: flex; justify-content: space-between; font: 7.4pt var(--font-body); color: var(--faint); border-top: 1px solid var(--rule); }
+  .big { font: 600 20pt var(--font-display); letter-spacing: -0.02em; color: #12201f; margin: 0 0 1mm; }
+  .big::before { display: none; }
+  .lede { color: var(--soft); margin: 0 0 4mm; }
   .matrix { width: 100%; border-collapse: collapse; font-size: 8.2pt; }
-  .matrix th { text-align: left; font: 600 6.8pt var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; color: #4b5768; border-bottom: 1.5px solid #0b1220; padding: 1.5mm 2mm 1.5mm 0; }
-  .matrix td { padding: 1.55mm 2mm 1.55mm 0; border-bottom: 1px solid rgba(15, 23, 42, 0.1); vertical-align: top; }
-  .matrix small { display: block; color: #7b8794; font-size: 7pt; }
-  .matrix .y { font: 600 8pt var(--font-mono); color: #b45309; }
-  .matrix .st { color: #4b5768; font-size: 7.6pt; }
-  .tag { font: 600 6.6pt var(--font-mono); padding: 0.4mm 1.6mm; border-radius: 9px; border: 1px solid currentColor; white-space: nowrap; }
-  .r-lead { color: #b45309; } .r-maintenance { color: #0e7490; } .r-team { color: #64748b; } .r-qa { color: #b91c1c; }
-  .ref { margin: 0; color: #4b5768; }
+  .matrix th { text-align: left; font: 600 7.6pt var(--font-body); color: var(--soft); border-bottom: 1.5px solid #12201f; padding: 1.5mm 2mm 1.5mm 0; }
+  .matrix td { padding: 1.55mm 2mm 1.55mm 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .matrix small { display: block; color: var(--faint); font-size: 7pt; }
+  .matrix .y { font: 600 8.2pt var(--font-body); color: var(--warm); font-variant-numeric: tabular-nums; }
+  .matrix .st { color: var(--soft); font-size: 7.6pt; }
+  /* Role: a coloured dot and plain text, no outline */
+  .tag { font: 600 7.6pt var(--font-body); white-space: nowrap; display: inline-flex; align-items: center; gap: 1.4mm; color: #12201f; }
+  .tag::before { content: ''; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: currentColor; flex: none; }
+  .tag.r-lead::before { background: var(--warm); } .tag.r-maintenance::before { background: var(--deep); } .tag.r-team::before { background: #5f7482; } .tag.r-qa::before { background: #b4442f; }
+  .ref { margin: 0; color: var(--soft); }
 </style>

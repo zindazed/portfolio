@@ -4,6 +4,7 @@ import portrait from '../assets/me/portrait.jpg';
 import { profile } from '../data/profile';
 import ProjectMap from './ProjectMap.astro';
 import Art from './Art.astro';
+import { tagline } from '../data/tagline';
 import type { Project } from '../lib/projects';
 interface Props { projects: Project[] }
 const { projects } = Astro.props;
@@ -15,7 +16,7 @@ const { projects } = Astro.props;
       <Image src={portrait} alt="Portrait of Zindazed Kasauli" width={160} class="avatar" />
       <div>
         <p class="hi">Hi, I am Zindazed</p>
-        <h1>Advancing software systems through research and engineering.</h1>
+        <h1>{tagline}</h1>
         <p class="sub">{profile.status}</p>
       </div>
     </header>
