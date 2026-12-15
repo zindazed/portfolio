@@ -50,6 +50,8 @@ const items: Item[] = [
   .foot { display: flex; gap: 1.2rem; padding: 0.7rem 1.1rem; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.7rem; margin: 0; }
   .fab { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; width: 3.2rem; height: 3.2rem; border-radius: 12px; border: 0; background: var(--accent); color: var(--on-accent); font-size: 1.3rem; box-shadow: var(--shadow); cursor: pointer; display: none; }
   @media (hover: none), (max-width: 760px) { .fab { display: block; } }
+  /* When the live chat bubble is on the page (bottom-right), sit above it. */
+  :global(html[data-chat-state]) .fab { bottom: 5.4rem; right: 1.1rem; }
 </style>
 
 <script>

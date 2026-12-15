@@ -9,11 +9,11 @@ const lensLabels = Object.fromEntries(Object.entries(lenses).map(([k, v]) => [k,
   <script is:inline define:vars={{ src: `https://embed.tawk.to/${propertyId}/${widgetId}`, lensLabels }}>
     var T = (window.Tawk_API = window.Tawk_API || {});
     window.Tawk_LoadStart = new Date();
-    // Bottom-left, so it doesn't sit on the command-palette button (bottom-right).
+    // Bottom-right; on phones the command-palette button moves up above it (see CommandPalette).
     T.customStyle = {
       visibility: {
-        desktop: { position: 'bl', xOffset: 20, yOffset: 20 },
-        mobile: { position: 'bl', xOffset: 12, yOffset: 12 },
+        desktop: { position: 'br', xOffset: 20, yOffset: 20 },
+        mobile: { position: 'br', xOffset: 12, yOffset: 12 },
       },
     };
     var queue = [];
@@ -34,7 +34,7 @@ const lensLabels = Object.fromEntries(Object.entries(lenses).map(([k, v]) => [k,
     };
     function paintStatus() {
       var st = T.getStatus ? T.getStatus() : 'offline';
-      document.documentElement.dataset.chat = st; // online | away | offline
+      document.documentElement.dataset.chatState = st; // online | away | offline
       document.dispatchEvent(new CustomEvent('chat-status', { detail: st }));
     }
     T.onLoad = function () {
@@ -60,7 +60,8 @@ const lensLabels = Object.fromEntries(Object.entries(lenses).map(([k, v]) => [k,
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[download]');
       if (a) window.zChat.event('downloaded-cv', { file: a.getAttribute('href').split('/').pop() });
-      var b = e.target.closest && e.target.closest('[data-chat], [data-chat-about]');
+      // Only real buttons/links opt in; never match <html> or other containers.
+      var b = e.target.closest && e.target.closest('button[data-chat], a[data-chat], button[data-chat-about], a[data-chat-about]');
       if (b) { e.preventDefault(); window.zChat.open(b.getAttribute('data-chat-about') || ''); }
     });
   </script>

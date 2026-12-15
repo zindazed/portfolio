@@ -47,7 +47,7 @@ import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
   .chat .btn { margin-top: 0.4rem; }
   .chat .hint { font-size: 0.75rem; }
   .status { display: flex; align-items: center; gap: 0.6rem; margin: 0; font-size: 0.75rem; color: var(--ink-soft); }
-  :global(html[data-chat='offline']) .dot, :global(html[data-chat='away']) .dot { background: var(--accent); box-shadow: 0 0 0 0.35rem color-mix(in srgb, var(--accent) 22%, transparent); }
+  :global(html[data-chat-state='offline']) .dot, :global(html[data-chat-state='away']) .dot { background: var(--accent); box-shadow: 0 0 0 0.35rem color-mix(in srgb, var(--accent) 22%, transparent); }
   .dot { flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 0.35rem color-mix(in srgb, var(--accent-2) 22%, transparent); }
   @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
   .direct a { overflow-wrap: anywhere; }
