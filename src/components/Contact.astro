@@ -22,12 +22,23 @@ import Art from './Art.astro';
       </div>
     </div>
 
+    <div class="side">
     <div class="chat" data-reveal>
       <p class="status mono" data-chat-status><span class="dot" aria-hidden="true"></span><span data-status-text>Chat with me</span></p>
       <h3>Send me a message</h3>
       <p>Write to me right here on the site. If I'm online we chat live; if not, leave your message and your email, and it comes straight to my inbox. I reply within a day.</p>
       <button class="btn primary go" type="button" data-chat data-email={profile.email}>Start a chat</button>
       <p class="mono hint">Or use the chat bubble at the bottom-right of any page.</p>
+    </div>
+
+    <a class="chess" href={profile.links.chess} target="_blank" rel="noopener" data-reveal>
+      <span class="knight" aria-hidden="true">&#9822;&#65038;</span>
+      <span class="txt">
+        <b>Up for a game of chess?</b>
+        <span>Off the clock I play on chess.com, and I always welcome a challenge. Send me one and let's play.</span>
+      </span>
+      <span class="cta go">Challenge me</span>
+    </a>
     </div>
   </div>
 </section>
@@ -48,6 +59,16 @@ import Art from './Art.astro';
   .chat h3 { font-size: var(--step-2); margin: 0; }
   .chat p { color: var(--ink-soft); margin: 0; line-height: 1.6; }
   .chat .btn { margin-top: 0.4rem; }
+  .side { display: grid; gap: 1rem; }
+  .chess { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1rem; align-items: start; padding: 1.2rem 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); color: inherit; text-decoration: none; transition: border-color 0.25s, background 0.25s; }
+  .chess:hover { border-color: var(--line-strong); background: var(--surface); }
+  .knight { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: 50%; background: color-mix(in srgb, var(--accent-2) 16%, transparent); color: var(--accent-2); font: 1.75rem/1 'Segoe UI Symbol', 'DejaVu Sans', 'Noto Sans Symbols 2', serif; transition: transform 0.4s cubic-bezier(.3,1.6,.5,1); }
+  .chess:hover .knight { transform: translateY(-3px) rotate(-8deg); }
+  .chess .txt { display: grid; gap: 0.25rem; }
+  .chess b { font-family: var(--font-display); font-size: var(--step-1); }
+  .chess .txt span { color: var(--ink-soft); line-height: 1.55; font-size: 0.95rem; }
+  .chess .cta { grid-column: 2; justify-self: start; font-weight: 700; font-size: 0.9rem; color: var(--accent); margin-top: 0.3rem; }
+  @media (prefers-reduced-motion: reduce) { .knight { transition: none; } .chess:hover .knight { transform: none; } }
   .chat .hint { font-size: 0.75rem; }
   .status { display: flex; align-items: center; gap: 0.6rem; margin: 0; font-size: 0.75rem; color: var(--ink-soft); }
   :global(html[data-chat-state='offline']) .dot, :global(html[data-chat-state='away']) .dot { background: var(--accent); box-shadow: 0 0 0 0.35rem color-mix(in srgb, var(--accent) 22%, transparent); }
