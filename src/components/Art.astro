@@ -1,0 +1,102 @@
+---
+/**
+ * Quiet background art for a section: soft solid shapes in a tone just off the
+ * page colour, plus faint tech textures (topographic contours, circuit traces,
+ * signal blocks, dot grids). No gradients. Everything is decorative.
+ *
+ * Patterns: Hero Patterns by Steve Schoger (heropatterns.com), CC BY 4.0.
+ */
+interface Props {
+  variant?: 'hero' | 'band' | 'left' | 'right' | 'quiet';
+}
+const { variant = 'right' } = Astro.props;
+---
+<div class={`art art-${variant}`} aria-hidden="true">
+  {variant === 'hero' && (
+    <>
+      <span class="layer topo drift-slow"></span>
+      <svg class="shape chevron float" viewBox="0 0 420 800"><path d="M90 90 330 400 90 710" /></svg>
+      <svg class="shape ring float-alt" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" /><circle class="thin" cx="100" cy="100" r="96" /></svg>
+      <span class="layer dots patch-a"></span>
+      <span class="layer circuit patch-b"></span>
+    </>
+  )}
+  {variant === 'band' && (
+    <>
+      <span class="layer circuit band-circuit drift-slow"></span>
+      <span class="layer signal patch-signal"></span>
+    </>
+  )}
+  {variant === 'right' && (
+    <>
+      <svg class="shape chevron side-r float" viewBox="0 0 420 800"><path d="M90 90 330 400 90 710" /></svg>
+      <span class="layer dots patch-r"></span>
+    </>
+  )}
+  {variant === 'left' && (
+    <>
+      <svg class="shape chevron side-l float-alt" viewBox="0 0 420 800"><path d="M330 90 90 400 330 710" /></svg>
+      <span class="layer circuit patch-l"></span>
+    </>
+  )}
+  {variant === 'quiet' && (
+    <>
+      <span class="layer topo drift-slow"></span>
+      <svg class="shape ring ring-quiet float" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" /><circle class="thin" cx="100" cy="100" r="96" /></svg>
+    </>
+  )}
+</div>
+
+<style>
+  .art { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+
+  /* Textures: one colour from the theme, shaped by an SVG pattern used as a mask. */
+  .layer { position: absolute; display: block; background-color: var(--pattern); }
+  .topo { inset: -60px; mask: url('/patterns/topography.svg') 0 0 / 640px repeat; -webkit-mask: url('/patterns/topography.svg') 0 0 / 640px repeat; opacity: 0.55; }
+  .circuit { mask: url('/patterns/circuit.svg') 0 0 / 304px repeat; -webkit-mask: url('/patterns/circuit.svg') 0 0 / 304px repeat; }
+  .signal { mask: url('/patterns/signal.svg') 0 0 / 84px repeat; -webkit-mask: url('/patterns/signal.svg') 0 0 / 84px repeat; }
+  .dots { background-color: transparent; background-image: var(--dots); background-size: 18px 18px; }
+
+  /* Big soft shapes, XENO-style: solid, rounded, barely lighter than the page. */
+  .shape { position: absolute; overflow: visible; }
+  .shape path { fill: none; stroke: var(--shape); stroke-width: 150; stroke-linecap: round; stroke-linejoin: round; }
+  .ring circle { fill: none; stroke: var(--shape); stroke-width: 18; }
+  .ring circle.thin { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 9; }
+
+  /* hero */
+  .art-hero .chevron { width: clamp(260px, 34vw, 520px); right: -6%; top: 4%; }
+  .art-hero .ring { width: clamp(120px, 14vw, 200px); left: 44%; bottom: 8%; }
+  .art-hero .patch-a { width: 216px; height: 144px; left: 2%; top: 58%; border-radius: 28px; }
+  .art-hero .patch-b { width: 304px; height: 210px; right: 30%; top: -40px; border-radius: 0 0 40px 40px; opacity: 0.8; }
+  .art-hero .topo { clip-path: inset(0 0 0 52% round 0 0 0 120px); }
+
+  /* band (proof strip) */
+  .band-circuit { inset: 0 -304px 0 auto; width: 60%; opacity: 0.7; }
+  .patch-signal { width: 168px; height: 96px; left: 3%; bottom: 2rem; border-radius: 16px; opacity: 0.9; }
+
+  /* sides */
+  .side-r { width: clamp(220px, 26vw, 400px); right: -9%; top: 8%; }
+  .side-l { width: clamp(220px, 26vw, 400px); left: -9%; top: 18%; }
+  .patch-r { width: 180px; height: 180px; right: 6%; bottom: 6%; border-radius: 50%; }
+  .patch-l { width: 304px; height: 304px; left: -40px; bottom: -40px; border-radius: 0 60px 0 0; opacity: 0.8; }
+
+  /* quiet */
+  .art-quiet .topo { clip-path: inset(0 0 0 50%); opacity: 0.45; }
+  .ring-quiet { width: clamp(140px, 16vw, 240px); right: 6%; top: 12%; }
+
+  /* Calm motion: slow, small, and never on reduced motion. */
+  .float { animation: float 22s ease-in-out infinite alternate; }
+  .float-alt { animation: float 28s ease-in-out -9s infinite alternate-reverse; }
+  .drift-slow { animation: drift 70s ease-in-out infinite alternate; }
+  @keyframes float { from { transform: translate3d(0, -14px, 0) rotate(-1.5deg); } to { transform: translate3d(0, 16px, 0) rotate(1.5deg); } }
+  @keyframes drift { from { transform: translate3d(20px, 15px, 0); } to { transform: translate3d(-45px, -35px, 0); } }
+  @media (prefers-reduced-motion: reduce) { .float, .float-alt, .drift-slow { animation: none; } }
+
+  @media (max-width: 760px) {
+    .art-hero .chevron { right: -30%; top: 2%; opacity: 0.8; }
+    .art-hero .ring, .art-hero .patch-b { display: none; }
+    .art-hero .topo { clip-path: inset(0 0 0 40%); }
+    .side-r, .side-l { opacity: 0.7; }
+    .band-circuit { width: 100%; }
+  }
+</style>

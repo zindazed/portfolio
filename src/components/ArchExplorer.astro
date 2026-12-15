@@ -22,8 +22,10 @@ const steps = [
   { t: 'Then stay', d: 'Launch is the start. I lead maintenance and evolution on six production systems: new requirements, fixes and releases, year after year.' },
 ];
 const W = 170, H = 56;
+import Art from './Art.astro';
 ---
 <section class="section build" id="build">
+  <Art variant="left" />
   <div class="wrap">
     <header class="section-head" data-reveal>
       <span class="eyebrow">How it’s built</span>
@@ -73,17 +75,17 @@ const W = 170, H = 56;
 
 <style>
   .build { background: var(--bg-2); }
-  .stage { background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 26px 26px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 26px 26px; border: 1px solid var(--line); border-radius: var(--radius); padding: 0.6rem; }
+  .stage { background: var(--dots) 0 0 / 18px 18px, var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.6rem; }
   .layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(2rem, 5vw, 5rem); }
   .stage { position: sticky; top: 6rem; align-self: start; }
   svg { width: 100%; height: auto; }
   .loop { fill: none; stroke: var(--line); stroke-dasharray: 6 8; transition: stroke 0.5s; }
   .node rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; transition: fill 0.45s var(--ease), stroke 0.45s; }
   .nl { font: 600 15px var(--font-display); fill: var(--ink); }
-  .ns { font: 10.5px var(--font-mono); fill: var(--ink-soft); }
+  .ns { font: 10.5px var(--font-label); fill: var(--ink-soft); }
   .edge path { fill: none; stroke: var(--line); stroke-width: 2; transition: stroke 0.45s; }
   .arrow { fill: var(--ink-soft); }
-  .elabel { font: 600 10.5px var(--font-mono); fill: var(--ink-soft); }
+  .elabel { font: 600 10.5px var(--font-label); fill: var(--ink-soft); }
   .node, .edge { opacity: 0.45; transition: opacity 0.45s var(--ease); }
   .node.on, .edge.on { opacity: 1; }
   .node.on rect { fill: color-mix(in srgb, var(--accent) 12%, var(--surface)); stroke: var(--accent); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 45%, transparent)); }

@@ -3,7 +3,6 @@ import { profile } from '../data/profile';
 const year = new Date().getFullYear();
 ---
 <footer class="foot">
-  <div class="kitenge" aria-hidden="true"></div>
   <div class="wrap row">
     <p class="brand">Zindazed<span>.</span></p>
     <p class="mono note">Designed &amp; engineered in Kampala. Press <kbd>Ctrl</kbd> <kbd>K</kbd> to get around.</p>
@@ -13,12 +12,12 @@ const year = new Date().getFullYear();
       <li><a href={profile.links.youtube} target="_blank" rel="noopener">YouTube</a></li>
       <li><a href={profile.links.x} target="_blank" rel="noopener">X</a></li>
     </ul>
-    <p class="mono copy">© {year} {profile.fullName}</p>
+    <p class="mono copy">© {year} {profile.fullName} · Background patterns: <a href="https://heropatterns.com" target="_blank" rel="noopener">Hero Patterns</a> by Steve Schoger, CC BY 4.0</p>
   </div>
 </footer>
 
 <style>
-  .foot { background: var(--bg); }
+  .foot { background: var(--bg); border-top: 1px solid var(--line); }
   .row { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem 2rem; align-items: center; padding-block: 2.5rem; }
   .brand { font: 700 1.6rem var(--font-display); margin: 0; }
   .brand span { color: var(--accent); }

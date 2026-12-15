@@ -1,7 +1,9 @@
 ---
 import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
+import Art from './Art.astro';
 ---
 <section class="section contact" id="contact">
+  <Art variant="left" />
   <div class="wrap grid">
     <div data-reveal>
       <span class="eyebrow">Contact</span>
@@ -24,7 +26,7 @@ import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
       <h3>Send me a message</h3>
       <p>Write to me right here on the site. If I'm online we chat live; if not, leave your message and your email, and it comes straight to my inbox. I reply within a day.</p>
       <button class="btn primary" type="button" data-chat data-email={profile.email}>Start a chat →</button>
-      <p class="mono hint">Or use the chat bubble at the bottom-left of any page.</p>
+      <p class="mono hint">Or use the chat bubble at the bottom-right of any page.</p>
     </div>
   </div>
 </section>
@@ -39,7 +41,7 @@ import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
   .direct span { width: 6.5rem; color: var(--ink-soft); text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em; }
   .direct a { font-weight: 600; }
   .direct a:hover { color: var(--accent); }
-  .copy { margin-left: auto; background: none; border: 1px solid var(--line-strong); color: var(--ink-soft); border-radius: 6px; padding: 0.3em 0.8em; cursor: pointer; }
+  .copy { margin-left: auto; background: none; border: 1px solid var(--line-strong); color: var(--ink-soft); border-radius: 999px; padding: 0.35em 0.9em; cursor: pointer; }
   .downloads { display: flex; flex-wrap: wrap; gap: 0.6rem; }
   .chat { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: clamp(1.6rem, 4vw, 2.6rem); display: grid; gap: 0.9rem; justify-items: start; }
   .chat h3 { font-size: var(--step-2); margin: 0; }

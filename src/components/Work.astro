@@ -11,8 +11,10 @@ const tint = (t: string) => `var(--${t === 'teal' ? 'accent-2' : t === 'ochre' ?
 const minRank = (l: (typeof LENS_IDS)[number]) => Math.min(...featured.map((p) => p.data.rank[l]));
 const tops = (p: Project) => LENS_IDS.filter((l) => p.data.rank[l] === minRank(l)).join(' ');
 const orderVars = (p: Project) => LENS_IDS.map((l) => `--o-${l}:${p.data.rank[l]}`).join(';');
+import Art from './Art.astro';
 ---
 <section class="section work" id="work">
+  <Art variant="right" />
   <div class="wrap">
     <header class="section-head" data-reveal>
       <span class="eyebrow">Selected work</span>
@@ -82,7 +84,7 @@ const orderVars = (p: Project) => LENS_IDS.map((l) => `--o-${l}:${p.data.rank[l]
   .card.top .art { flex: 1; }
   .card.top .body { flex: 0 0 auto; }
   .card.top h3 { font-size: var(--step-3); }
-  .art { padding: 1.6rem 1.6rem 0; background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--tint) 18%, transparent), transparent 70%), linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 28px 28px; display: flex; align-items: flex-end; justify-content: center; }
+  .art { padding: 1.6rem 1.6rem 0; background: var(--dots) 0 0 / 18px 18px, color-mix(in srgb, var(--tint) 9%, var(--bg-2)); display: flex; align-items: flex-end; justify-content: center; }
   .card.top .art { padding: 2.4rem 3rem; align-items: center; }
   .card.top .art :global(.browser), .card.top .art :global(.window) { width: 88%; }
   .art :global(.device) { transition: transform 0.5s var(--ease); }
@@ -94,7 +96,7 @@ const orderVars = (p: Project) => LENS_IDS.map((l) => `--o-${l}:${p.data.rank[l]
   .outcome { color: var(--ink-soft); margin: 0; }
   .foot { margin-top: auto; padding-top: 0.6rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
   .go { font-weight: 600; font-size: 0.88rem; color: var(--tint); }
-  .role { font: 500 0.72rem/1 var(--font-mono); padding: 0.45em 0.7em; border-radius: 6px; white-space: nowrap; border: 1px solid currentColor; text-transform: uppercase; letter-spacing: 0.05em; }
+  .role { font: 500 0.72rem/1 var(--font-label); padding: 0.45em 0.7em; border-radius: 999px; white-space: nowrap; border: 1px solid currentColor; letter-spacing: 0.02em; }
   .r-lead { color: var(--accent); } .r-maintenance { color: var(--accent-2); } .r-team { color: var(--team); } .r-qa { color: var(--clay); }
   :global([data-theme='dark']) .r-qa { color: #d08a66; }
 
