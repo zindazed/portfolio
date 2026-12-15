@@ -4,12 +4,13 @@ import { Image } from 'astro:assets';
 import portrait from '../assets/me/portrait.jpg';
 import Base from '../layouts/Base.astro';
 import { profile, lenses } from '../data/profile';
+import { tagline } from '../data/tagline';
 ---
 <Base title="OG" palette={false} noindex>
   <div class="og">
     <div class="txt">
-      <p class="k">{profile.name} · Software Engineer · Kampala</p>
-      <h1>{lenses.govtech.headline}</h1>
+      <p class="k">{profile.name} · Software Engineer &amp; AI/ML Researcher</p>
+      <h1>{tagline}</h1>
       <p class="s">13 systems · 12 institutions · Uganda, Zambia, Tanzania</p>
       <p class="u">zindazed.com</p>
     </div>
@@ -24,7 +25,7 @@ import { profile, lenses } from '../data/profile';
     linear-gradient(rgba(148,163,184,.07) 1px, transparent 1px) 0 0 / 40px 40px,
     linear-gradient(90deg, rgba(148,163,184,.07) 1px, transparent 1px) 0 0 / 40px 40px, #07090c; color: #e8edf2; }
   .txt { padding: 70px 0 0 72px; }
-  .k { font: 600 19px var(--font-mono); color: #3dd6e0; text-transform: uppercase; letter-spacing: 0.12em; }
+  .k { font: 600 22px var(--font-body); color: #6fd3b8; letter-spacing: 0; white-space: nowrap; }
   .k::before { content: '● '; color: #3ddc84; }
   h1 { font-size: 64px; max-width: 760px; line-height: 1; margin: 24px 0; letter-spacing: -0.04em; color: #f2f5f8; }
   .s { font: 22px var(--font-mono); color: #8d99a6; }
