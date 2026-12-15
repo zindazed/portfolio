@@ -20,8 +20,8 @@ arch:
   - { label: Flutter app, detail: Customer visits, sell-in and sell-out orders, stock counts }
   - { label: Laravel API, detail: Sales, agents and customer data }
   - { label: Analytics, detail: Feeds the NHOP dashboard I also worked on }
-cover: ../../assets/projects/nicetwo-signin.jpg
-gallery: [../../assets/projects/nicetwo-signin.jpg]
+cover: ../../assets/projects/nhop-app-signin.jpg
+gallery: [../../assets/projects/nhop-app-signin.jpg, ../../assets/projects/nicetwo-signin.jpg]
 ---
 
 ## The problem

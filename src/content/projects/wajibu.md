@@ -15,6 +15,8 @@ stack: [Flutter, Dart, Laravel, REST API, Next.js]
 outcome: Field champions in Tanzania report suspected corruption from their phones, in Swahili or English.
 rank: { govtech: 7, lead: 8, remote: 6, ai: 9 }
 tint: ochre
+cover: ../../assets/projects/wajibu-signin-en.jpg
+gallery: [../../assets/projects/wajibu-signin-en.jpg, ../../assets/projects/wajibu-language.jpg, ../../assets/projects/wajibu-signin.jpg]
 ---
 
 ## The problem
