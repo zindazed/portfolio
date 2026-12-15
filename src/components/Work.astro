@@ -43,7 +43,7 @@ import Art from './Art.astro';
 
     <div class="index" data-reveal>
       <div class="index-head">
-        <h3>All {all.length} projects</h3>
+        <h3>All {all.length} projects <span class="split">{all.filter((p) => p.data.team === 'nwt').length} production systems with New Wave Technologies, {all.filter((p) => p.data.team !== 'nwt').length} from university</span></h3>
         <div class="filters" role="group" aria-label="Filter by my role">
           <button type="button" aria-pressed="true" data-filter="all">All</button>
           {Object.entries(roleLabel).map(([k, v]) => <button type="button" aria-pressed="false" data-filter={k}>{v}</button>)}
@@ -68,6 +68,7 @@ import Art from './Art.astro';
 </section>
 
 <style>
+  .index-head .split { display: block; font: 400 0.9rem/1.4 var(--font-body); color: var(--ink-soft); margin-top: 0.3rem; letter-spacing: 0; }
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
   html[data-lens='govtech'] .card { order: var(--o-govtech); }
   html[data-lens='lead'] .card { order: var(--o-lead); }

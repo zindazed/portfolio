@@ -8,6 +8,8 @@ import { cvFiles } from '../data/profile';
 
 interface Props { projects: Project[] }
 const { projects } = Astro.props;
+const prod = projects.filter((p: any) => p.data.team === 'nwt').length;
+const other = projects.length - prod;
 
 const W = 560, H = 600;
 const topo: any = world;
@@ -93,7 +95,7 @@ const data = ordered.map((p) => ({
 
   <aside class="panel" aria-live="polite">
     <div class="intro-card" data-intro-card>
-      <p class="kicker">{projects.length} projects · Uganda, Zambia, Tanzania</p>
+      <p class="kicker">{prod} production systems{other > 0 && ` + ${other} university project`} · Uganda, Zambia, Tanzania</p>
       <h2>Each dot is a system people use every day.</h2>
       <p class="lead">Point at one, or tap it, to see what it does and the part I played.</p>
       <div class="actions">
