@@ -29,7 +29,7 @@ import Art from './Art.astro';
             <h3>{job.org}</h3>
             <p class="mono where">{job.place} · {job.start} – {job.end}</p>
           </div>
-          <a class="chip" href={job.orgUrl} target="_blank" rel="noopener">nwt.ug ↗</a>
+          <a class="chip out" href={job.orgUrl} target="_blank" rel="noopener">nwt.ug</a>
         </div>
         <ol class="ladder">
           {job.progression.map((r, i) => <li style={`--i:${i}`}><span>{r}</span></li>)}
@@ -74,7 +74,7 @@ import Art from './Art.astro';
         {publications.map((p) => (
           <article data-reveal>
             <p class="mono yrs">{p.year} · {p.kind}</p>
-            <h4><a href={p.url} target="_blank" rel="noopener">{p.title} ↗</a></h4>
+            <h4><a class="out" href={p.url} target="_blank" rel="noopener">{p.title}</a></h4>
             <p class="school">{p.authors}. <em>{p.venue}</em>.</p>
             <p class="note">{p.note}</p>
           </article>

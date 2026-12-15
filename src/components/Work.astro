@@ -34,7 +34,7 @@ import Art from './Art.astro';
             <p class="outcome">{p.data.outcome}</p>
             <div class="foot">
               <span class={`role r-${p.data.roleType}`}>{p.data.role.split('·')[0].trim()}</span>
-              <span class="go" aria-hidden="true">Case study →</span>
+              <span class="cta go" aria-hidden="true">View project</span>
             </div>
           </div>
         </a>
@@ -94,9 +94,13 @@ import Art from './Art.astro';
   .meta span:first-child { color: var(--tint); font-weight: 600; }
   h3 { font-size: var(--step-2); }
   .outcome { color: var(--ink-soft); margin: 0; }
-  .foot { margin-top: auto; padding-top: 0.6rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-  .go { font-weight: 600; font-size: 0.88rem; color: var(--tint); }
-  .role { font: 500 0.72rem/1 var(--font-label); padding: 0.45em 0.7em; border-radius: 999px; white-space: nowrap; border: 1px solid currentColor; letter-spacing: 0.02em; }
+  .foot { margin-top: auto; padding-top: 0.8rem; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .cta { display: inline-flex; align-items: center; gap: 0.55em; flex: none; padding: 0.75em 1.1em; border-radius: 10px; background: var(--ink); color: var(--bg); font: 700 0.85rem/1 var(--font-body); transition: background 0.3s var(--ease), color 0.3s var(--ease); }
+  .card:hover .cta { background: var(--accent); color: var(--on-accent); }
+  .role { display: inline-flex; align-items: baseline; gap: 0.5em; font: 600 0.85rem/1.35 var(--font-label); }
+  .role::before { content: ''; width: 0.5em; height: 0.5em; border-radius: 50%; background: currentColor; flex: none; transform: translateY(-0.05em); }
+  .foot .role { color: var(--ink-soft); flex: 1 1 auto; min-width: 0; }
+  .foot .role::before { background: var(--tint); }
   .r-lead { color: var(--accent); } .r-maintenance { color: var(--accent-2); } .r-team { color: var(--team); } .r-qa { color: var(--clay); }
   :global([data-theme='dark']) .r-qa { color: #d08a66; }
 
@@ -104,13 +108,15 @@ import Art from './Art.astro';
   .index-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line-strong); }
   .index-head h3 { font-size: var(--step-2); }
   .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .filters button { font: 500 0.8rem/1 var(--font-body); padding: 0.55em 0.9em; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink-soft); cursor: pointer; }
-  .filters button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .filters { gap: 0.2rem 1.2rem; }
+  .filters button { font: 600 0.88rem/1 var(--font-body); padding: 0.5em 0; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--ink-soft); cursor: pointer; transition: color 0.2s, border-color 0.2s; }
+  .filters button:hover { color: var(--ink); }
+  .filters button[aria-pressed='true'] { color: var(--ink); border-bottom-color: var(--accent); }
   .rows { list-style: none; margin: 0; padding: 0; }
   .rows li { border-bottom: 1px solid var(--line); }
   .rows li[hidden] { display: none; }
   .rows a { display: grid; grid-template-columns: 4rem 1.6fr 0.7fr 1.3fr auto; gap: 1rem; align-items: center; padding: 1rem 0.4rem; text-decoration: none; transition: background 0.2s, padding 0.3s var(--ease); }
-  .rows a:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); box-shadow: inset 2px 0 0 var(--accent); padding-left: 1rem; color: inherit; }
+  .rows a:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); padding-left: 1rem; color: inherit; }
   .n { font: 600 1.15rem var(--font-display); display: flex; flex-direction: column; }
   .n small { font: 400 0.8rem var(--font-body); color: var(--ink-soft); }
   .y, .c { color: var(--ink-soft); }

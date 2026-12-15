@@ -10,7 +10,7 @@ lon: 32.6325
 year: 2025
 roleType: maintenance
 role: Developer · maintenance & evolution
-platform: Web system · Laravel Livewire → Next.js
+platform: Web system · Laravel Livewire to Next.js
 stack: [Laravel, Livewire, Next.js, TypeScript]
 outcome: Service-delivery scores collected, aggregated and filtered for the Ministry of Public Service.
 rank: { govtech: 9, lead: 6, remote: 10, ai: 12 }

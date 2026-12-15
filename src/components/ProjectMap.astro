@@ -97,7 +97,7 @@ const data = ordered.map((p) => ({
       <h2>Each dot is a system people use every day.</h2>
       <p class="lead">Point at one, or tap it, to see what it does and the part I played.</p>
       <div class="actions">
-        <button type="button" class="btn primary" data-start>Show me one <span aria-hidden="true">→</span></button>
+        <button type="button" class="btn primary go" data-start>Show me one</button>
         <a class="btn" href={cvFiles.designed} download data-cv-link>Download CV</a>
       </div>
     </div>
@@ -108,11 +108,11 @@ const data = ordered.map((p) => ({
       <p class="lead" data-f="outcome"></p>
       <p class="role"><i aria-hidden="true"></i><span data-f="role"></span></p>
       <div class="actions">
-        <a class="btn primary" data-f="link" href="#">See the project <span aria-hidden="true">→</span></a>
+        <a class="btn primary go" data-f="link" href="#">See the project</a>
         <span class="step">
-          <button type="button" class="nav" data-step="-1" aria-label="Previous project">←</button>
+          <button type="button" class="icon-btn" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <span data-f="count"></span>
-          <button type="button" class="nav" data-step="1" aria-label="Next project">→</button>
+          <button type="button" class="icon-btn" data-step="1" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </span>
       </div>
     </article>
@@ -161,8 +161,6 @@ const data = ordered.map((p) => ({
   .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; margin-top: 1.6rem; }
   .intro-card .actions { justify-content: flex-start; }
   .step { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ink-soft); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
-  .nav { width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer; font-size: 1rem; transition: border-color 0.2s, color 0.2s; }
-  .nav:hover { border-color: var(--accent); color: var(--accent); }
 
   @media (max-width: 960px) {
     .explore { grid-template-columns: 1fr; }

@@ -118,17 +118,13 @@ p { margin: 0 0 1em; }
 .wrap { width: var(--wrap); margin-inline: auto; }
 .mono { font-family: var(--font-label); font-size: 0.85em; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
 .eyebrow {
-  font: 600 0.8rem/1 var(--font-label);
-  letter-spacing: 0.04em;
+  font: 600 0.85rem/1.3 var(--font-label);
   color: var(--accent-2);
   display: inline-flex;
   align-items: center;
-  gap: 0.55em;
-  padding: 0.5em 0.95em 0.5em 0.75em;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--accent-2) 10%, transparent);
+  gap: 0.6em;
 }
-.eyebrow::before { content: ''; width: 0.5em; height: 0.5em; border-radius: 50%; background: currentColor; }
+.eyebrow::before { content: ''; width: 1.4rem; height: 2px; border-radius: 2px; background: currentColor; flex: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: 1rem; top: -4rem; z-index: 200; background: var(--ink); color: var(--bg); padding: 0.6rem 1rem; border-radius: 8px; }
 .skip:focus { top: 1rem; }
@@ -149,38 +145,73 @@ section { position: relative; }
 }
 .bridge::after { content: '↓'; display: grid; place-items: center; flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); color: var(--accent-2); font-size: 0.95rem; }
 
-/* ---------- Buttons ---------- */
+/* ---------- Buttons: solid, calm, a chevron that moves ---------- */
 .btn {
-  --b: var(--ink);
   display: inline-flex;
   align-items: center;
-  gap: 0.55em;
-  padding: 0.85em 1.35em;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  font: 600 0.95rem/1 var(--font-body);
+  gap: 0.6em;
+  padding: 0.95em 1.35em;
+  border-radius: 12px;
+  border: 1.5px solid var(--line-strong);
+  font: 700 0.95rem/1 var(--font-body);
+  letter-spacing: 0.01em;
   text-decoration: none;
   color: var(--ink);
   background: transparent;
   cursor: pointer;
-  transition: transform 0.25s var(--ease), background 0.25s, color 0.25s, border-color 0.25s;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
 }
-.btn:hover { transform: translateY(-2px); color: var(--ink); border-color: var(--accent); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.btn.primary:hover { color: var(--on-accent); box-shadow: var(--glow); border-color: var(--accent); }
+.btn:hover { color: var(--ink); border-color: var(--ink); }
+.btn.primary { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.btn.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .btn svg { width: 1.05em; height: 1.05em; }
 
+/* Chevron (go) and corner arrow (out), drawn as masks so they take the text colour. */
+.go::after, .out::after {
+  content: '';
+  flex: none;
+  width: 0.85em;
+  height: 0.85em;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+  display: inline-block;
+  vertical-align: -0.05em;
+  transition: transform 0.35s var(--ease);
+}
+a.out:not(.btn):not(.chip)::after { margin-left: 0.3em; }
+.go { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E"); }
+.out { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 16 16 8M9 8h7v7'/%3E%3C/svg%3E"); }
+.go:hover::after, a:hover .go::after, button:hover .go::after { transform: translateX(4px); }
+.out:hover::after, a:hover .out::after { transform: translate(2px, -2px); }
+
+/* Round icon button */
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.icon-btn svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.35s var(--ease); }
+.icon-btn:hover, a:hover > .icon-btn { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+/* Plain link-style label (was a pill) */
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.4em;
-  font: 500 0.8rem/1 var(--font-label);
-  padding: 0.5em 0.85em;
-  border: 1px solid var(--line);
-  border-radius: 999px;
+  gap: 0.35em;
+  font: 600 0.85rem/1 var(--font-label);
   color: var(--ink-soft);
-  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  text-decoration: none;
 }
+.chip:hover { color: var(--ink); }
 kbd {
   font: 600 0.72rem/1 var(--font-mono);
   padding: 0.25em 0.45em;
