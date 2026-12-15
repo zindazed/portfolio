@@ -37,7 +37,9 @@ async function pdf(path, out) {
     return [...p.querySelectorAll('*')].filter((e) => e.getBoundingClientRect().bottom > bottom).map((e) => `page ${i + 1}: ${(e.textContent || '').trim().slice(0, 40)}`);
   }));
   if (clipped.length) throw new Error(`${out} has content cut off at the page edge:\n  ${clipped.join('\n  ')}`);
-  await page.pdf({ path: join(DIST, out), format: 'A4', printBackground: true, preferCSSPageSize: true });
+  const buf = await page.pdf({ path: join(DIST, out), format: 'A4', printBackground: true, preferCSSPageSize: true });
+  const pages = Number((buf.toString('latin1').match(/\/Count (\d+)/) || [])[1]);
+  if (pages !== 2) throw new Error(`${out} is ${pages} pages; every CV must be exactly 2.`);
   console.log('  ✓', out);
 }
 

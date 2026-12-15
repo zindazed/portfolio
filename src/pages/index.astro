@@ -6,6 +6,7 @@ import Proof from '../components/Proof.astro';
 import Work from '../components/Work.astro';
 import ArchExplorer from '../components/ArchExplorer.astro';
 import Experience from '../components/Experience.astro';
+import Research from '../components/Research.astro';
 import Skills from '../components/Skills.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
@@ -20,6 +21,7 @@ const projects = await allProjects();
     <Work projects={projects} />
     <ArchExplorer />
     <Experience projects={projects} />
+    <Research />
     <Skills />
     <Contact />
   </main>

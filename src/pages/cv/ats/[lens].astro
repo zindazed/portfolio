@@ -1,6 +1,6 @@
 ---
 // Plain, single-column CV that applicant-tracking systems parse cleanly. One per recruiter lens.
-import { profile, lenses, LENS_IDS, experience, skills, education, publications, languages, impact, type LensId } from '../../../data/profile';
+import { profile, lenses, LENS_IDS, experience, skills, education, publications, languages, research, impact, type LensId } from '../../../data/profile';
 import { allProjects, byLens } from '../../../lib/projects';
 
 export function getStaticPaths() {
@@ -12,7 +12,7 @@ const projects = byLens(await allProjects(), lens);
 const sk = [...skills].sort((a, b) => a.lens[lens] - b.lens[lens]);
 const job = experience[0];
 const extra: Partial<Record<LensId, string>> = {
-  ai: 'Completing an MSc in Computer Science (AI & Data Science) at Makerere University, expected 2027, building on production experience integrating health data with DHIS2.',
+  ai: 'Completing an MSc in Computer Science (AI & Data Science) at Makerere University, expected 2027, with a research proposal on proactive and autonomous behaviour in LLM agents.',
   remote: 'Delivered for clients in three countries (Uganda, Zambia, Tanzania) using Git-based workflows on GitHub and GitLab; based in UTC+3.',
 };
 const achievements = extra[lens] ? [extra[lens]!, ...impact] : impact;
@@ -63,7 +63,7 @@ const achievements = extra[lens] ? [extra[lens]!, ...impact] : impact;
     <ul>{sk.map((s) => <li><b>{s.group}:</b> {s.items.join(', ')}</li>)}</ul>
 
     <h2>Education</h2>
-    <ul>{education.map((e) => <li><b>{e.degree}</b>, {e.school}, {e.years}. {e.note}</li>)}</ul>
+    <ul>{education.map((e, i) => <li><b>{e.degree}</b>, {e.school}, {e.years}. {e.note}{i === 0 && lens !== 'ai' && ` Research (proposal stage): ${research.title}.`}</li>)}</ul>
 
     <h2>Publications</h2>
     <ul>{publications.filter((p) => p.kind === 'Journal article').map((p) => <li><b>{p.title}</b> (co-author, {p.year}). {p.venue.split(',')[0]}. DOI {p.url.replace('https://doi.org/', '')}</li>)}</ul>

@@ -182,6 +182,32 @@ export const education = [
   },
 ];
 
+// MSc research direction (proposal stage, Makerere University).
+export const research = {
+  stage: 'MSc research proposal',
+  school: 'Makerere University',
+  supervisor: 'Dr. Denish Azamuke',
+  title: 'Proactive and Autonomous Behaviour in Agents',
+  question: 'Can personality traits induced in a proactive LLM agent consistently shape its judgement about when to decline to act?',
+  summary: [
+    'AI agents are moving from waiting for instructions to acting on their own. They are good at noticing when help is needed, but poor at judging when it is not: they interrupt, offer help nobody asked for, and tend to agree with whoever spoke last.',
+    'My MSc research looks at whether personality traits such as agreeableness and conscientiousness, induced in an agent through prompting, can give it a consistent and understandable basis for deciding when to hold back. I plan to test this on real coding activity, measuring how often the agent steps in when it should not, and holds back when it should not.',
+  ],
+  interests: ['Proactive and autonomous LLM agents', 'When an agent should decline to act', 'Personality and behaviour in language models', 'Machine learning for health'],
+};
+
+// What being project lead at New Wave Technologies involves, in the owner's words.
+export const leadRole = {
+  intro: 'As project lead, I am responsible for delivering the project with the people and time available, often while other projects run in parallel. In practice that means:',
+  duties: [
+    'Running the daily team meetings',
+    'Setting timelines and deciding who works on which task',
+    'Making the design decisions',
+    'Organising demos with the client',
+    'Deciding when and where to deploy: Google Play, the App Store or cloud servers',
+  ],
+};
+
 export const publications = [
   {
     title: 'Alzheimer’s Disease Detection Using Lightweight Convolutional Neural Network on MRI Scans',
