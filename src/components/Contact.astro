@@ -34,7 +34,7 @@ import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
 
 <style>
   .contact { background: var(--panel); border-top: 1px solid var(--line); }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
   h2 { font-size: var(--step-3); margin: 1rem 0; }
   .lead { color: var(--ink-soft); font-size: var(--step-1); line-height: 1.5; }
   .direct { list-style: none; padding: 0; margin: 2rem 0; }
@@ -44,7 +44,7 @@ import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
   .direct a:hover { color: var(--accent); }
   .copy { margin-left: auto; background: none; border: 1px solid var(--line-strong); color: var(--ink-soft); border-radius: 6px; padding: 0.3em 0.8em; cursor: pointer; }
   .downloads { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: clamp(1.2rem, 3vw, 2rem); }
+  .form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: clamp(1.2rem, 3vw, 2rem); }
   label { display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem; font-weight: 500; color: var(--ink-soft); }
   .full { grid-column: 1 / -1; }
   input, select, textarea { font: inherit; font-size: 1rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 8px; padding: 0.75rem 0.85rem; }
@@ -52,7 +52,9 @@ import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
   input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); border-color: transparent; box-shadow: var(--glow); }
   .form .btn { grid-column: 1 / -1; justify-content: center; }
   .state { grid-column: 1 / -1; margin: 0; min-height: 1.2em; color: var(--accent-2); }
-  @media (max-width: 860px) { .grid, .form { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .grid, .form { grid-template-columns: minmax(0, 1fr); } }
+  .direct a { overflow-wrap: anywhere; }
+  @media (max-width: 480px) { .direct li { flex-wrap: wrap; gap: 0.3rem 1rem; } .direct span { width: 100%; } }
 </style>
 
 <script>
