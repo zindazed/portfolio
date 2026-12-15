@@ -200,7 +200,7 @@ export const research = {
 export const leadRole = {
   intro: 'As project lead, I am responsible for delivering the project with the people and time available, often while other projects run in parallel. In practice that means:',
   duties: [
-    'Running the daily team meetings',
+    'Holding team meetings',
     'Setting timelines and deciding who works on which task',
     'Making the design decisions',
     'Organising demos with the client',
