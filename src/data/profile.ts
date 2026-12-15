@@ -110,7 +110,7 @@ export const experience = [
     end: 'Present',
     progression: ['Junior Software Developer', 'Software Developer', 'Team & Technical Lead on key accounts'],
     highlights: [
-      'As part of the New Wave Technologies team, contributed to 13 production systems for 12 government and private-sector clients in Uganda, Zambia and Tanzania.',
+      'As part of the New Wave Technologies team, contributed to 13 production systems for 12 government and private-sector clients in Uganda, Zambia and Tanzania, taking on steadily more responsibility: from team member to lead on six of them.',
       'Lead the team that built the Nice House of Plastics sales app (Flutter + Laravel, 2025).',
       'Lead developer, and lead for ongoing maintenance and evolution, of PPDA CMS (2025), UHRC HURIS (2026) and UHF CBHI (2026).',
       'Lead the maintenance and evolution of the UHF Medical Records & Data Reporting System and the OAG Citizen Feedback app.',

@@ -12,7 +12,7 @@ const projects = byLens(await allProjects(), lens);
 const sk = [...skills].sort((a, b) => a.lens[lens] - b.lens[lens]);
 const job = experience[0];
 const extra: Partial<Record<LensId, string>> = {
-  ai: 'Completing an MSc in Computer Science (AI & Data Science) at Makerere University, expected 2027, with a research proposal on proactive and autonomous behaviour in LLM agents.',
+  ai: 'MSc in Computer Science (AI & Data Science), Makerere University, expected 2027; research proposal on proactive and autonomous LLM agents.',
   remote: 'Delivered for clients in three countries (Uganda, Zambia, Tanzania) using Git-based workflows on GitHub and GitLab; based in UTC+3.',
 };
 const achievements = extra[lens] ? [extra[lens]!, ...impact] : impact;
@@ -27,7 +27,7 @@ const achievements = extra[lens] ? [extra[lens]!, ...impact] : impact;
       @page { size: A4; margin: 14mm 17mm; }
       body { font: 10.5pt/1.38 Arial, Helvetica, sans-serif; color: #111; max-width: 180mm; margin: 0 auto; }
       h1 { font-size: 20pt; margin: 0; }
-      h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #444; padding-bottom: 2px; margin: 14px 0 6px; }
+      h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #444; padding-bottom: 2px; margin: 12px 0 6px; }
       h3 { font-size: 10.5pt; margin: 8px 0 2px; }
       p { margin: 0 0 4px; }
       ul { margin: 2px 0 6px; padding-left: 18px; }
