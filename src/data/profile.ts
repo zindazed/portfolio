@@ -20,6 +20,7 @@ export const profile = {
   links: {
     linkedin: 'https://www.linkedin.com/in/zindazed-kasauli-55ab011a9/',
     github: 'https://github.com/zindazed',
+    gitlab: 'https://gitlab.com/zindazed',
     youtube: 'https://www.youtube.com/@zindazed',
     x: 'https://x.com/Zindazed_',
     nwt: 'https://www.nwt.ug/team/zindazed-kasauli',
