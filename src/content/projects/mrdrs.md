@@ -16,8 +16,8 @@ outcome: Health facilities run their whole day offline, from reception to the bi
 featured: true
 rank: { govtech: 0, lead: 4, remote: 0, ai: 0 }
 tint: teal
-cover: ../../assets/projects/mrdrs-home.jpg
-gallery: [../../assets/projects/mrdrs-home.jpg, ../../assets/projects/mrdrs-phone-signin.jpg]
+cover: ../../assets/projects/mrdrs-desktop-dashboard.jpg
+gallery: [../../assets/projects/mrdrs-desktop-dashboard.jpg, ../../assets/projects/mrdrs-desktop-dhis2-reports.jpg, ../../assets/projects/mrdrs-desktop-fees.jpg, ../../assets/projects/mrdrs-desktop-inventory.jpg, ../../assets/projects/mrdrs-phone-signin.jpg]
 metrics:
   - { value: "64", label: "tables in each device's offline database" }
   - { value: "4", label: "HMIS reports to DHIS2: 033b, 105, 106a, 108" }

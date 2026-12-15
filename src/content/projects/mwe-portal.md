@@ -15,6 +15,8 @@ stack: [React, PrimeReact, Laravel, MySQL]
 outcome: A ministry's projects and departments reported against their indicators, rolled up automatically.
 rank: { govtech: 8, lead: 10, remote: 8, ai: 11 }
 tint: teal
+cover: ../../assets/projects/mwe-signin.jpg
+gallery: [../../assets/projects/mwe-signin.jpg]
 ---
 
 ## The system
