@@ -15,6 +15,8 @@ stack: [Laravel, Livewire, Next.js, TypeScript]
 outcome: Service-delivery scores collected, aggregated and filtered for the Ministry of Public Service.
 rank: { govtech: 9, lead: 6, remote: 10, ai: 12 }
 tint: clay
+cover: ../../assets/projects/sds-login.jpg
+gallery: [../../assets/projects/sds-login.jpg]
 ---
 
 ## The tool

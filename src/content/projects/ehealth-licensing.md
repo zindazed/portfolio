@@ -15,6 +15,9 @@ stack: [Yii 2, PHP, MySQL, Excel export]
 outcome: Health facilities registered, inspected, licensed and renewed online by Uganda's allied-health regulator.
 rank: { govtech: 12, lead: 12, remote: 12, ai: 6 }
 tint: clay
+link: https://www.ehealthlicense.go.ug
+cover: ../../assets/projects/ehealth-home.jpg
+gallery: [../../assets/projects/ehealth-home.jpg, ../../assets/projects/ehealth-find.jpg, ../../assets/projects/ehealth-cpd.jpg, ../../assets/projects/ehealth-register.jpg, ../../assets/projects/ehealth-login.jpg]
 metrics:
   - { value: "130+", label: "commits since January 2025" }
   - { value: "2", label: "regulators on the platform" }

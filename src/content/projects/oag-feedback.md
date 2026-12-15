@@ -17,7 +17,7 @@ featured: true
 rank: { govtech: 4, lead: 5, remote: 5, ai: 3 }
 tint: terracotta
 cover: ../../assets/projects/p5-min.jpg
-gallery: [../../assets/projects/p5-min.jpg]
+gallery: [../../assets/projects/p5-min.jpg, ../../assets/projects/oag-dash-login.jpg]
 arch:
   - { label: Flutter app, detail: Citizens submit feedback on public projects }
   - { label: Laravel API, detail: Intake, moderation and routing }
