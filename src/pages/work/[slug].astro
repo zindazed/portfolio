@@ -44,7 +44,7 @@ const tint = `var(--${d.tint === 'teal' ? 'accent-2' : d.tint === 'ochre' ? 'gol
   <Nav />
   <main id="main" class="case" data-project={d.name} style={`--tint:${tint}`}>
     <header class="wrap head">
-      <a href="/#work" class="back"><span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></svg></span><span>All work</span></a>
+      <a href="/#work" class="back"><span class="round-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></svg></span><span>All work</span></a>
       <p class="eyebrow">{d.year} · {d.client} · {d.country}</p>
       <h1>{d.name}</h1>
       <p class="outcome">{d.outcome}</p>
@@ -95,7 +95,7 @@ const tint = `var(--${d.tint === 'teal' ? 'accent-2' : d.tint === 'ochre' ? 'gol
           <strong>{next.data.name}</strong>
           <em>{next.data.outcome}</em>
         </span>
-        <span class="icon-btn big" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg></span>
+        <span class="round-btn big" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg></span>
       </span>
     </a>
   </main>
@@ -146,9 +146,9 @@ const tint = `var(--${d.tint === 'teal' ? 'accent-2' : d.tint === 'ochre' ? 'gol
   .next > span { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
   .next .txt { display: flex; flex-direction: column; gap: 0.6rem; }
   .next .lbl { color: var(--tint); font-weight: 600; }
-  .icon-btn.big { width: clamp(3.5rem, 8vw, 5rem); height: clamp(3.5rem, 8vw, 5rem); }
-  .icon-btn.big svg { width: 45%; height: 45%; }
-  .next:hover .icon-btn.big svg { transform: translateX(4px); }
+  .round-btn.big { width: clamp(3.5rem, 8vw, 5rem); height: clamp(3.5rem, 8vw, 5rem); }
+  .round-btn.big svg { width: 45%; height: 45%; }
+  .next:hover .round-btn.big svg { transform: translateX(4px); }
   .next strong { font: 600 var(--step-4)/1 var(--font-display); }
   .next em { font: normal var(--step-1) var(--font-body); color: var(--ink-soft); }
   @media (max-width: 860px) {
