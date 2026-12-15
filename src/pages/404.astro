@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Art from '../components/Art.astro';
+import { cvFiles } from '../data/profile';
+---
+<Base title="Page not found · Zindazed Kasauli" description="This page has moved or no longer exists." noindex>
+  <Nav />
+  <main id="main" class="nf">
+    <Art variant="quiet" />
+    <div class="wrap">
+      <p class="eyebrow">404</p>
+      <h1>This page has moved.</h1>
+      <p class="lead">The site was rebuilt, so some old links no longer lead anywhere. Everything is still here.</p>
+      <div class="actions">
+        <a class="btn primary go" href="/">Go to the home page</a>
+        <a class="btn" href={cvFiles.designed} download>Download my CV</a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .nf { position: relative; isolation: isolate; overflow: hidden; min-height: 80vh; display: grid; align-items: center; padding-block: 8rem 5rem; }
+  h1 { font-size: var(--step-4); margin: 1rem 0; }
+  .lead { font-size: var(--step-1); color: var(--ink-soft); max-width: 34rem; line-height: 1.5; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+</style>

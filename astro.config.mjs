@@ -26,7 +26,7 @@ export default defineConfig({
   site: 'https://www.zindazed.com',
   trailingSlash: 'ignore',
   integrations: [
-    sitemap({ filter: (page) => !page.includes('/og') && !page.includes('/cv/ats') }),
+    sitemap({ filter: (page) => !page.includes('/og') && !page.includes('/cv/ats') && !page.includes('/404') }),
     devCvPdfs,
   ],
 });

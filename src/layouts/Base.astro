@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import { profile, lenses } from '../data/profile';
+import { getImage } from 'astro:assets';
+import portrait from '../assets/me/portrait.jpg';
 import CommandPalette from '../components/CommandPalette.astro';
 import Tawk from '../components/Tawk.astro';
 
@@ -8,28 +10,54 @@ interface Props {
   title?: string;
   description?: string;
   palette?: boolean;
+  /** Keep this page out of search results. */
+  noindex?: boolean;
+  /** 'article' for case studies. */
+  type?: 'website' | 'article';
+  /** Extra schema.org nodes for this page. */
+  schema?: Record<string, unknown>[];
 }
 const {
   title = `${profile.name} — Software Engineer building digital public systems`,
   description = `${profile.name} builds Flutter apps, Laravel & Next.js platforms and data integrations for governments and companies in Uganda, Zambia and Tanzania. 13 production systems. MSc AI & Data Science (2027).`,
   palette = true,
+  noindex = false,
+  type = 'website',
+  schema = [],
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL('/og.png', Astro.site);
+const photo = new URL((await getImage({ src: portrait, width: 600, format: 'jpg' })).src, Astro.site).href;
+const personId = new URL('/#person', Astro.site).href;
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: profile.fullName,
-  alternateName: profile.name,
-  jobTitle: lenses.govtech.title,
-  url: profile.site,
-  email: `mailto:${profile.email}`,
-  image: new URL('/og.png', Astro.site).href,
-  address: { '@type': 'PostalAddress', addressLocality: 'Kampala', addressCountry: 'UG' },
-  worksFor: { '@type': 'Organization', name: 'New Wave Technologies Limited', url: 'https://www.nwt.ug' },
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Makerere University' },
-  knowsAbout: ['Flutter', 'Laravel', 'Next.js', 'REST APIs', 'DHIS2', 'Offline-first sync', 'Figma'],
-  sameAs: [profile.links.linkedin, profile.links.github, profile.links.youtube, profile.links.x],
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: profile.fullName,
+      alternateName: profile.name,
+      jobTitle: 'Software Engineer',
+      description: 'Software engineer in Kampala, Uganda, building Flutter apps, Laravel and Next.js platforms and DHIS2 integrations for public institutions in Uganda, Zambia and Tanzania.',
+      url: profile.site,
+      email: `mailto:${profile.email}`,
+      image: photo,
+      address: { '@type': 'PostalAddress', addressLocality: 'Kampala', addressCountry: 'UG' },
+      worksFor: { '@type': 'Organization', name: 'New Wave Technologies Limited', url: 'https://www.nwt.ug' },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Makerere University' },
+      knowsAbout: ['Flutter', 'Dart', 'Laravel', 'Next.js', 'React', 'REST APIs', 'DHIS2', 'Offline-first sync', 'SQLite', 'Figma', 'Software testing'],
+      sameAs: [profile.links.linkedin, profile.links.github, profile.links.youtube, profile.links.x, profile.links.nwt],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': new URL('/#website', Astro.site).href,
+      url: profile.site,
+      name: profile.fullName,
+      inLanguage: 'en',
+      publisher: { '@id': personId },
+    },
+    ...schema,
+  ],
 };
 ---
 <!doctype html>
@@ -39,17 +67,27 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    <meta name="author" content={profile.fullName} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#0b1517" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={profile.fullName} />
+    <meta property="og:locale" content="en_GB" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={og} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${profile.fullName}, software engineer in Kampala`} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Zindazed_" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>
       // Applied before paint: theme + recruiter lens (?lens=lead|govtech|remote|ai).

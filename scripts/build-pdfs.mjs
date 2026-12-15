@@ -2,7 +2,7 @@
 // Uses an installed Chrome/Edge through playwright-core (no browser download).
 //   PDF_BROWSER_CHANNEL=chrome|msedge|chromium (default: msedge on Windows, chrome elsewhere)
 import { createServer } from 'node:http';
-import { readFile, stat, mkdir } from 'node:fs/promises';
+import { readFile, stat, mkdir, copyFile } from 'node:fs/promises';
 import { join, extname, resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 
@@ -38,6 +38,12 @@ async function pdf(path, out) {
 console.log(`Generating PDFs with ${channel}…`);
 await pdf('/cv/', 'cv/Zindazed-Kasauli-CV.pdf');
 for (const l of LENSES) await pdf(`/cv/ats/${l}/`, `cv/Zindazed-Kasauli-CV-ATS-${l}.pdf`);
+
+// The old site served the CV at /assets/download/ZindazedCV.pdf and Google still has that link.
+// GitHub Pages can't redirect, so keep a copy of the current CV at the old address.
+await mkdir(join(DIST, 'assets', 'download'), { recursive: true });
+await copyFile(join(DIST, 'cv', 'Zindazed-Kasauli-CV.pdf'), join(DIST, 'assets', 'download', 'ZindazedCV.pdf'));
+console.log('  ✓ assets/download/ZindazedCV.pdf (old link)');
 
 await page.setViewportSize({ width: 1200, height: 630 });
 await page.goto(base + '/og/', { waitUntil: 'networkidle' });

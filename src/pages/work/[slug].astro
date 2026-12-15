@@ -14,9 +14,33 @@ export async function getStaticPaths() {
 const { p, next } = Astro.props as { p: Project; next: Project };
 const { Content } = await render(p);
 const d = p.data;
+const pageUrl = new URL(`/work/${p.id}/`, Astro.site).href;
+const schema = [
+  {
+    '@type': d.platform.toLowerCase().includes('app') ? 'SoftwareApplication' : 'CreativeWork',
+    '@id': `${pageUrl}#project`,
+    name: d.name,
+    description: d.outcome,
+    url: pageUrl,
+    dateCreated: String(d.year),
+    creator: { '@id': new URL('/#person', Astro.site).href },
+    ...(d.platform.toLowerCase().includes('app') ? { applicationCategory: 'BusinessApplication', operatingSystem: d.platform } : {}),
+    sourceOrganization: { '@type': 'Organization', name: d.client },
+    keywords: d.stack.join(', '),
+    ...(d.link ? { sameAs: d.link } : {}),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'Work', item: new URL('/#work', Astro.site).href },
+      { '@type': 'ListItem', position: 3, name: d.name, item: pageUrl },
+    ],
+  },
+];
 const tint = `var(--${d.tint === 'teal' ? 'accent-2' : d.tint === 'ochre' ? 'gold' : d.tint === 'clay' ? 'team' : 'accent'})`;
 ---
-<Base title={`${d.name}: ${d.client} · Zindazed Kasauli`} description={`${d.outcome} ${d.role}. ${d.platform}.`}>
+<Base title={`${d.name}: ${d.client} · Zindazed Kasauli`} description={`${d.outcome} ${d.role}. ${d.platform}.`} type="article" schema={schema}>
   <Nav />
   <main id="main" class="case" data-project={d.name} style={`--tint:${tint}`}>
     <header class="wrap head">
