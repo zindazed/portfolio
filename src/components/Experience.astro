@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import portrait from '../assets/me/portrait.jpg';
-import { experience, testimonials, education, leadRole } from '../data/profile';
+import { experience, testimonials, education } from '../data/profile';
 import type { Project } from '../lib/projects';
 import { roleLabel } from '../lib/projects';
 interface Props { projects: Project[] }
@@ -35,12 +35,6 @@ import Art from './Art.astro';
           {job.progression.map((r, i) => <li style={`--i:${i}`}><span>{r}</span></li>)}
         </ol>
         <ul class="hl">{job.highlights.map((h) => <li>{h}</li>)}</ul>
-
-        <div class="lead-role">
-          <h4>What leading a project means</h4>
-          <p>{leadRole.intro}</p>
-          <ul>{leadRole.duties.map((d) => <li>{d}</li>)}</ul>
-        </div>
 
         <div class="roles">
           <p class="mono cap">My role on each of the {nwt.length} New Wave Technologies systems</p>
@@ -80,11 +74,6 @@ import Art from './Art.astro';
 </section>
 
 <style>
-  .lead-role { margin-top: 1.8rem; padding: 1.2rem 1.3rem; border-radius: calc(var(--radius) - 6px); background: color-mix(in srgb, var(--accent) 8%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); }
-  .lead-role h4 { font-size: var(--step-1); margin: 0 0 0.5rem; }
-  .lead-role p { margin: 0 0 0.6rem; color: var(--ink-soft); line-height: 1.55; }
-  .lead-role ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; }
-  .lead-role li::marker { color: var(--accent); }
   .grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
   .job { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.4rem, 3vw, 2.4rem); }
   .job-head { display: flex; justify-content: space-between; gap: 1rem; align-items: start; }
