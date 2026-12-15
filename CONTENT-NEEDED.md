@@ -24,7 +24,7 @@ Edit `src/data/profile.ts` (identity, lenses, skills, testimonials) and `src/con
 - [ ] Any certifications, awards, hackathons or talks.
 - [ ] **HealthHub (2024)**: the health app with AI-powered search (Health_AI: Flask, LangChain, Mixtral via Groq). Who was the client, and did you write the Health_AI service itself or only integrate it in the app? It is mentioned on the Data & AI focus; it could get its own case study.
 - [ ] **NESIS**: confirm the open-source contribution can be listed (2 merged PRs to ametnes/nesis, May–June 2024).
-- [ ] Makerere collaborations (`vital-monitoring.md`): the year (set to 2023 for now) and the project or course it was for.
+- [x] Makerere collaborations (`vital-monitoring.md`): BSc final-year project, 2023 (dissertation hdl.handle.net/20.500.12281/17845).
 
 ## 3. Photo
 - [ ] A recent high-resolution portrait (warm natural light, head and shoulders, plus one wider shot).

@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import portrait from '../assets/me/portrait.jpg';
-import { experience, testimonials, education } from '../data/profile';
+import { experience, testimonials, education, publications } from '../data/profile';
 import type { Project } from '../lib/projects';
 import { roleLabel } from '../lib/projects';
 interface Props { projects: Project[] }
@@ -67,11 +67,26 @@ const q = testimonials[0];
           </article>
         ))}
       </div>
+      <h3 class="edu-title pub-title" data-reveal>Publications</h3>
+      <div class="pubs">
+        {publications.map((p) => (
+          <article data-reveal>
+            <p class="mono yrs">{p.year} · {p.kind}</p>
+            <h4><a href={p.url} target="_blank" rel="noopener">{p.title} ↗</a></h4>
+            <p class="school">{p.authors}. <em>{p.venue}</em>.</p>
+            <p class="note">{p.note}</p>
+          </article>
+        ))}
+      </div>
     </div>
   </div>
 </section>
 
 <style>
+  .pub-title { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+  .pubs { display: grid; gap: 1.6rem; }
+  .pubs h4 a { text-decoration: none; color: inherit; }
+  .pubs h4 a:hover { color: var(--accent); }
   .grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
   .job { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.4rem, 3vw, 2.4rem); }
   .job-head { display: flex; justify-content: space-between; gap: 1rem; align-items: start; }
@@ -103,7 +118,7 @@ const q = testimonials[0];
   .edu-title { font-size: var(--step-2); padding-bottom: 1rem; border-bottom: 1px solid var(--line-strong); }
   .edu-grid { display: grid; grid-template-columns: 1fr 1fr; }
   .edu article { padding: 1.6rem 1.6rem 1.4rem 0; border-bottom: 1px solid var(--line); }
-  .edu article + article { padding-left: 1.6rem; border-left: 1px solid var(--line); }
+  .edu-grid article + article { padding-left: 1.6rem; border-left: 1px solid var(--line); }
   .yrs { color: var(--accent); margin-bottom: 0.4rem; }
   h4 { font-size: var(--step-1); }
   .school { font-weight: 600; margin: 0.4rem 0; }
@@ -111,6 +126,6 @@ const q = testimonials[0];
   @media (max-width: 900px) {
     .grid, .edu-grid { grid-template-columns: 1fr; }
     .side { max-width: 26rem; }
-    .edu article + article { padding-left: 0; border-left: 0; }
+    .edu-grid article + article { padding-left: 0; border-left: 0; }
   }
 </style>

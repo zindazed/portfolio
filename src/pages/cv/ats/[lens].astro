@@ -1,6 +1,6 @@
 ---
 // Plain, single-column CV that applicant-tracking systems parse cleanly. One per recruiter lens.
-import { profile, lenses, LENS_IDS, experience, skills, education, languages, impact, type LensId } from '../../../data/profile';
+import { profile, lenses, LENS_IDS, experience, skills, education, publications, languages, impact, type LensId } from '../../../data/profile';
 import { allProjects, byLens } from '../../../lib/projects';
 
 export function getStaticPaths() {
@@ -24,8 +24,8 @@ const achievements = extra[lens] ? [extra[lens]!, ...impact] : impact;
     <meta name="robots" content="noindex" />
     <title>{profile.name} – {L.title} – CV</title>
     <style>
-      @page { size: A4; margin: 16mm 17mm; }
-      body { font: 10.5pt/1.42 Arial, Helvetica, sans-serif; color: #111; max-width: 180mm; margin: 0 auto; }
+      @page { size: A4; margin: 14mm 17mm; }
+      body { font: 10.5pt/1.38 Arial, Helvetica, sans-serif; color: #111; max-width: 180mm; margin: 0 auto; }
       h1 { font-size: 20pt; margin: 0; }
       h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #444; padding-bottom: 2px; margin: 14px 0 6px; }
       h3 { font-size: 10.5pt; margin: 8px 0 2px; }
@@ -64,6 +64,9 @@ const achievements = extra[lens] ? [extra[lens]!, ...impact] : impact;
 
     <h2>Education</h2>
     <ul>{education.map((e) => <li><b>{e.degree}</b>, {e.school}, {e.years}. {e.note}</li>)}</ul>
+
+    <h2>Publications</h2>
+    <ul>{publications.filter((p) => p.kind === 'Journal article').map((p) => <li><b>{p.title}</b> (co-author, {p.year}). {p.venue.split(',')[0]}. DOI {p.url.replace('https://doi.org/', '')}</li>)}</ul>
 
     <h2>Languages</h2>
     <p>{languages.map((l) => `${l.name} (${l.level})`).join('; ')}</p>

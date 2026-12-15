@@ -1,7 +1,7 @@
 ---
 import QRCode from 'qrcode';
 import Base from '../../layouts/Base.astro';
-import { profile, lenses, experience, skills, education, languages, impact } from '../../data/profile';
+import { profile, lenses, experience, skills, education, publications, languages, impact } from '../../data/profile';
 import { allProjects, roleLabel } from '../../lib/projects';
 
 const projects = (await allProjects()).sort((a, b) => b.data.year - a.data.year || a.data.rank.govtech - b.data.rank.govtech);
@@ -74,6 +74,8 @@ const sk = [...skills].sort((a, b) => a.lens.govtech - b.lens.govtech);
           ))}
           <h2>Languages</h2>
           {languages.map((l) => <div class="edu"><h4>{l.name}</h4><p>{l.level}</p></div>)}
+          <h2>Publication</h2>
+          {publications.filter((p) => p.kind === 'Journal article').map((p) => <div class="edu"><h4>{p.title}</h4><p>Co-author · {p.venue.split(',')[0]}, {p.year} · DOI {p.url.replace('https://doi.org/', '')}</p></div>)}
         </aside>
       </div>
       <footer class="pf"><span>{profile.name} · CV</span><span>1 / 2</span></footer>

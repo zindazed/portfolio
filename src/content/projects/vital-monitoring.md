@@ -1,7 +1,7 @@
 ---
 name: Vital Monitoring App
-title: Vital Monitoring & Advisory App — UI/UX Design
-client: Makerere University project
+title: Affordable Patient Vitals Monitoring & Advisory System
+client: Makerere University · BSc final-year project
 clientShort: Makerere
 country: Uganda
 city: Kampala
@@ -22,7 +22,7 @@ gallery: [../../assets/projects/vital-monitoring-signup.jpg, ../../assets/projec
 ---
 
 ## The project
-A mobile app that monitors a person's vital signs from a connected device. It gives advice when readings call for it, and keeps caretakers informed.
+Our BSc Software Engineering final-year project at Makerere University: an affordable vitals monitor and the app around it. It reads a person's vital signs from a connected device, gives advice when readings call for it, and keeps caretakers informed. The work is published as the dissertation [*The Affordable Patient Vitals Monitoring and Advisory System*](http://hdl.handle.net/20.500.12281/17845) (July 2023), by B. Mutesasira, B. Asiimwe, A. E. Ndeke and Z. A. Kasauli.
 
 ## What I did
 Working with fellow students from Makerere University, I designed the app's interface and experience in Figma: sign-up and login, the main menu for caretakers, patients and devices, live vital-sign readings with charts over time, and the advisory screens. The interactive prototype is linked from this page.
