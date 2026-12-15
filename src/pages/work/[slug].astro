@@ -24,7 +24,7 @@ const tint = `var(--${d.tint === 'teal' ? 'accent-2' : d.tint === 'ochre' ? 'gol
       <p class="eyebrow">{d.year} · {d.client} · {d.country}</p>
       <h1>{d.name}</h1>
       <p class="outcome">{d.outcome}</p>
-      {d.link && <p class="ext"><a class="btn" href={d.link} target="_blank" rel="noopener">{d.link.includes('figma.com') ? 'Open the prototype ↗' : 'Visit the live site ↗'}</a></p>}
+      {d.link && <p class="ext"><a class="btn" href={d.link} target="_blank" rel="noopener">{d.link.includes('figma.com') ? 'Open the prototype ↗' : d.link.includes('play.google.com') ? 'Get it on Google Play ↗' : 'Visit the live site ↗'}</a></p>}
       <dl class="facts">
         <div><dt>My role</dt><dd>{d.role}</dd></div>
         <div><dt>Platform</dt><dd>{d.platform}</dd></div>

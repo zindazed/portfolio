@@ -16,16 +16,18 @@ outcome: "Civil society monitors report on government contracts from site, with 
 featured: true
 rank: { govtech: 1, lead: 2, remote: 3, ai: 7 }
 tint: teal
-cover: ../../assets/projects/ppda-signin.jpg
-gallery: [../../assets/projects/ppda-signin.jpg]
 metrics:
   - { value: "3+", label: "photos required on every site report" }
   - { value: "2025", label: "first commit to Play Store release" }
+  - { value: "500+", label: "Play Store downloads" }
 arch:
   - { label: Flutter app, detail: "Projects, site reports with photos, follow-ups, checklists, polls" }
   - { label: REST API, detail: "Laravel endpoints built for the mobile client" }
   - { label: CMS platform, detail: "PPDA's contract management records and web console" }
   - { label: Push, detail: "Firebase notifications when a report is reviewed" }
+link: https://play.google.com/store/apps/details?id=org.newwave.ppda_app
+cover: ../../assets/projects/ppda-signin.jpg
+gallery: [../../assets/projects/ppda-store-welcome.jpg, ../../assets/projects/ppda-store-login.jpg, ../../assets/projects/ppda-signin.jpg, ../../assets/projects/ppda-store-faqs.jpg]
 ---
 
 ## The problem

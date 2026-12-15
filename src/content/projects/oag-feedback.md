@@ -16,12 +16,15 @@ outcome: Citizens report on public services and projects straight to the Auditor
 featured: true
 rank: { govtech: 4, lead: 5, remote: 5, ai: 3 }
 tint: terracotta
-cover: ../../assets/projects/p5-min.jpg
-gallery: [../../assets/projects/p5-min.jpg, ../../assets/projects/oag-dash-login.jpg]
+metrics:
+  - { value: "1K+", label: "Play Store downloads" }
 arch:
   - { label: Flutter app, detail: Citizens submit feedback on public projects }
   - { label: Laravel API, detail: Intake, moderation and routing }
   - { label: Web dashboard, detail: Feedback tracking and maps for OAG staff }
+link: https://play.google.com/store/apps/details?id=org.omnitech.citizen_feedback
+cover: ../../assets/projects/oag-app-home.jpg
+gallery: [../../assets/projects/oag-app-home.jpg, ../../assets/projects/oag-app-start.jpg, ../../assets/projects/oag-app-register.jpg, ../../assets/projects/oag-app-login.jpg, ../../assets/projects/oag-app-about.jpg, ../../assets/projects/oag-dash-login.jpg]
 ---
 
 ## The problem

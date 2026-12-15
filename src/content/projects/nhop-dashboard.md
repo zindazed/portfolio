@@ -16,6 +16,7 @@ outcome: A national manufacturer's sales against targets, by region, channel, ag
 rank: { govtech: 10, lead: 7, remote: 9, ai: 2 }
 tint: ochre
 cover: ../../assets/projects/p2-min.jpg
+gallery: [../../assets/projects/p2-min.jpg, ../../assets/projects/nicetwo-signin.jpg]
 ---
 
 ## The problem

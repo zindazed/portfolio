@@ -52,7 +52,7 @@ export const lenses: Record<
     proof: [
       'Lead developer of the PPDA Contract Management app and the UHRC HURIS app',
       'Offline-first health records system syncing to DHIS2 for UHF Uganda',
-      'Load-tested Zambia’s procurement system (ZPPA) to 3,000 concurrent users',
+      'Performance and security testing of Zambia’s procurement system (ZPPA)',
     ],
     summary:
       'Software engineer building and maintaining the systems public institutions depend on. As part of the New Wave Technologies team, I have contributed to 13 production systems for ministries, regulators and health bodies in Uganda, Zambia and Tanzania over three years, and I lead the development and long-term maintenance of six of them. The work spans the whole stack: Flutter mobile and offline-first desktop apps, Laravel and Next.js platforms, REST APIs and integrations with national systems such as DHIS2.',
@@ -112,7 +112,7 @@ export const experience = [
       'Lead developer, and lead for ongoing maintenance and evolution, of PPDA CMS (2025), UHRC HURIS (2026) and UHF CBHI (2026).',
       'Lead the maintenance and evolution of the UHF Medical Records & Data Reporting System and the OAG Citizen Feedback app.',
       'Design the systems before building them: Figma mockups, draw.io system flows, REST API contracts and MySQL schemas.',
-      'Performance-tested the ZPPA web system, Zambia (2026), with k6: 3,000 concurrent users, 1.88 million requests, 99% served.',
+      'Performance, stress and security testing of the ZPPA web system, Zambia (2026), with k6 and OWASP ZAP.',
     ],
   },
 ];

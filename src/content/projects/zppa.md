@@ -12,14 +12,12 @@ roleType: qa
 role: Performance & system tester
 platform: Web system · load and stress testing
 stack: [k6, JavaScript, Performance testing, System testing, QA]
-outcome: "Load-tested Zambia's public procurement system to 3,000 concurrent users: 1.88 million requests, 99% served."
+outcome: "Performance, stress and security testing of Zambia's public procurement system before it went to production."
 rank: { govtech: 5, lead: 9, remote: 7, ai: 10 }
 tint: teal
 metrics:
-  - { value: "3,000", label: "concurrent virtual users" }
-  - { value: "1.88M", label: "requests in 34 minutes" }
-  - { value: "99%", label: "served successfully" }
-  - { value: "335 ms", label: "95th-percentile response" }
+  - { value: "4", label: "stages of k6 performance testing" }
+  - { value: "2", label: "rounds of OWASP ZAP security testing" }
 ---
 
 ## The question
@@ -29,10 +27,10 @@ Before Zambia's public procurement system goes to its users, the Zambia Public P
 As part of the New Wave Technologies team, I carried out system testing and **performance testing** with **k6**, in four stages:
 
 - **Smoke test**: does every request succeed under trivial load?
-- **Load test**: 50 concurrent users. 23,791 requests, **0 failures**, 95% answered in under **277 ms**.
-- **Stress test**: ramping until something gives.
-- **True stress test**: ramping in stages to **3,000 concurrent users** over 34 minutes, with retries, and set to stop only if errors stayed above 30% for 45 seconds. The system served **1.88 million requests**, **99% successfully**, with 95% answered in under **335 ms**.
+- **Load test**: the system under its expected number of concurrent users.
+- **Stress test**: ramping the load until something gives.
+- **True stress test**: ramping in stages far beyond expected traffic, with retries and an automatic stop if errors stayed high, to find the system's real limits.
 
 I also ran **two rounds of automated security testing** (OWASP ZAP) on the procurement portal's staging system, in April and June 2026, before it went to production.
 
-On the way I found that the first stress run was limited by the testing machine, not the server: Windows ran out of network ports at 500 users. I widened the port range and re-ran, so the results measure ZPPA's system.
+Along the way I found that an early stress run was limited by the testing machine rather than the server, fixed the test setup and re-ran, so the results measured ZPPA's system and not ours.
