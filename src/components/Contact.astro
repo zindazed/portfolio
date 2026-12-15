@@ -19,21 +19,13 @@ import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
       </div>
     </div>
 
-    <form class="form" data-contact data-email={profile.email} data-reveal>
-      <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <label>Your name<input name="name" required autocomplete="name" /></label>
-      <label>Email<input name="email" type="email" required autocomplete="email" /></label>
-      <label>Company / organisation<input name="company" autocomplete="organization" /></label>
-      <label class="full">Message<textarea name="message" rows="5" required></textarea></label>
-      <button class="btn primary" type="submit">Send message →</button>
-      <p class="mono state" data-state aria-live="polite"></p>
-      <div class="sent" data-sent hidden>
-        <span class="tick" aria-hidden="true">✓</span>
-        <h3 tabindex="-1">Message delivered</h3>
-        <p data-sent-text>Thanks. I'll reply soon.</p>
-        <button class="btn" type="button" data-again>Send another message</button>
-      </div>
-    </form>
+    <div class="chat" data-reveal>
+      <span class="dot" aria-hidden="true"></span>
+      <h3>Send me a message</h3>
+      <p>Write to me right here on the site. If I'm online we chat live; if not, leave your message and your email, and it comes straight to my inbox. I reply within a day.</p>
+      <button class="btn primary" type="button" data-chat data-email={profile.email}>Start a chat →</button>
+      <p class="mono hint">Or use the chat bubble at the bottom-left of any page.</p>
+    </div>
   </div>
 </section>
 
@@ -49,25 +41,13 @@ import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
   .direct a:hover { color: var(--accent); }
   .copy { margin-left: auto; background: none; border: 1px solid var(--line-strong); color: var(--ink-soft); border-radius: 6px; padding: 0.3em 0.8em; cursor: pointer; }
   .downloads { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-  .form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: clamp(1.2rem, 3vw, 2rem); }
-  label { display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem; font-weight: 500; color: var(--ink-soft); }
-  .full { grid-column: 1 / -1; }
-  input, select, textarea { font: inherit; font-size: 1rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 8px; padding: 0.75rem 0.85rem; }
-  select option { color: #111; }
-  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); border-color: transparent; box-shadow: var(--glow); }
-  .form .btn { grid-column: 1 / -1; justify-content: center; }
-  .state { grid-column: 1 / -1; margin: 0; min-height: 1.2em; color: var(--ink-soft); }
-  .state[data-tone='ok'] { color: var(--accent-2); }
-  .state[data-tone='err'] { color: #e5735c; }
-  .form .btn:disabled { opacity: 0.6; cursor: wait; }
-  .form.is-sent > :not([data-sent]) { display: none; }
-  .sent { grid-column: 1 / -1; display: grid; justify-items: center; text-align: center; gap: 0.6rem; padding: 2.5rem 1rem; }
-  .sent[hidden] { display: none; }
-  .tick { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 50%; background: color-mix(in srgb, var(--accent-2) 18%, transparent); color: var(--accent-2); font-size: 1.5rem; font-weight: 700; }
-  .sent h3 { font-size: var(--step-2); margin: 0.4rem 0 0; outline: none; }
-  .sent p { color: var(--ink-soft); max-width: 34ch; margin: 0 0 0.8rem; }
-  .form .sent .btn { grid-column: auto; }
-  @media (max-width: 860px) { .grid, .form { grid-template-columns: minmax(0, 1fr); } }
+  .chat { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: clamp(1.6rem, 4vw, 2.6rem); display: grid; gap: 0.9rem; justify-items: start; }
+  .chat h3 { font-size: var(--step-2); margin: 0; }
+  .chat p { color: var(--ink-soft); margin: 0; line-height: 1.6; }
+  .chat .btn { margin-top: 0.4rem; }
+  .chat .hint { font-size: 0.75rem; }
+  .dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 0.35rem color-mix(in srgb, var(--accent-2) 22%, transparent); }
+  @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
   .direct a { overflow-wrap: anywhere; }
   @media (max-width: 480px) { .direct li { flex-wrap: wrap; gap: 0.3rem 1rem; } .direct span { width: 100%; } }
 </style>
@@ -80,60 +60,9 @@ import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
       setTimeout(() => (b.textContent = 'copy'), 1600);
     }),
   );
-  const form = document.querySelector<HTMLFormElement>('[data-contact]');
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const state = form.querySelector<HTMLElement>('[data-state]')!;
-    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
-    const fd = new FormData(form);
-    if (fd.get('_honey')) return; // bots fill hidden fields; people don't
-    const name = String(fd.get('name') || '').trim();
-    const email = String(fd.get('email') || '').trim();
-    const company = String(fd.get('company') || '').trim();
-    const message = String(fd.get('message') || '').trim();
-    button.disabled = true;
-    state.dataset.tone = '';
-    state.textContent = 'Sending…';
-    const slow = setTimeout(() => (state.textContent = 'Still sending… this can take a few seconds.'), 6000);
-    const ctrl = new AbortController();
-    const giveUp = setTimeout(() => ctrl.abort(), 60000);
-    try {
-      // FormSubmit delivers the message to my inbox; Reply goes straight to the sender.
-      const r = await fetch(`https://formsubmit.co/ajax/${form.dataset.email}`, {
-        method: 'POST',
-        signal: ctrl.signal,
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name, email, company: company || '—', message,
-          _subject: `zindazed.com: message from ${name}`,
-          _replyto: email,
-          _template: 'table',
-          _captcha: 'false',
-        }),
-      });
-      const j = await r.json().catch(() => ({}));
-      if (r.ok && String(j.success) === 'true') {
-        state.textContent = '';
-        form.reset();
-        form.querySelector<HTMLElement>('[data-sent-text]')!.textContent =
-          `Thanks, ${name.split(' ')[0]}. Your message has reached my inbox, and I'll reply to ${email}.`;
-        form.classList.add('is-sent');
-        const sent = form.querySelector<HTMLElement>('[data-sent]')!;
-        sent.hidden = false;
-        sent.querySelector<HTMLElement>('h3')!.focus();
-      } else throw new Error(j.message || 'failed');
-    } catch {
-      state.dataset.tone = 'err';
-      state.innerHTML = `It didn't go through. Please email <a href="mailto:${form.dataset.email}">${form.dataset.email}</a> directly.`;
-    } finally {
-      clearTimeout(slow);
-      clearTimeout(giveUp);
-      button.disabled = false;
-    }
-  });
-  form?.querySelector('[data-again]')?.addEventListener('click', () => {
-    form.classList.remove('is-sent');
-    form.querySelector<HTMLElement>('[data-sent]')!.hidden = true;
-    form.querySelector<HTMLInputElement>('input[name=name]')!.focus();
+  document.querySelector<HTMLButtonElement>('[data-chat]')?.addEventListener('click', (e) => {
+    const api = (window as any).Tawk_API;
+    if (api && typeof api.maximize === 'function') api.maximize();
+    else location.href = `mailto:${(e.currentTarget as HTMLElement).dataset.email}?subject=${encodeURIComponent('Hello from zindazed.com')}`;
   });
 </script>

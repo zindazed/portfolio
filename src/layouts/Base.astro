@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { profile, lenses } from '../data/profile';
 import CommandPalette from '../components/CommandPalette.astro';
+import Tawk from '../components/Tawk.astro';
 
 interface Props {
   title?: string;
@@ -71,5 +72,6 @@ const jsonLd = {
     <a class="skip" href="#main">Skip to content</a>
     <slot />
     {palette && <CommandPalette />}
+    {palette && <Tawk />}
   </body>
 </html>

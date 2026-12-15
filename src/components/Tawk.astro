@@ -1,0 +1,22 @@
+---
+// tawk.to live chat: visitors chat with me; when I'm offline their message is emailed to me.
+import { profile } from '../data/profile';
+const { propertyId, widgetId } = profile.tawk;
+---
+{propertyId && widgetId && (
+  <script is:inline define:vars={{ src: `https://embed.tawk.to/${propertyId}/${widgetId}` }}>
+    window.Tawk_API = window.Tawk_API || {};
+    window.Tawk_LoadStart = new Date();
+    // Bottom-left, so it doesn't sit on the command-palette button (bottom-right).
+    window.Tawk_API.customStyle = {
+      visibility: {
+        desktop: { position: 'bl', xOffset: 20, yOffset: 20 },
+        mobile: { position: 'bl', xOffset: 12, yOffset: 12 },
+      },
+    };
+    window.Tawk_API.onLoad = function () { document.documentElement.dataset.chat = 'ready'; };
+    var s = document.createElement('script');
+    s.async = true; s.src = src; s.charset = 'UTF-8'; s.setAttribute('crossorigin', '*');
+    document.head.appendChild(s);
+  </script>
+)}

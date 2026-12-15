@@ -12,6 +12,8 @@ export const profile = {
   location: 'Kampala, Uganda',
   timezone: 'EAT (UTC+3)',
   email: 'zindazed@gmail.com',
+  // tawk.to live chat. From the embed code https://embed.tawk.to/<propertyId>/<widgetId>; both are public.
+  tawk: { propertyId: '', widgetId: '' },
   phone: '+256 704 405463',
   whatsapp: '256704405463',
   site: 'https://www.zindazed.com',
