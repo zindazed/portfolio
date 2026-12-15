@@ -18,13 +18,16 @@ const tint = `var(--${d.tint === 'teal' ? 'accent-2' : d.tint === 'ochre' ? 'gol
 ---
 <Base title={`${d.name}: ${d.client} · Zindazed Kasauli`} description={`${d.outcome} ${d.role}. ${d.platform}.`}>
   <Nav />
-  <main id="main" class="case" style={`--tint:${tint}`}>
+  <main id="main" class="case" data-project={d.name} style={`--tint:${tint}`}>
     <header class="wrap head">
       <a href="/#work" class="back mono">← All work</a>
       <p class="eyebrow">{d.year} · {d.client} · {d.country}</p>
       <h1>{d.name}</h1>
       <p class="outcome">{d.outcome}</p>
-      {d.link && <p class="ext"><a class="btn" href={d.link} target="_blank" rel="noopener">{d.link.includes('figma.com') ? 'Open the prototype ↗' : d.link.includes('play.google.com') ? 'Get it on Google Play ↗' : 'Visit the live site ↗'}</a></p>}
+      <p class="ext">
+        {d.link && <a class="btn" href={d.link} target="_blank" rel="noopener">{d.link.includes('figma.com') ? 'Open the prototype ↗' : d.link.includes('play.google.com') ? 'Get it on Google Play ↗' : 'Visit the live site ↗'}</a>}
+        <button class="btn ghost-chat" type="button" data-chat-about={d.name}>Ask me about {d.name} 💬</button>
+      </p>
       <dl class="facts">
         <div><dt>My role</dt><dd>{d.role}</dd></div>
         <div><dt>Platform</dt><dd>{d.platform}</dd></div>

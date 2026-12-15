@@ -20,7 +20,7 @@ import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
     </div>
 
     <div class="chat" data-reveal>
-      <span class="dot" aria-hidden="true"></span>
+      <p class="status mono" data-chat-status><span class="dot" aria-hidden="true"></span><span data-status-text>Chat with me</span></p>
       <h3>Send me a message</h3>
       <p>Write to me right here on the site. If I'm online we chat live; if not, leave your message and your email, and it comes straight to my inbox. I reply within a day.</p>
       <button class="btn primary" type="button" data-chat data-email={profile.email}>Start a chat →</button>
@@ -46,7 +46,9 @@ import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
   .chat p { color: var(--ink-soft); margin: 0; line-height: 1.6; }
   .chat .btn { margin-top: 0.4rem; }
   .chat .hint { font-size: 0.75rem; }
-  .dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 0.35rem color-mix(in srgb, var(--accent-2) 22%, transparent); }
+  .status { display: flex; align-items: center; gap: 0.6rem; margin: 0; font-size: 0.75rem; color: var(--ink-soft); }
+  :global(html[data-chat='offline']) .dot, :global(html[data-chat='away']) .dot { background: var(--accent); box-shadow: 0 0 0 0.35rem color-mix(in srgb, var(--accent) 22%, transparent); }
+  .dot { flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 0.35rem color-mix(in srgb, var(--accent-2) 22%, transparent); }
   @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
   .direct a { overflow-wrap: anywhere; }
   @media (max-width: 480px) { .direct li { flex-wrap: wrap; gap: 0.3rem 1rem; } .direct span { width: 100%; } }
@@ -60,9 +62,14 @@ import { profile, cvFiles, LENS_IDS, lenses } from '../data/profile';
       setTimeout(() => (b.textContent = 'copy'), 1600);
     }),
   );
-  document.querySelector<HTMLButtonElement>('[data-chat]')?.addEventListener('click', (e) => {
-    const api = (window as any).Tawk_API;
-    if (api && typeof api.maximize === 'function') api.maximize();
-    else location.href = `mailto:${(e.currentTarget as HTMLElement).dataset.email}?subject=${encodeURIComponent('Hello from zindazed.com')}`;
+  // The chat button itself is wired by the tawk.to script; this only shows whether I'm online.
+  const statusText = document.querySelector<HTMLElement>('[data-status-text]');
+  const labels: Record<string, string> = {
+    online: 'Online now · usually replies in minutes',
+    away: 'Away · leave a message, I reply within a day',
+    offline: 'Offline · leave a message, it comes to my email',
+  };
+  document.addEventListener('chat-status', (e) => {
+    if (statusText) statusText.textContent = labels[(e as CustomEvent).detail] || 'Chat with me';
   });
 </script>

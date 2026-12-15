@@ -1,22 +1,70 @@
 ---
 // tawk.to live chat: visitors chat with me; when I'm offline their message is emailed to me.
-import { profile } from '../data/profile';
+// The site tells tawk who the visitor is interested in, so every chat arrives with context.
+import { profile, lenses } from '../data/profile';
 const { propertyId, widgetId } = profile.tawk;
+const lensLabels = Object.fromEntries(Object.entries(lenses).map(([k, v]) => [k, v.label]));
 ---
 {propertyId && widgetId && (
-  <script is:inline define:vars={{ src: `https://embed.tawk.to/${propertyId}/${widgetId}` }}>
-    window.Tawk_API = window.Tawk_API || {};
+  <script is:inline define:vars={{ src: `https://embed.tawk.to/${propertyId}/${widgetId}`, lensLabels }}>
+    var T = (window.Tawk_API = window.Tawk_API || {});
     window.Tawk_LoadStart = new Date();
     // Bottom-left, so it doesn't sit on the command-palette button (bottom-right).
-    window.Tawk_API.customStyle = {
+    T.customStyle = {
       visibility: {
         desktop: { position: 'bl', xOffset: 20, yOffset: 20 },
         mobile: { position: 'bl', xOffset: 12, yOffset: 12 },
       },
     };
-    window.Tawk_API.onLoad = function () { document.documentElement.dataset.chat = 'ready'; };
+    var queue = [];
+    function whenReady(fn) { if (T.__ready) fn(); else queue.push(fn); }
+    window.zChat = {
+      // Open the chat, optionally noting what it's about (shows in the visitor's details).
+      open: function (topic) {
+        whenReady(function () {
+          if (topic) {
+            T.addEvent && T.addEvent('asked-about', { topic: topic }, function () {});
+            T.addTags && T.addTags([('project: ' + topic).slice(0, 40)], function () {});
+          }
+          T.maximize();
+        });
+      },
+      event: function (name, meta) { whenReady(function () { T.addEvent && T.addEvent(name, meta || {}, function () {}); }); },
+      status: function () { return T.getStatus ? T.getStatus() : 'unknown'; },
+    };
+    function paintStatus() {
+      var st = T.getStatus ? T.getStatus() : 'offline';
+      document.documentElement.dataset.chat = st; // online | away | offline
+      document.dispatchEvent(new CustomEvent('chat-status', { detail: st }));
+    }
+    T.onLoad = function () {
+      T.__ready = true;
+      var lens = document.documentElement.dataset.lens || 'govtech';
+      var project = document.querySelector('main[data-project]');
+      T.setAttributes && T.setAttributes({
+        'focus': lensLabels[lens] || lens,
+        'landing-page': location.pathname,
+        'came-from': document.referrer ? new URL(document.referrer).hostname : 'direct',
+      }, function () {});
+      T.addTags && T.addTags(['focus: ' + (lensLabels[lens] || lens)], function () {});
+      if (project) T.addEvent && T.addEvent('viewed-case-study', { project: project.dataset.project }, function () {});
+      paintStatus();
+      queue.splice(0).forEach(function (fn) { fn(); });
+    };
+    T.onStatusChange = paintStatus;
     var s = document.createElement('script');
     s.async = true; s.src = src; s.charset = 'UTF-8'; s.setAttribute('crossorigin', '*');
     document.head.appendChild(s);
+
+    // Note CV downloads, and wire every "chat" button on the page.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[download]');
+      if (a) window.zChat.event('downloaded-cv', { file: a.getAttribute('href').split('/').pop() });
+      var b = e.target.closest && e.target.closest('[data-chat], [data-chat-about]');
+      if (b) { e.preventDefault(); window.zChat.open(b.getAttribute('data-chat-about') || ''); }
+    });
   </script>
 )}
+<style is:global>
+  @media print { iframe[title*='chat' i], .widget-visible { display: none !important; } }
+</style>
