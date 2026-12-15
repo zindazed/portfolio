@@ -23,7 +23,6 @@ export const profile = {
     nwt: 'https://www.nwt.ug/team/zindazed-kasauli',
   },
   // Web3Forms access key (public by design). Empty = form falls back to email.
-  web3formsKey: '',
   status: 'Software Developer · New Wave Technologies, Kampala',
   stats: [
     { value: 13, suffix: '', label: 'production systems, with the New Wave Technologies team' },
