@@ -31,6 +31,12 @@ await mkdir(join(DIST, 'cv'), { recursive: true });
 async function pdf(path, out) {
   await page.goto(base + path, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
+  // Fixed-size A4 pages hide anything that runs past the bottom edge: fail instead of shipping a clipped CV.
+  const clipped = await page.evaluate(() => [...document.querySelectorAll('.page')].flatMap((p, i) => {
+    const bottom = p.getBoundingClientRect().bottom + 1;
+    return [...p.querySelectorAll('*')].filter((e) => e.getBoundingClientRect().bottom > bottom).map((e) => `page ${i + 1}: ${(e.textContent || '').trim().slice(0, 40)}`);
+  }));
+  if (clipped.length) throw new Error(`${out} has content cut off at the page edge:\n  ${clipped.join('\n  ')}`);
   await page.pdf({ path: join(DIST, out), format: 'A4', printBackground: true, preferCSSPageSize: true });
   console.log('  ✓', out);
 }
