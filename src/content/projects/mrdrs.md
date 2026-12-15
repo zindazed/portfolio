@@ -9,7 +9,7 @@ lat: 0.3676
 lon: 32.5825
 year: 2023
 roleType: maintenance
-role: Development team — now lead for maintenance & evolution
+role: Development team - now lead for maintenance & evolution
 platform: Desktop & mobile app · Flutter, offline-first, DHIS2 reporting
 stack: [Flutter, Dart, SQLite, Drift, Laravel, REST API, DHIS2]
 outcome: Health facilities run their whole day offline, from reception to the bill, and the Ministry's reports still reach DHIS2.

@@ -8,7 +8,7 @@ npm install
 npm run dev        # http://localhost:4321
 npm run build      # site + CV PDFs + social card into dist/
 ```
-The PDF step uses an installed Microsoft Edge (Windows) or Chrome (CI) via `playwright-core`; nothing extra is downloaded.
+The PDF step uses an installed Microsoft Edge (Windows) or Chrome (CI) via `playwright-core`-nothing extra is downloaded.
 
 ## Where things live
 | What | File |

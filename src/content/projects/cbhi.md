@@ -1,6 +1,6 @@
 ---
 name: CBHI
-title: CBHI Management Platform — Community-Based Health Insurance
+title: CBHI Management Platform - Community-Based Health Insurance
 client: Uganda Healthcare Federation
 clientShort: UHF
 country: Uganda

@@ -1,6 +1,6 @@
 ---
 name: NHOP Analytics
-title: Nice House of Plastics — Dashboard Analytics System
+title: Nice House of Plastics - Dashboard Analytics System
 client: Nice House of Plastics
 clientShort: NHOP
 country: Uganda

@@ -1,6 +1,6 @@
 ---
 name: HURIS
-title: HURIS — Human Rights Information System Mobile App
+title: HURIS - Human Rights Information System Mobile App
 client: Uganda Human Rights Commission
 clientShort: UHRC
 country: Uganda

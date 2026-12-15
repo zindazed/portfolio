@@ -1,6 +1,6 @@
 ---
 name: E-health Licensing
-title: E-health Licensing Platform — AHPC & UMDPC
+title: E-health Licensing Platform - AHPC & UMDPC
 client: Allied Health Professionals Council & Uganda Medical and Dental Practitioners Council
 clientShort: AHPC · UMDPC
 country: Uganda

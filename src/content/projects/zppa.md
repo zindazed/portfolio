@@ -1,6 +1,6 @@
 ---
 name: ZPPA Web System
-title: ZPPA Web System — QA & System Testing
+title: ZPPA Web System - QA & System Testing
 client: Zambia Public Procurement Authority
 clientShort: ZPPA
 country: Zambia

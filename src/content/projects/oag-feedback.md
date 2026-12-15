@@ -1,6 +1,6 @@
 ---
 name: OAG Citizen Feedback
-title: OAG Citizen Feedback Platform — Mobile App
+title: OAG Citizen Feedback Platform - Mobile App
 client: Office of the Auditor General
 clientShort: OAG
 country: Uganda
@@ -40,7 +40,7 @@ The Citizen Feedback app gives them a direct line to the Auditor General:
 - Notifications, and sign-in by **one-time code**
 
 ## What I did
-As part of the New Wave Technologies team, I have **led the app's maintenance and evolution since January 2025**. The app was first built in 2021; my work includes:
+As part of the New Wave Technologies team, I have **led the app's maintenance and evolution since January 2025**. The app was first built in 2021, and my work includes:
 
 - **Version 2**: one-time-code sign-in, national location data, and a consistent app identity
 - **Moving it to the live server**, with new contact channels and account changes

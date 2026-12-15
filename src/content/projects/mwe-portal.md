@@ -1,6 +1,6 @@
 ---
 name: MWE Performance Reporting
-title: Ministry of Water and Environment — Performance Reporting System
+title: Ministry of Water and Environment - Performance Reporting System
 client: Ministry of Water and Environment
 clientShort: MWE
 country: Uganda

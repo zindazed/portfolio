@@ -1,6 +1,6 @@
 ---
 name: NHOP Sales App
-title: Nice House of Plastics — Sales Mobile Application
+title: Nice House of Plastics - Sales Mobile Application
 client: Nice House of Plastics
 clientShort: NHOP
 country: Uganda

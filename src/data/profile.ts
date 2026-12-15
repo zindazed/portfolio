@@ -12,7 +12,7 @@ export const profile = {
   location: 'Kampala, Uganda',
   timezone: 'EAT (UTC+3)',
   email: 'zindazed@gmail.com',
-  // tawk.to live chat. From the embed code https://embed.tawk.to/<propertyId>/<widgetId>; both are public.
+  // tawk.to live chat. From the embed code https://embed.tawk.to/<propertyId>/<widgetId>- both are public.
   tawk: { propertyId: '6b213bc3a176bc43c45d1fb9', widgetId: '1k9st2tci' },
   phone: '+256 704 405463',
   whatsapp: '256704405463',
@@ -245,5 +245,5 @@ export const impact = [
   'Led the team that built the Nice House of Plastics sales app (Flutter + Laravel), putting a national manufacturer’s field sales force on a single mobile tool.',
   'Lead developer of mobile apps for two Ugandan oversight bodies, PPDA (Contract Management, 2025) and UHRC (HURIS, 2026), from Figma design to store release.',
   'Lead developer of UHF’s Community-Based Health Insurance platform (Next.js on Laravel): membership, benefit rules, co-payments, duplicate-claim detection and a claims API.',
-  'Lead the evolution of MRDRS, an offline-first Flutter system that runs health facilities without internet and reports to DHIS2; led its rollout of self-correcting sync.',
+  'Lead the evolution of MRDRS, an offline-first Flutter system that runs health facilities without internet and reports to DHIS2, and led its rollout of self-correcting sync.',
 ];

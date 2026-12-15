@@ -1,6 +1,6 @@
 ---
 name: PPDA CMS
-title: PPDA Contract Management System — Mobile App
+title: PPDA Contract Management System - Mobile App
 client: Public Procurement and Disposal of Public Assets Authority
 clientShort: PPDA
 country: Uganda
